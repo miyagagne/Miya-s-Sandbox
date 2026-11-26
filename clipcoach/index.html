@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipCoach</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--tx:#eef0f4;--mut:#9aa3b2;--ac:#7c5cff;--ac2:#22d3a6;--warn:#ffb020;--bad:#ff5c7a}
+@media (prefers-color-scheme:light){:root{--bg:#f5f6f9;--card:#fff;--line:#dfe3ea;--tx:#161a22;--mut:#5d6677}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+header b{font-size:18px}nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav button{background:none;border:0;color:var(--mut);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:var(--card);color:var(--tx)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px}h3{margin:14px 0 6px;font-size:15px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+textarea{min-height:70px}
+button.p,button.s{border:0;border-radius:9px;padding:10px 16px;font:inherit;cursor:pointer}
+button.p{background:var(--ac);color:#fff}button.s{background:var(--line);color:var(--tx)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:200px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.type{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}.type.on{border-color:var(--ac)}
+.type small{color:var(--mut);display:block;margin-top:4px}
+.muted{color:var(--mut);font-size:13px}.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--line);font-size:12px;margin:2px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac2)}
+.score{font-size:54px;font-weight:700;line-height:1}
+.tip{border-left:3px solid var(--warn);padding:6px 10px;margin:8px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.tip.good{border-color:var(--ac2)}
+.notice{font-size:13px;color:var(--warn);background:var(--bg);border:1px dashed var(--warn);border-radius:8px;padding:8px 10px;margin:8px 0}
+video,canvas{max-width:100%;border-radius:10px;background:#000}
+.clip{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.clip span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task{display:flex;gap:8px;align-items:flex-start;padding:6px 0}.task input{width:auto;margin-top:4px}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+</style>
+</head>
+<body>
+<header><b>🎬 ClipCoach</b><nav id="nav"></nav><span class="muted" id="who"></span></header>
+<main id="app"></main>
+<script>
+/* ===== Config: set API_BASE to a backend that holds platform OAuth tokens to enable real posting ===== */
+const API_BASE = ""; // e.g. "https://api.example.com". Empty = demo mode (nothing is posted anywhere).
+const PLATFORMS = {
+  youtube:{name:"YouTube",icon:"▶️",sweet:[20,58],tags:"#shorts"},
+  tiktok:{name:"TikTok",icon:"🎵",sweet:[15,45],tags:"#fyp"},
+  instagram:{name:"Instagram Reels",icon:"📸",sweet:[15,40],tags:"#reels"}
+};
+const ACCOUNT_TYPES = {
+  personal:{label:"Personal",desc:"Grow your own page and share your life.",goals:["followers","views"],convert:0.010},
+  business:{label:"Business",desc:"Reach customers and drive traffic or sales.",goals:["followers","leads","views"],convert:0.007},
+  creator:{label:"Creator",desc:"Go full-time: audience, consistency, brand deals.",goals:["followers","views","posts"],convert:0.013}
+};
+const TREND_PROFILES = { // built-in guidelines, not live data
+  tiktok:{shot:2.2,len:[15,35],notes:"Hook in first 1.5s, fast cuts (~2s), on-screen captions, loopable ending."},
+  instagram:{shot:2.6,len:[15,30],notes:"Strong first frame, captions, clean cuts, trending audio, ends on a payoff."},
+  youtube:{shot:3.2,len:[25,55],notes:"Clear premise in 3s, steady pacing, caption key points, end with a callback."}
+};
+
+/* ===== State ===== */
+const KEY="clipcoach.v1";
+let S=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S.goals=S.goals||[];S.posts=S.posts||[];S.conn=S.conn||{};S.done=S.done||{};
+let view=S.account?"dash":"onboard";
+const studio={clips:[],sample:null,sampleStats:null,topic:"",mode:"trend",platform:"tiktok",refUrl:"",hook:"",captions:true,target:30,plan:null,result:null,blob:null,tweaks:{}};
+const $=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ===== Layout ===== */
+function render(){
+  const nav=document.getElementById("nav"),app=document.getElementById("app");
+  document.getElementById("who").textContent=S.account?`${S.account.name} · ${ACCOUNT_TYPES[S.account.type].label}`:"";
+  nav.innerHTML="";
+  if(S.account)[["dash","Dashboard"],["studio","Studio"],["schedule","Schedule"],["connect","Connections"]].forEach(([k,l])=>{
+    const b=document.createElement("button");b.textContent=l;b.className=view===k?"on":"";b.onclick=()=>{view=k;render()};nav.append(b)});
+  app.innerHTML="";
+  ({onboard,dash,studio:studioView,schedule,connect})[view](app);
+}
+
+/* ===== Onboarding / account ===== */
+function onboard(app){
+  let type="creator";
+  const el=$(`<div class="card"><h2>Welcome — create your account</h2>
+   <p class="muted">What kind of account do you want?</p><div class="types" id="types"></div>
+   <label>Your name or brand</label><input id="nm" placeholder="e.g. Maya's Bakery">
+   <label>Niche / topic</label><input id="ni" placeholder="e.g. baking, fitness, gaming">
+   <label>Platforms you post on</label><div id="pl"></div>
+   <p class="muted">Your account and data stay in this browser (localStorage). No sign-up server is involved.</p>
+   <button class="p" id="go">Create account</button></div>`);
+  const tbox=el.querySelector("#types");
+  const draw=()=>{tbox.innerHTML="";for(const k in ACCOUNT_TYPES){const d=$(`<div class="type ${k===type?"on":""}"><b>${ACCOUNT_TYPES[k].label}</b><small>${ACCOUNT_TYPES[k].desc}</small></div>`);d.onclick=()=>{type=k;draw()};tbox.append(d)}};draw();
+  el.querySelector("#pl").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<label style="display:inline-block;margin-right:14px;color:var(--tx)"><input type="checkbox" style="width:auto" value="${k}" checked> ${p.name}</label>`).join("");
+  el.querySelector("#go").onclick=()=>{
+    const name=el.querySelector("#nm").value.trim();if(!name)return alert("Please enter a name.");
+    S.account={name,type,niche:el.querySelector("#ni").value.trim(),platforms:[...el.querySelectorAll("#pl input:checked")].map(i=>i.value)};
+    save();view="dash";render()};
+  app.append(el);
+}
+
+/* ===== Dashboard: goals + coaching tasks ===== */
+function dash(app){
+  const a=S.account,t=ACCOUNT_TYPES[a.type];
+  const g=$(`<div class="card"><h2>Your goals</h2><div id="gl"></div><hr><h3>Add a goal</h3>
+   <div class="row"><div><label>Metric</label><select id="gm">${t.goals.map(m=>`<option>${m}</option>`).join("")}</select></div>
+   <div><label>Current</label><input id="gc" type="number" min="0" value="0"></div>
+   <div><label>Target</label><input id="gt" type="number" min="1" value="1000"></div>
+   <div><label>Deadline</label><input id="gd" type="date"></div></div>
+   <p><button class="p" id="ga">Add goal</button></p></div>`);
+  const gl=g.querySelector("#gl");
+  if(!S.goals.length)gl.innerHTML='<p class="muted">No goals yet. Add one below and the coach will build a plan around it.</p>';
+  S.goals.forEach((x,i)=>{
+    const pct=Math.min(100,Math.round(x.current/x.target*100));
+    const days=x.deadline?Math.max(1,Math.ceil((new Date(x.deadline)-Date.now())/864e5)):null;
+    const need=days?Math.ceil((x.target-x.current)/days):null;
+    const d=$(`<div style="margin:10px 0"><b>${x.metric}</b>: ${x.current} / ${x.target} (${pct}%)
+      ${need>0?`<span class="muted"> · need ≈ ${need}/day for ${days} days</span>`:""}
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <input type="number" min="0" value="${x.current}" style="width:110px;margin-top:6px" title="Update current"> <button class="s">Update</button> <button class="s">Remove</button></div>`);
+    const [up,rm]=d.querySelectorAll("button");
+    up.onclick=()=>{x.current=+d.querySelector("input").value;save();render()};rm.onclick=()=>{S.goals.splice(i,1);save();render()};gl.append(d)});
+  g.querySelector("#ga").onclick=()=>{S.goals.push({metric:g.querySelector("#gm").value,current:+g.querySelector("#gc").value,target:+g.querySelector("#gt").value,deadline:g.querySelector("#gd").value});save();render()};
+  app.append(g);
+
+  const day=new Date().toISOString().slice(0,10);S.done[day]=S.done[day]||{};
+  const tasks=coachTasks();
+  const c=$(`<div class="card"><h2>Today's growth tasks</h2><div id="tk"></div><p class="muted">Tasks adapt to your account type, goals and how much you've scheduled.</p></div>`);
+  tasks.forEach((tx,i)=>{const r=$(`<label class="task" style="color:var(--tx);margin:0"><input type="checkbox" ${S.done[day][i]?"checked":""}><span>${esc(tx)}</span></label>`);
+    r.querySelector("input").onchange=e=>{S.done[day][i]=e.target.checked;save()};c.querySelector("#tk").append(r)});
+  app.append(c);
+}
+function coachTasks(){
+  const a=S.account,n=a.niche||"your niche",out=[];
+  const upcoming=S.posts.filter(p=>p.status==="scheduled").length;
+  if(upcoming<3)out.push(`Schedule ${3-upcoming} more post(s) — consistency beats perfection (aim for 3–5 posts/week).`);
+  out.push(`Spend 15 minutes commenting thoughtfully on 10 videos in ${n}; early replies are the cheapest reach.`);
+  out.push(`Write 3 hook lines for your next video. Test a question, a bold claim, and a "wait for it".`);
+  if(a.type==="business")out.push("Add one clear call-to-action (link in bio, DM keyword, or offer) to your next caption.");
+  if(a.type==="creator")out.push("Pitch or note one idea for a series — repeatable formats build return viewers.");
+  if(a.type==="personal")out.push("Reply to every comment from the last video; it signals engagement to the algorithm.");
+  if(S.goals.some(g=>g.metric==="followers"))out.push("End your next video with a reason to follow (e.g. “part 2 tomorrow”).");
+  out.push("Check which of your last 5 videos had the best watch time and make a variation of it.");
+  return out;
+}
+
+/* ===== Studio ===== */
+function studioView(app){
+  const s=studio,a=S.account;
+  const wrap=$(`<div>
+  <div class="card"><h2>1 · Your clips</h2>
+   <input type="file" id="clips" accept="video/*" multiple>
+   <div id="cl"></div>
+   <label>What is the video about?</label><textarea id="tp" placeholder="e.g. 3 mistakes beginners make when proofing sourdough">${esc(s.topic)}</textarea>
+   <div class="row"><div><label>Post to</label><select id="pf">${Object.entries(PLATFORMS).map(([k,p])=>`<option value="${k}" ${s.platform===k?"selected":""}>${p.name}</option>`).join("")}</select></div>
+   <div><label>Target length (seconds)</label><input id="tg" type="number" min="5" max="90" value="${s.target}"></div></div>
+   <label>Hook text (first seconds on screen — leave blank to auto-write)</label><input id="hk" value="${esc(s.hook)}">
+   <label style="color:var(--tx)"><input type="checkbox" id="cp" style="width:auto" ${s.captions?"checked":""}> Burn in captions</label></div>
+
+  <div class="card"><h2>2 · Editing style</h2>
+   <select id="md"><option value="trend" ${s.mode==="trend"?"selected":""}>Use best-practice data for what grows on this platform</option>
+   <option value="sample" ${s.mode==="sample"?"selected":""}>Match my own edited sample video</option>
+   <option value="url" ${s.mode==="url"?"selected":""}>Match a video from social media (link or downloaded file)</option></select>
+   <div id="md-extra"></div></div>
+
+  <div class="card"><h2>3 · Plan, predict, render</h2>
+   <button class="p" id="plan">Analyze &amp; build edit plan</button> <button class="s" id="render" disabled>Render video</button>
+   <div id="out"></div></div></div>`);
+  app.append(wrap);
+  const q=x=>wrap.querySelector(x);
+  const cl=()=>{q("#cl").innerHTML="";s.clips.forEach((c,i)=>{const r=$(`<div class="clip"><span>${i+1}. ${esc(c.name)} · ${c.dur.toFixed(1)}s</span><button class="s">↑</button><button class="s">✕</button></div>`);
+    const [up,rm]=r.querySelectorAll("button");up.onclick=()=>{if(i){[s.clips[i-1],s.clips[i]]=[s.clips[i],s.clips[i-1]];cl()}};rm.onclick=()=>{s.clips.splice(i,1);cl()};q("#cl").append(r)})};cl();
+  q("#clips").onchange=async e=>{for(const f of e.target.files)s.clips.push(await loadClip(f));e.target.value="";cl()};
+  const sync=()=>{s.topic=q("#tp").value;s.platform=q("#pf").value;s.target=+q("#tg").value||30;s.hook=q("#hk").value;s.captions=q("#cp").checked};
+  q("#md").onchange=()=>{sync();s.mode=q("#md").value;extra()};
+  const extra=()=>{const x=q("#md-extra");
+    if(s.mode==="trend")x.innerHTML=`<p class="muted">Uses built-in guidelines for ${PLATFORMS[s.platform].name}: ${esc(TREND_PROFILES[s.platform].notes)}</p><div class="notice">These are rules of thumb baked into the app, not a live feed of what's trending. Plug a data source into <code>TREND_PROFILES</code> to make them live.</div>`;
+    else{x.innerHTML=`<label>${s.mode==="sample"?"Upload a video you edited by hand":"Upload a downloaded video in the style you like"}</label><input type="file" id="sf" accept="video/*">
+      ${s.mode==="url"?`<label>Link (kept as a reference — the app can't download from social sites)</label><input id="ru" value="${esc(s.refUrl)}" placeholder="https://www.tiktok.com/@…">`:""}
+      <div id="ss" class="muted">${s.sampleStats?statsText(s.sampleStats):"No reference analyzed yet."}</div>`;
+      x.querySelector("#sf").onchange=async e=>{const f=e.target.files[0];if(!f)return;x.querySelector("#ss").textContent="Analyzing pacing…";
+        s.sample=await loadClip(f);s.sampleStats=await analyzeSample(s.sample);x.querySelector("#ss").textContent=statsText(s.sampleStats)};
+      const ru=x.querySelector("#ru");if(ru)ru.oninput=()=>s.refUrl=ru.value}};extra();
+  q("#pf").onchange=()=>{sync();extra()};
+  q("#plan").onclick=()=>{sync();if(!s.clips.length)return alert("Add at least one clip.");if(!s.topic.trim())return alert("Tell me what the video is about.");
+    s.plan=buildPlan();s.result=predict(s.plan);showPlan(q("#out"),q("#render"))};
+  q("#render").onclick=()=>{sync();doRender(q("#out"))};
+  if(s.plan)showPlan(q("#out"),q("#render"));
+}
+const statsText=st=>`Reference: ${st.dur.toFixed(0)}s, ~${st.shot.toFixed(1)}s per shot, ${st.vertical?"vertical":"horizontal"}.`;
+
+function loadClip(file){return new Promise((res,rej)=>{const v=document.createElement("video");v.preload="metadata";v.muted=true;v.playsInline=true;v.src=URL.createObjectURL(file);
+  v.onloadedmetadata=()=>res({name:file.name,url:v.src,dur:v.duration||0,w:v.videoWidth,h:v.videoHeight});v.onerror=()=>rej(alert("Couldn't read "+file.name))})}
+
+/* Estimate shot length of a reference by sampling frames and detecting big visual changes. */
+async function analyzeSample(c){
+  const v=document.createElement("video");v.src=c.url;v.muted=true;await new Promise(r=>v.onloadeddata=r);
+  const cv=document.createElement("canvas");cv.width=32;cv.height=32;const x=cv.getContext("2d",{willReadFrequently:true});
+  const step=0.4,max=Math.min(c.dur,60);let prev=null,cuts=0;
+  for(let t=0;t<max;t+=step){v.currentTime=t;await new Promise(r=>v.onseeked=r);x.drawImage(v,0,0,32,32);const d=x.getImageData(0,0,32,32).data;
+    if(prev){let s=0;for(let i=0;i<d.length;i+=4)s+=Math.abs(d[i]-prev[i])+Math.abs(d[i+1]-prev[i+1])+Math.abs(d[i+2]-prev[i+2]);if(s/(d.length/4)/3>28)cuts++}prev=d}
+  return {dur:c.dur,shot:Math.max(0.8,max/(cuts+1)),vertical:c.h>=c.w}}
+
+/* ===== Edit plan ===== */
+function buildPlan(){
+  const s=studio,P=PLATFORMS[s.platform],T=TREND_PROFILES[s.platform];
+  let shot=T.shot;if((s.mode==="sample"||s.mode==="url")&&s.sampleStats)shot=s.sampleStats.shot;
+  shot=Math.max(0.8,shot*(s.tweaks.faster?0.75:1));
+  let target=s.tweaks.shorter?Math.min(s.target,Math.round(s.target*0.75)):s.target;
+  const total=s.clips.reduce((a,c)=>a+c.dur,0);target=Math.min(target,Math.floor(total));
+  // cut each clip into segments of ~shot seconds, round-robin across clips until target length
+  const segs=[],pos=s.clips.map(()=>0);let t=0,guard=0;
+  while(t<target-0.2&&guard++<500){let any=false;
+    s.clips.forEach((c,i)=>{if(t>=target-0.2)return;const len=Math.min(shot,c.dur-pos[i],target-t);if(len>0.3){segs.push({clip:i,start:pos[i],len});pos[i]+=len;t+=len;any=true}});
+    if(!any)break}
+  const words=s.topic.trim().split(/\s+/);
+  let hook=s.hook.trim()||autoHook(s.topic);
+  if(s.tweaks.hook&&!s.hook.trim())hook="Wait — "+hook;
+  const caps=s.captions?captionsFor(words,t):[];
+  return {segs,shot,length:t,hook,caps,platform:s.platform,vertical:s.clips.every(c=>c.h>=c.w),mode:s.mode};
+}
+function autoHook(topic){const t=topic.trim().replace(/[.!?]+$/,"");return /^\d/.test(t)?t+" 👇":`Nobody tells you this about ${t.toLowerCase()}`}
+function captionsFor(words,total){const out=[],n=4,chunks=Math.max(1,Math.ceil(words.length/n)),span=Math.max(1.2,(total-2)/chunks);
+  for(let i=0;i<chunks;i++)out.push({text:words.slice(i*n,i*n+n).join(" "),at:2+i*span,until:2+(i+1)*span});return out}
+
+/* ===== Virality + follower prediction (transparent heuristic, NOT a trained model) ===== */
+function predict(p){
+  const P=PLATFORMS[p.platform],T=TREND_PROFILES[p.platform],f=[];
+  const add=(name,score,max,tip)=>f.push({name,score,max,tip});
+  const [lo,hi]=P.sweet;
+  add("Length",p.length>=lo&&p.length<=hi?20:p.length<lo?10:Math.max(0,20-(p.length-hi)*0.5),20,p.length>hi?`Trim to under ${hi}s — shorter videos finish more often.`:p.length<lo?`Aim for at least ${lo}s so there's room for a payoff.`:"");
+  add("Pacing",Math.max(0,20-Math.abs(p.shot-T.shot)*5),20,p.shot>T.shot+0.6?"Cuts are slow for this platform — tighten the pacing.":"");
+  add("Hook",p.hook?(p.hook.length<=60?20:12):0,20,!p.hook?"Add a hook in the first 2 seconds.":p.hook.length>60?"Shorten the hook to under 60 characters.":"");
+  add("Captions",p.caps.length?15:0,15,p.caps.length?"":"Turn on captions — most people watch muted.");
+  add("Format",p.vertical?15:4,15,p.vertical?"":"Use vertical 9:16 clips; horizontal footage gets letterboxed and loses reach.");
+  const topicOk=studio.topic.trim().split(/\s+/).length>=3;
+  add("Clear topic",topicOk?10:4,10,topicOk?"":"Describe the video in a full sentence so the captions have substance.");
+  const score=Math.round(f.reduce((a,x)=>a+x.score,0));
+  const base={personal:800,business:1200,creator:2500}[S.account.type];
+  const reach=Math.round(base*Math.pow(1.045,score-40)*(score/60));
+  const conv=ACCOUNT_TYPES[S.account.type].convert;
+  const views=[Math.round(reach*0.4),Math.round(reach*2.2)];
+  return {score,factors:f,views,followers:[Math.round(views[0]*conv*0.6),Math.round(views[1]*conv*1.4)]};
+}
+
+function showPlan(out,renderBtn){
+  const s=studio,p=s.plan,r=s.result;renderBtn.disabled=false;
+  const tips=r.factors.filter(x=>x.tip);
+  out.innerHTML=`<hr><div class="row"><div><div class="muted">Viral potential</div><div class="score">${r.score}<span class="muted" style="font-size:18px">/100</span></div>
+   <div class="bar"><i style="width:${r.score}%"></i></div>
+   <p>Estimated views <b>${r.views[0].toLocaleString()}–${r.views[1].toLocaleString()}</b><br>New followers <b>${r.followers[0].toLocaleString()}–${r.followers[1].toLocaleString()}</b></p>
+   <div class="notice">Estimates come from a simple scoring rule (length, pacing, hook, captions, format) and your account type. They're a guide, not a guarantee — real results depend on the platform's algorithm, your audience and timing.</div></div>
+   <div><h3>Edit plan</h3><div class="muted">${p.segs.length} cuts · ${p.length.toFixed(1)}s · ~${p.shot.toFixed(1)}s per shot${p.mode!=="trend"&&s.sampleStats?" (matched to your reference)":""}</div>
+   <p>Hook: <b>${esc(p.hook)}</b></p>
+   ${r.factors.map(x=>`<div class="muted">${x.name}: ${Math.round(x.score)}/${x.max}</div>`).join("")}</div></div>
+   <h3>Suggested improvements</h3><div id="tips">${tips.length?tips.map(t=>`<div class="tip">${esc(t.tip)}</div>`).join(""):'<div class="tip good">Nice — nothing major to fix.</div>'}</div>
+   <div>
+    <button class="s" data-t="faster">⚡ Speed up cuts</button> <button class="s" data-t="shorter">✂️ Make 25% shorter</button> <button class="s" data-t="hook">🪝 Punchier hook</button></div>
+   <h3>Ideas to grow faster</h3>${growthIdeas(p).map(t=>`<div class="tip good">${esc(t)}</div>`).join("")}
+   <div id="res"></div>`;
+  out.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{s.tweaks[b.dataset.t]=true;s.plan=buildPlan();s.result=predict(s.plan);showPlan(out,renderBtn)});
+}
+function growthIdeas(p){const a=S.account,i=[`Post at consistent times — try ${p.platform==="youtube"?"2–4pm":"6–9pm"} local and compare against your own analytics.`,
+  "Reply to the first 10 comments within an hour to boost early engagement.",
+  "Turn this video into a 3-part series and end with “part 2 tomorrow” to earn follows."];
+  if(a.type==="business")i.push("Pin a comment with your offer or link.");if(a.type==="creator")i.push("Post a behind-the-scenes version of this edit to a second platform.");return i}
+
+/* ===== Rendering: plays segments onto a canvas and records canvas + audio ===== */
+async function doRender(out){
+  const s=studio,p=s.plan;if(!p)return;
+  if(!window.MediaRecorder){return alert("This browser can't record video. Try Chrome, Edge or Firefox.")}
+  const res=out.querySelector("#res");res.innerHTML='<p id="pg">Rendering in real time… keep this tab open.</p>';
+  const W=540,H=960,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  const ac=new (window.AudioContext||window.webkitAudioContext)(),dest=ac.createMediaStreamDestination();
+  const vids=s.clips.map(c=>{const v=document.createElement("video");v.src=c.url;v.playsInline=true;v.preload="auto";
+    try{ac.createMediaElementSource(v).connect(dest)}catch(e){}return v});
+  await Promise.all(vids.map(v=>new Promise(r=>v.readyState>=2?r():v.onloadeddata=r)));
+  const stream=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const mt=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(m=>MediaRecorder.isTypeSupported(m));
+  const rec=new MediaRecorder(stream,{mimeType:mt}),chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  const done=new Promise(r=>rec.onstop=r);rec.start(250);
+  let elapsed=0;const wrap=(t,x,y,w,size,col)=>{g.font=`bold ${size}px system-ui,sans-serif`;g.textAlign="center";g.lineWidth=6;g.strokeStyle="#000";g.fillStyle=col;
+    const words=t.split(" ");let line="",ys=[];words.forEach(wd=>{const test=line?line+" "+wd:wd;if(g.measureText(test).width>w&&line){ys.push(line);line=wd}else line=test});ys.push(line);
+    ys.forEach((l,i)=>{g.strokeText(l,x,y+i*size*1.15);g.fillText(l,x,y+i*size*1.15)})};
+  for(const seg of p.segs){const v=vids[seg.clip];v.currentTime=seg.start;await new Promise(r=>v.onseeked=r);v.muted=false;await v.play().catch(()=>{});
+    const t0=performance.now();
+    await new Promise(resolve=>{(function tick(){const dt=(performance.now()-t0)/1000;
+      g.fillStyle="#000";g.fillRect(0,0,W,H);const vw=v.videoWidth||W,vh=v.videoHeight||H,sc=Math.max(W/vw,H/vh);g.drawImage(v,(W-vw*sc)/2,(H-vh*sc)/2,vw*sc,vh*sc); // cover-crop to 9:16
+      const T=elapsed+dt;if(T<2.2&&p.hook)wrap(p.hook,W/2,H*0.2,W-80,44,"#fff");
+      p.caps.forEach(c=>{if(T>=c.at&&T<c.until)wrap(c.text,W/2,H*0.78,W-80,40,"#ffe14d")});
+      if(dt>=seg.len){v.pause();resolve()}else requestAnimationFrame(tick)})()});
+    elapsed+=seg.len;const pg=res.querySelector("#pg");if(pg)pg.textContent=`Rendering… ${Math.round(elapsed/p.length*100)}%`}
+  rec.stop();await done;ac.close();
+  s.blob=new Blob(chunks,{type:"video/webm"});const url=URL.createObjectURL(s.blob);
+  res.innerHTML=`<h3>Your video</h3><video src="${url}" controls style="max-height:520px"></video><p><a href="${url}" download="clipcoach-video.webm"><button class="p">Download</button></a> <button class="s" id="sch">Schedule this post →</button></p>`;
+  res.querySelector("#sch").onclick=()=>{view="schedule";render()};
+}
+
+/* ===== Connections & scheduling ===== */
+function connect(app){
+  const c=$(`<div class="card"><h2>Connect your accounts</h2>
+  ${API_BASE?"":'<div class="notice">Demo mode: <code>API_BASE</code> is empty, so “Connect” only simulates a link and nothing is ever posted. Real posting needs a small backend that completes each platform\'s OAuth login (YouTube Data API, TikTok Content Posting API, Instagram Graph API) and stores the tokens — browsers can\'t do this safely on their own, and TikTok/Instagram require app review before they allow posting.</div>'}
+  <div id="cn"></div></div>`);
+  Object.entries(PLATFORMS).forEach(([k,p])=>{const on=S.conn[k];const r=$(`<div class="clip"><span>${p.icon} ${p.name} — ${on?"connected":"not connected"}</span><button class="${on?"s":"p"}">${on?"Disconnect":"Connect"}</button></div>`);
+    r.querySelector("button").onclick=()=>{
+      if(on){S.conn[k]=false;save();render();return}
+      if(API_BASE)location.href=`${API_BASE}/auth/${k}?return=${encodeURIComponent(location.href)}`;
+      else{S.conn[k]=true;save();render()}};c.querySelector("#cn").append(r)});
+  app.append(c);
+}
+function schedule(app){
+  const s=studio,def=new Date(Date.now()+36e5*3);def.setMinutes(0,0,0);
+  const iso=new Date(def-def.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  const f=$(`<div class="card"><h2>Schedule a post</h2>
+   ${s.blob?'<p class="muted">✅ Using the video you just rendered.</p>':'<p class="muted">Render a video in the Studio first, or attach a file here.</p><input type="file" id="vf" accept="video/*">'}
+   <label>Caption</label><textarea id="cap">${esc(s.plan?s.plan.hook+"\n\n"+s.topic:"")}</textarea>
+   <label>Hashtags</label><input id="ht" value="${esc(PLATFORMS[s.platform].tags)}">
+   <label>Publish at</label><input type="datetime-local" id="dt" value="${iso}">
+   <label>Platforms</label><div id="pp"></div><p><button class="p" id="add">Schedule</button></p></div>`);
+  f.querySelector("#pp").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<label style="display:inline-block;margin-right:14px;color:var(--tx)"><input type="checkbox" style="width:auto" value="${k}" ${S.conn[k]?"checked":"disabled"}> ${p.name}${S.conn[k]?"":" (connect first)"}</label>`).join("");
+  f.querySelector("#add").onclick=()=>{const pl=[...f.querySelectorAll("#pp input:checked")].map(i=>i.value);if(!pl.length)return alert("Connect and pick at least one platform.");
+    const vf=f.querySelector("#vf");S.posts.push({id:Date.now(),at:new Date(f.querySelector("#dt").value).getTime(),platforms:pl,caption:f.querySelector("#cap").value,tags:f.querySelector("#ht").value,video:s.blob?"rendered video":(vf&&vf.files[0]?vf.files[0].name:""),status:"scheduled"});save();render()};
+  app.append(f);
+  const l=$(`<div class="card"><h2>Queue</h2><div id="q"></div></div>`);
+  if(!S.posts.length)l.querySelector("#q").innerHTML='<p class="muted">Nothing scheduled yet.</p>';
+  [...S.posts].sort((a,b)=>a.at-b.at).forEach(p=>{const r=$(`<div class="clip"><span><b>${new Date(p.at).toLocaleString()}</b> · ${p.platforms.map(k=>PLATFORMS[k].name).join(", ")} · <span class="pill">${p.status}</span><br><span class="muted">${esc(p.caption.slice(0,80))}</span></span><button class="s">Remove</button></div>`);
+    r.querySelector("button").onclick=()=>{S.posts=S.posts.filter(x=>x!==p);save();render()};l.querySelector("#q").append(r)});
+  app.append(l);
+}
+/* Due-post runner: only works while the app is open. A real deployment should run this on the backend. */
+async function publishDue(){
+  for(const p of S.posts){if(p.status!=="scheduled"||p.at>Date.now())continue;
+    if(!API_BASE){p.status="simulated (not posted)";continue}
+    try{const r=await fetch(`${API_BASE}/publish`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({platforms:p.platforms,caption:p.caption,tags:p.tags,video:p.video})});p.status=r.ok?"posted":"failed"}catch(e){p.status="failed"}}
+  save()}
+setInterval(()=>{publishDue().then(()=>{if(view==="schedule")render()})},30000);
+render();
+</script>
+</body>
+</html>
