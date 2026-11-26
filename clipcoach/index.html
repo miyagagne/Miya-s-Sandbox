@@ -41,8 +41,11 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 <header><b>🎬 ClipCoach</b><nav id="nav"></nav><span class="muted" id="who"></span></header>
 <main id="app"></main>
 <script>
-/* ===== Config: set API_BASE to a backend that holds platform OAuth tokens to enable real posting ===== */
-const API_BASE = ""; // e.g. "https://api.example.com". Empty = demo mode (nothing is posted anywhere).
+/* ===== Config ===== */
+// When served by clipcoach/server/server.js the app finds the backend itself (LIVE). Opened as a plain file it stays in demo mode.
+let LIVE=null,SERVER_POSTS=[];
+async function detectServer(){try{const r=await fetch("/api/status");const j=await r.json();if(j&&j.live){LIVE=j;await loadServerPosts()}}catch(e){LIVE=null}render()}
+async function loadServerPosts(){try{SERVER_POSTS=await (await fetch("/api/posts")).json()}catch(e){}}
 const PLATFORMS = {
   youtube:{name:"YouTube",icon:"▶️",sweet:[20,58],tags:"#shorts"},
   tiktok:{name:"TikTok",icon:"🎵",sweet:[15,45],tags:"#fyp"},
@@ -76,7 +79,7 @@ function render(){
   document.getElementById("who").textContent=S.account?`${S.account.name} · ${ACCOUNT_TYPES[S.account.type].label}`:"";
   nav.innerHTML="";
   if(S.account)[["dash","Dashboard"],["studio","Studio"],["schedule","Schedule"],["connect","Connections"]].forEach(([k,l])=>{
-    const b=document.createElement("button");b.textContent=l;b.className=view===k?"on":"";b.onclick=()=>{view=k;render()};nav.append(b)});
+    const b=document.createElement("button");b.textContent=l;b.className=view===k?"on":"";b.onclick=async()=>{view=k;if(LIVE&&k==="schedule")await loadServerPosts();render()};nav.append(b)});
   app.innerHTML="";
   ({onboard,dash,studio:studioView,schedule,connect})[view](app);
 }
@@ -301,13 +304,16 @@ async function doRender(out){
 /* ===== Connections & scheduling ===== */
 function connect(app){
   const c=$(`<div class="card"><h2>Connect your accounts</h2>
-  ${API_BASE?"":'<div class="notice">Demo mode: <code>API_BASE</code> is empty, so “Connect” only simulates a link and nothing is ever posted. Real posting needs a small backend that completes each platform\'s OAuth login (YouTube Data API, TikTok Content Posting API, Instagram Graph API) and stores the tokens — browsers can\'t do this safely on their own, and TikTok/Instagram require app review before they allow posting.</div>'}
+  ${LIVE?"":'<div class="notice">Demo mode: no backend found, so “Connect” only simulates a link and nothing is ever posted. Run <code>node clipcoach/server/server.js</code> and open the app from it to post for real (see clipcoach/README.md).</div>'}
   <div id="cn"></div></div>`);
-  Object.entries(PLATFORMS).forEach(([k,p])=>{const on=S.conn[k];const r=$(`<div class="clip"><span>${p.icon} ${p.name} — ${on?"connected":"not connected"}</span><button class="${on?"s":"p"}">${on?"Disconnect":"Connect"}</button></div>`);
-    r.querySelector("button").onclick=()=>{
-      if(on){S.conn[k]=false;save();render();return}
-      if(API_BASE)location.href=`${API_BASE}/auth/${k}?return=${encodeURIComponent(location.href)}`;
-      else{S.conn[k]=true;save();render()}};c.querySelector("#cn").append(r)});
+  Object.entries(PLATFORMS).forEach(([k,p])=>{
+    const L=LIVE&&LIVE.platforms[k],avail=!LIVE||L.available,on=LIVE?(L&&L.connected):S.conn[k];
+    const note=LIVE&&!avail?(L.note||"Not set up on this server."):"";
+    const r=$(`<div class="clip"><span>${p.icon} ${p.name} — ${on?"connected":avail?"not connected":"not available yet"}${note?`<br><span class="muted">${esc(note)}</span>`:""}</span><button class="${on?"s":"p"}" ${avail?"":"disabled"}>${on?"Disconnect":"Connect"}</button></div>`);
+    r.querySelector("button").onclick=async()=>{
+      if(!LIVE){S.conn[k]=!on;save();render();return}
+      if(on){await fetch("/api/disconnect",{method:"POST"});await detectServer();return}
+      location.href=`/auth/${k}?return=${encodeURIComponent(location.href)}`};c.querySelector("#cn").append(r)});
   app.append(c);
 }
 function schedule(app){
@@ -315,27 +321,30 @@ function schedule(app){
   const iso=new Date(def-def.getTimezoneOffset()*6e4).toISOString().slice(0,16);
   const f=$(`<div class="card"><h2>Schedule a post</h2>
    ${s.blob?'<p class="muted">✅ Using the video you just rendered.</p>':'<p class="muted">Render a video in the Studio first, or attach a file here.</p><input type="file" id="vf" accept="video/*">'}
+   ${LIVE?'<p class="muted">Live mode: the video is uploaded to your server and posted at the scheduled time, even if this tab is closed.</p>':""}
    <label>Caption</label><textarea id="cap">${esc(s.plan?s.plan.hook+"\n\n"+s.topic:"")}</textarea>
    <label>Hashtags</label><input id="ht" value="${esc(PLATFORMS[s.platform].tags)}">
    <label>Publish at</label><input type="datetime-local" id="dt" value="${iso}">
    <label>Platforms</label><div id="pp"></div><p><button class="p" id="add">Schedule</button></p></div>`);
-  f.querySelector("#pp").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<label style="display:inline-block;margin-right:14px;color:var(--tx)"><input type="checkbox" style="width:auto" value="${k}" ${S.conn[k]?"checked":"disabled"}> ${p.name}${S.conn[k]?"":" (connect first)"}</label>`).join("");
-  f.querySelector("#add").onclick=()=>{const pl=[...f.querySelectorAll("#pp input:checked")].map(i=>i.value);if(!pl.length)return alert("Connect and pick at least one platform.");
-    const vf=f.querySelector("#vf");S.posts.push({id:Date.now(),at:new Date(f.querySelector("#dt").value).getTime(),platforms:pl,caption:f.querySelector("#cap").value,tags:f.querySelector("#ht").value,video:s.blob?"rendered video":(vf&&vf.files[0]?vf.files[0].name:""),status:"scheduled"});save();render()};
+  f.querySelector("#pp").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<label style="display:inline-block;margin-right:14px;color:var(--tx)"><input type="checkbox" style="width:auto" value="${k}" ${isConn(k)?"checked":"disabled"}> ${p.name}${isConn(k)?"":" (connect first)"}</label>`).join("");
+  f.querySelector("#add").onclick=async()=>{const pl=[...f.querySelectorAll("#pp input:checked")].map(i=>i.value);if(!pl.length)return alert("Connect and pick at least one platform.");
+    const vf=f.querySelector("#vf");
+    if(LIVE){const body=s.blob||(vf&&vf.files[0]);if(!body)return alert("Render a video or attach one first.");
+      const q=new URLSearchParams({platforms:pl.join(","),at:new Date(f.querySelector("#dt").value).getTime(),caption:f.querySelector("#cap").value,tags:f.querySelector("#ht").value});
+      const r=await fetch("/api/posts?"+q,{method:"POST",headers:{"content-type":"video/webm"},body});if(!r.ok)return alert((await r.json()).error||"Upload failed");
+      await loadServerPosts();render();return}S.posts.push({id:Date.now(),at:new Date(f.querySelector("#dt").value).getTime(),platforms:pl,caption:f.querySelector("#cap").value,tags:f.querySelector("#ht").value,video:s.blob?"rendered video":(vf&&vf.files[0]?vf.files[0].name:""),status:"scheduled"});save();render()};
   app.append(f);
   const l=$(`<div class="card"><h2>Queue</h2><div id="q"></div></div>`);
-  if(!S.posts.length)l.querySelector("#q").innerHTML='<p class="muted">Nothing scheduled yet.</p>';
-  [...S.posts].sort((a,b)=>a.at-b.at).forEach(p=>{const r=$(`<div class="clip"><span><b>${new Date(p.at).toLocaleString()}</b> · ${p.platforms.map(k=>PLATFORMS[k].name).join(", ")} · <span class="pill">${p.status}</span><br><span class="muted">${esc(p.caption.slice(0,80))}</span></span><button class="s">Remove</button></div>`);
-    r.querySelector("button").onclick=()=>{S.posts=S.posts.filter(x=>x!==p);save();render()};l.querySelector("#q").append(r)});
+  const list=LIVE?SERVER_POSTS:S.posts;
+  if(!list.length)l.querySelector("#q").innerHTML='<p class="muted">Nothing scheduled yet.</p>';
+  [...list].sort((a,b)=>a.at-b.at).forEach(p=>{const r=$(`<div class="clip"><span><b>${new Date(p.at).toLocaleString()}</b> · ${p.platforms.map(k=>PLATFORMS[k].name).join(", ")} · <span class="pill">${p.status}</span><br><span class="muted">${esc(p.caption.slice(0,80))}${p.results?" · "+Object.entries(p.results).map(([k,v])=>PLATFORMS[k].name+": "+(v.ok?"posted":esc(v.error))).join(" · "):""}</span></span>${p.status==="scheduled"?'<button class="s">Remove</button>':""}</div>`);
+    const rb=r.querySelector("button");if(rb)rb.onclick=async()=>{if(LIVE){await fetch("/api/posts/"+p.id,{method:"DELETE"});await loadServerPosts()}else{S.posts=S.posts.filter(x=>x!==p);save()}render()};l.querySelector("#q").append(r)});
   app.append(l);
 }
-/* Due-post runner: only works while the app is open. A real deployment should run this on the backend. */
-async function publishDue(){
-  for(const p of S.posts){if(p.status!=="scheduled"||p.at>Date.now())continue;
-    if(!API_BASE){p.status="simulated (not posted)";continue}
-    try{const r=await fetch(`${API_BASE}/publish`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({platforms:p.platforms,caption:p.caption,tags:p.tags,video:p.video})});p.status=r.ok?"posted":"failed"}catch(e){p.status="failed"}}
-  save()}
-setInterval(()=>{publishDue().then(()=>{if(view==="schedule")render()})},30000);
+/* Demo-mode runner: marks due posts as simulated. In live mode the server posts them. */
+const isConn=k=>LIVE?!!(LIVE.platforms[k]&&LIVE.platforms[k].connected):!!S.conn[k];
+setInterval(async()=>{if(LIVE){await loadServerPosts()}else{S.posts.forEach(p=>{if(p.status==="scheduled"&&p.at<=Date.now())p.status="simulated (not posted)"});save()}if(view==="schedule")render()},30000);
+detectServer();
 render();
 </script>
 </body>
