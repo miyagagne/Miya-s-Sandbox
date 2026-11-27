@@ -4,41 +4,133 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClipCoach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--tx:#eef0f4;--mut:#9aa3b2;--ac:#7c5cff;--ac2:#22d3a6;--warn:#ffb020;--bad:#ff5c7a}
-@media (prefers-color-scheme:light){:root{--bg:#f5f6f9;--card:#fff;--line:#dfe3ea;--tx:#161a22;--mut:#5d6677}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
-header b{font-size:18px}nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
-nav button{background:none;border:0;color:var(--mut);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
-nav button.on{background:var(--card);color:var(--tx)}
-main{max-width:980px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-h2{margin:0 0 10px;font-size:18px}h3{margin:14px 0 6px;font-size:15px}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
-textarea{min-height:70px}
-button.p,button.s{border:0;border-radius:9px;padding:10px 16px;font:inherit;cursor:pointer}
-button.p{background:var(--ac);color:#fff}button.s{background:var(--line);color:var(--tx)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:200px}
-.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.type{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}.type.on{border-color:var(--ac)}
-.type small{color:var(--mut);display:block;margin-top:4px}
-.muted{color:var(--mut);font-size:13px}.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--line);font-size:12px;margin:2px}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac2)}
-.score{font-size:54px;font-weight:700;line-height:1}
-.tip{border-left:3px solid var(--warn);padding:6px 10px;margin:8px 0;background:var(--bg);border-radius:0 8px 8px 0}
-.tip.good{border-color:var(--ac2)}
-.notice{font-size:13px;color:var(--warn);background:var(--bg);border:1px dashed var(--warn);border-radius:8px;padding:8px 10px;margin:8px 0}
-video,canvas{max-width:100%;border-radius:10px;background:#000}
-.clip{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.clip span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.task{display:flex;gap:8px;align-items:flex-start;padding:6px 0}.task input{width:auto;margin-top:4px}
-hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+/* Direction: a video-editing suite. Timecode mono, a red "record" accent, ink-blue surfaces.
+   The timeline strip is the signature element and reappears from the first screen to the edit plan. */
+:root{
+  --bg:#0a0d14;--card:#111622;--raise:#171d2c;--line:#232b3d;--tx:#e9edf5;--mut:#8b96aa;
+  --ac:#ff5a3c;--good:#35d0b0;--warn:#f5b13d;--bad:#ff6b86;
+  --c0:#5b8cff;--c1:#35d0b0;--c2:#f5b13d;--c3:#c77dff;--c4:#ff8fa3;--glow:rgba(255,90,60,.13);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f2f3f7;--card:#ffffff;--raise:#f6f7fb;--line:#dde1ea;--tx:#121624;--mut:#586277;
+  --ac:#e4401f;--good:#0b9a7d;--warn:#b0700a;--bad:#d8325a;
+  --c0:#3f6ff0;--c1:#0b9a7d;--c2:#d99112;--c3:#a455e8;--c4:#e0566f;--glow:rgba(228,64,31,.09);color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f2f3f7;--card:#ffffff;--raise:#f6f7fb;--line:#dde1ea;--tx:#121624;--mut:#586277;
+  --ac:#e4401f;--good:#0b9a7d;--warn:#b0700a;--bad:#d8325a;
+  --c0:#3f6ff0;--c1:#0b9a7d;--c2:#d99112;--c3:#a455e8;--c4:#e0566f;--glow:rgba(228,64,31,.09);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(60% 380px at 85% -60px,var(--glow),transparent 70%);background-repeat:no-repeat}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:21px;line-height:1.2}h3{font-size:15px;margin:22px 0 8px;letter-spacing:0}
+.eyebrow,label.k,.k{font:500 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+a{color:inherit}
+header{display:flex;align-items:center;gap:22px;padding:12px max(16px,env(safe-area-inset-left,0px));position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:9px;font:700 19px var(--display);letter-spacing:-.02em}
+.logo svg{width:26px;height:26px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav button{background:none;border:0;color:var(--mut);padding:9px 14px;border-radius:8px;cursor:pointer;font:500 14px var(--sans);white-space:nowrap;position:relative}
+nav button:hover{color:var(--tx)}
+nav button.on{color:var(--tx)}
+nav button.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-13px;height:2px;background:var(--ac);border-radius:2px}
+#who{font:500 12px var(--mono);color:var(--mut);white-space:nowrap}
+main{max-width:1040px;margin:0 auto;padding:26px max(16px,env(safe-area-inset-left,0px)) 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.pagehead{margin:6px 0 22px}.pagehead h1{font-size:34px;line-height:1.1}.pagehead p{margin:6px 0 0;color:var(--mut)}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.step .n{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--raise);display:grid;place-items:center;font:500 12px var(--mono);color:var(--mut)}
+label{display:block;font-size:13px;font-weight:500;color:var(--mut);margin:14px 0 6px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--mut) 55%,var(--line))}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+textarea{min-height:76px;resize:vertical}
+input[type=file]{padding:8px;border-style:dashed;color:var(--mut)}
+input[type=file]::file-selector-button{margin-right:12px;border:0;border-radius:8px;padding:7px 13px;background:var(--raise);color:var(--tx);font:500 13px var(--sans);cursor:pointer}
+input[type=checkbox]{appearance:none;width:19px;height:19px;padding:0;border-radius:6px;display:inline-grid;place-items:center;vertical-align:-4px;margin-right:8px;cursor:pointer;flex:none}
+input[type=checkbox]:checked{background:var(--ac);border-color:var(--ac)}
+input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+input[type=checkbox]:disabled{opacity:.4;cursor:not-allowed}
+button{font-family:var(--sans)}
+button.p,button.s{border-radius:10px;padding:10px 18px;font:600 14px var(--sans);cursor:pointer;transition:transform .12s,filter .15s,background .15s}
+button.p{background:var(--ac);border:0;color:#fff}button.p:hover{filter:brightness(1.1)}button.p:active{transform:translateY(1px)}
+button.s{background:var(--raise);border:1px solid var(--line);color:var(--tx)}button.s:hover{border-color:var(--mut)}
+button:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1;min-width:190px}
+.muted{color:var(--mut);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--raise);border:1px solid var(--line);font:500 11px var(--mono);letter-spacing:.03em}
+.pill.posted{color:var(--good);border-color:color-mix(in srgb,var(--good) 50%,var(--line))}
+.pill.failed{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
+.pill.scheduled{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
+.bar{height:8px;background:var(--raise);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good);border-radius:6px}
+.notice{font-size:13px;color:var(--mut);background:var(--raise);border:1px dashed color-mix(in srgb,var(--warn) 55%,var(--line));border-radius:10px;padding:10px 12px;margin:12px 0}
+.notice code{font-family:var(--mono);font-size:12px;color:var(--tx)}
+.clip{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.clip:last-child{border-bottom:0}.clip>span{flex:1;min-width:0}
+.clip button{padding:6px 11px}
+.plat{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--raise);border:1px solid var(--line);font:500 11px var(--mono);margin-right:12px;vertical-align:middle}
+.task{display:flex;gap:6px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);color:var(--tx);margin:0;font-size:15px;font-weight:400;cursor:pointer}
+.task:last-child{border-bottom:0}.task input{margin-top:3px}
+.task:has(input:checked) span{color:var(--mut);text-decoration:line-through}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+/* onboarding */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start;padding-top:10px}
+.hero h1{font-size:clamp(38px,6vw,62px);line-height:1;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero .lede{color:var(--mut);font-size:17px;max-width:46ch;margin:0 0 26px}
+.types{display:grid;gap:10px}
+.type{border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.type:hover{border-color:var(--mut)}
+.type.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--bg))}
+.type{display:grid;grid-template-columns:30px 1fr;column-gap:14px;align-items:center}.type svg{width:28px;height:28px;grid-row:span 2;color:var(--mut)}.type.on svg{color:var(--ac)}
+.type b{font:600 15px var(--display);display:block}.type small{color:var(--mut);display:block;margin-top:3px;font-size:12.5px;line-height:1.4}
+.checks label{display:inline-flex;align-items:center;margin:4px 16px 4px 0;color:var(--tx);font-weight:400}
+
+/* timeline (signature) */
+.tl{display:grid;grid-template-columns:58px 1fr;gap:6px 12px;font-size:11px}
+.tl .lab{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);align-self:center}
+.tl .ruler{position:relative;height:20px;margin-right:22px}
+.tl .ruler i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);font-style:normal}
+.tl .ruler i b{position:absolute;top:2px;left:5px;font:400 10.5px var(--mono);color:var(--mut)}
+.tl .track{position:relative;height:38px;background:var(--bg);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-right:22px}
+.tl .track.sm{height:24px}
+.seg{position:absolute;top:4px;bottom:4px;border-radius:5px;border:1.5px solid var(--card)}
+.seg.c0{background:var(--c0)}.seg.c1{background:var(--c1)}.seg.c2{background:var(--c2)}.seg.c3{background:var(--c3)}.seg.c4{background:var(--c4)}
+.blk{position:absolute;top:3px;bottom:3px;border-radius:5px;display:grid;place-items:center;font:500 10px var(--mono);overflow:hidden;white-space:nowrap}
+.blk.hook{background:var(--ac);color:#fff;letter-spacing:.06em;text-transform:uppercase}
+.blk.cap{background:color-mix(in srgb,var(--warn) 30%,var(--bg));border:1px solid color-mix(in srgb,var(--warn) 60%,var(--bg))}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+
+/* plan panel */
+.plan{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:center}
+.gauge{position:relative;width:190px;height:190px;margin:0 auto}
+.ring{width:100%;height:100%}
+.score{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 54px/1 var(--display);font-variant-numeric:tabular-nums}
+.score small{font:500 12px var(--mono);color:var(--mut);margin-top:6px;display:block;letter-spacing:.06em}
+.est{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.est div{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.est b{display:block;font:700 22px var(--display);font-variant-numeric:tabular-nums;margin-top:2px}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin-top:16px}
+.fx .bar{height:5px;margin-top:5px}
+.fx span{font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between}
+.fx span em{font:500 12px var(--mono);font-style:normal;color:var(--tx)}
+.tip{display:flex;gap:10px;margin:8px 0;padding:11px 14px;background:var(--raise);border:1px solid var(--line);border-radius:12px}
+.tip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-top:7px}
+.tip.good::before{background:var(--good)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+video,canvas{max-width:100%;border-radius:12px;background:#000}
+@media (max-width:760px){.hero,.plan{grid-template-columns:1fr}.hero{gap:28px}.tl{grid-template-columns:44px 1fr}.pagehead h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><b>🎬 ClipCoach</b><nav id="nav"></nav><span class="muted" id="who"></span></header>
+<header><div class="logo"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="var(--ac)"/><path d="M10 7.5v11l8.5-5.5z" fill="#fff"/><path d="M6 3v20" stroke="var(--bg)" stroke-width="1.6" stroke-dasharray="2 2.6"/></svg>ClipCoach</div><nav id="nav"></nav><span class="muted" id="who"></span></header>
 <main id="app"></main>
 <script>
 /* ===== Config ===== */
@@ -47,9 +139,9 @@ let LIVE=null,SERVER_POSTS=[];
 async function detectServer(){try{const r=await fetch("/api/status");const j=await r.json();if(j&&j.live){LIVE=j;await loadServerPosts()}}catch(e){LIVE=null}render()}
 async function loadServerPosts(){try{SERVER_POSTS=await (await fetch("/api/posts")).json()}catch(e){}}
 const PLATFORMS = {
-  youtube:{name:"YouTube",icon:"▶️",sweet:[20,58],tags:"#shorts"},
-  tiktok:{name:"TikTok",icon:"🎵",sweet:[15,45],tags:"#fyp"},
-  instagram:{name:"Instagram Reels",icon:"📸",sweet:[15,40],tags:"#reels"}
+  youtube:{name:"YouTube",icon:"YT",sweet:[20,58],tags:"#shorts"},
+  tiktok:{name:"TikTok",icon:"TT",sweet:[15,45],tags:"#fyp"},
+  instagram:{name:"Instagram Reels",icon:"IG",sweet:[15,40],tags:"#reels"}
 };
 const ACCOUNT_TYPES = {
   personal:{label:"Personal",desc:"Grow your own page and share your life.",goals:["followers","views"],convert:0.010},
@@ -73,6 +165,24 @@ const studio={clips:[],sample:null,sampleStats:null,topic:"",mode:"trend",platfo
 const $=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+
+const GLYPH={personal:'<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="9" r="4.5"/><path d="M4.5 22c1-4.5 4.4-6.5 8.5-6.5s7.5 2 8.5 6.5"/></svg>',
+ business:'<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="8" width="19" height="13" rx="2.5"/><path d="M9.5 8V5.5h7V8M3.5 14h19"/></svg>',
+ creator:'<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="20" height="16" rx="3"/><path d="M11 9.5v7l5.5-3.5z" fill="currentColor"/></svg>'};
+const fmtT=t=>Math.floor(t/60)+":"+String(Math.round(t%60)).padStart(2,"0");
+function timeline(p,mini){
+  const L=Math.max(1,p.length),step=L>40?10:L>15?5:2;let ticks="";
+  for(let t=0;t<L-0.4;t+=step)ticks+=`<i style="left:${t/L*100}%"><b>${fmtT(t)}</b></i>`;
+  let acc=0;const vid=p.segs.map(g=>{const l=acc/L*100;acc+=g.len;return `<span class="seg c${g.clip%5}" style="left:${l}%;width:${g.len/L*100}%" title="Clip ${g.clip+1}"></span>`}).join("");
+  const hook=p.hook?`<span class="blk hook" style="left:.5%;width:${Math.min(2.2,L)/L*100}%">Hook</span>`:"";
+  const caps=p.caps.filter(c=>c.at<L).map(c=>`<span class="blk cap" style="left:${c.at/L*100}%;width:${(Math.min(c.until,L)-c.at)/L*100}%"></span>`).join("");
+  return `<div class="tl"><span></span><div class="ruler">${ticks}</div>
+   <span class="lab">Video</span><div class="track">${vid}</div>
+   <span class="lab">Hook</span><div class="track sm">${hook}</div>
+   <span class="lab">Caption</span><div class="track sm">${caps}</div></div>`}
+function ringSVG(score){const r=52,c=2*Math.PI*r,col=score>=70?"var(--good)":score>=45?"var(--warn)":"var(--bad)";
+  return `<svg viewBox="0 0 130 130" class="ring" role="img" aria-label="Viral score ${score} out of 100"><circle cx="65" cy="65" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="65" cy="65" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c*score/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 65 65)"/></svg>`}
+
 /* ===== Layout ===== */
 function render(){
   const nav=document.getElementById("nav"),app=document.getElementById("app");
@@ -87,16 +197,24 @@ function render(){
 /* ===== Onboarding / account ===== */
 function onboard(app){
   let type="creator";
-  const el=$(`<div class="card"><h2>Welcome — create your account</h2>
-   <p class="muted">What kind of account do you want?</p><div class="types" id="types"></div>
-   <label>Your name or brand</label><input id="nm" placeholder="e.g. Maya's Bakery">
-   <label>Niche / topic</label><input id="ni" placeholder="e.g. baking, fitness, gaming">
-   <label>Platforms you post on</label><div id="pl"></div>
-   <p class="muted">Your account and data stay in this browser (localStorage). No sign-up server is involved.</p>
-   <button class="p" id="go">Create account</button></div>`);
+  const demo={length:30,hook:"x",segs:[[0,3],[1,2],[0,4],[2,2],[1,5],[3,3],[0,2],[2,4],[1,3],[3,2]].map(([clip,len])=>({clip,len})),
+    caps:[{at:2.5,until:6.5},{at:7,until:11},{at:11.5,until:16},{at:17,until:21},{at:22,until:26}]};
+  const el=$(`<div class="hero"><div>
+    <div class="eyebrow" style="margin-bottom:14px">Edit · Predict · Post</div>
+    <h1>Turn raw clips into videos that <em>grow</em> your following.</h1>
+    <p class="lede">Drop in your footage, say what it's about, and ClipCoach cuts it to the pace that works on each platform, scores its viral potential, and schedules it for you.</p>
+    <div class="card" style="padding:18px 18px 14px">${timeline(demo)}<div class="muted" style="margin-top:10px">Example edit plan: ten cuts, a hook and captions on a 0:30 timeline.</div></div>
+   </div>
+   <div class="card"><div class="step"><h2>Create your account</h2></div>
+   <div class="types" id="types"></div>
+   <label for="nm">Your name or brand</label><input id="nm" placeholder="e.g. Maya's Bakery">
+   <label for="ni">Niche</label><input id="ni" placeholder="e.g. baking, fitness, gaming">
+   <label>Platforms you post on</label><div class="checks" id="pl"></div>
+   <p class="muted">Your account and data stay in this browser. There is no sign-up server.</p>
+   <button class="p" id="go" style="width:100%">Create account</button></div></div>`);
   const tbox=el.querySelector("#types");
-  const draw=()=>{tbox.innerHTML="";for(const k in ACCOUNT_TYPES){const d=$(`<div class="type ${k===type?"on":""}"><b>${ACCOUNT_TYPES[k].label}</b><small>${ACCOUNT_TYPES[k].desc}</small></div>`);d.onclick=()=>{type=k;draw()};tbox.append(d)}};draw();
-  el.querySelector("#pl").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<label style="display:inline-block;margin-right:14px;color:var(--tx)"><input type="checkbox" style="width:auto" value="${k}" checked> ${p.name}</label>`).join("");
+  const draw=()=>{tbox.innerHTML="";for(const k in ACCOUNT_TYPES){const d=$(`<div class="type ${k===type?"on":""}" role="button" tabindex="0">${GLYPH[k]}<b>${ACCOUNT_TYPES[k].label}</b><small>${ACCOUNT_TYPES[k].desc}</small></div>`);d.onclick=()=>{type=k;draw()};d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();type=k;draw()}};tbox.append(d)}};draw();
+  el.querySelector("#pl").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<label><input type="checkbox" value="${k}" checked>${p.name}</label>`).join("");
   el.querySelector("#go").onclick=()=>{
     const name=el.querySelector("#nm").value.trim();if(!name)return alert("Please enter a name.");
     S.account={name,type,niche:el.querySelector("#ni").value.trim(),platforms:[...el.querySelectorAll("#pl input:checked")].map(i=>i.value)};
@@ -107,7 +225,9 @@ function onboard(app){
 /* ===== Dashboard: goals + coaching tasks ===== */
 function dash(app){
   const a=S.account,t=ACCOUNT_TYPES[a.type];
-  const g=$(`<div class="card"><h2>Your goals</h2><div id="gl"></div><hr><h3>Add a goal</h3>
+  const hr=new Date().getHours(),greet=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
+  app.append($(`<div class="pagehead"><div class="eyebrow">${esc(t.label)} account${a.niche?" · "+esc(a.niche):""}</div><h1>${greet}, ${esc(a.name)}.</h1><p>Here is where your goals stand and what to do today.</p></div>`));
+  const g=$(`<div class="card"><h2 style="margin-bottom:6px">Your goals</h2><div id="gl"></div><hr><h3>Add a goal</h3>
    <div class="row"><div><label>Metric</label><select id="gm">${t.goals.map(m=>`<option>${m}</option>`).join("")}</select></div>
    <div><label>Current</label><input id="gc" type="number" min="0" value="0"></div>
    <div><label>Target</label><input id="gt" type="number" min="1" value="1000"></div>
@@ -119,10 +239,11 @@ function dash(app){
     const pct=Math.min(100,Math.round(x.current/x.target*100));
     const days=x.deadline?Math.max(1,Math.ceil((new Date(x.deadline)-Date.now())/864e5)):null;
     const need=days?Math.ceil((x.target-x.current)/days):null;
-    const d=$(`<div style="margin:10px 0"><b>${x.metric}</b>: ${x.current} / ${x.target} (${pct}%)
-      ${need>0?`<span class="muted"> · need ≈ ${need}/day for ${days} days</span>`:""}
+    const d=$(`<div style="margin:16px 0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px"><b style="font:600 16px var(--display);text-transform:capitalize">${x.metric}</b><span style="font:500 13px var(--mono);font-variant-numeric:tabular-nums">${x.current.toLocaleString()} / ${x.target.toLocaleString()} · ${pct}%</span></div>
+      
       <div class="bar"><i style="width:${pct}%"></i></div>
-      <input type="number" min="0" value="${x.current}" style="width:110px;margin-top:6px" title="Update current"> <button class="s">Update</button> <button class="s">Remove</button></div>`);
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><span class="muted" style="flex:1;min-width:150px">${need>0?`Need about <b style="color:var(--tx)">${need}/day</b> for ${days} days`:""}</span>
+      <input type="number" min="0" value="${x.current}" style="width:110px" aria-label="Current ${x.metric}"><button class="s">Update</button><button class="s">Remove</button></div></div>`);
     const [up,rm]=d.querySelectorAll("button");
     up.onclick=()=>{x.current=+d.querySelector("input").value;save();render()};rm.onclick=()=>{S.goals.splice(i,1);save();render()};gl.append(d)});
   g.querySelector("#ga").onclick=()=>{S.goals.push({metric:g.querySelector("#gm").value,current:+g.querySelector("#gc").value,target:+g.querySelector("#gt").value,deadline:g.querySelector("#gd").value});save();render()};
@@ -130,7 +251,7 @@ function dash(app){
 
   const day=new Date().toISOString().slice(0,10);S.done[day]=S.done[day]||{};
   const tasks=coachTasks();
-  const c=$(`<div class="card"><h2>Today's growth tasks</h2><div id="tk"></div><p class="muted">Tasks adapt to your account type, goals and how much you've scheduled.</p></div>`);
+  const c=$(`<div class="card"><h2 style="margin-bottom:6px">Today's growth tasks</h2><div id="tk"></div><p class="muted">Tasks adapt to your account type, goals and how much you've scheduled.</p></div>`);
   tasks.forEach((tx,i)=>{const r=$(`<label class="task" style="color:var(--tx);margin:0"><input type="checkbox" ${S.done[day][i]?"checked":""}><span>${esc(tx)}</span></label>`);
     r.querySelector("input").onchange=e=>{S.done[day][i]=e.target.checked;save()};c.querySelector("#tk").append(r)});
   app.append(c);
@@ -153,22 +274,22 @@ function coachTasks(){
 function studioView(app){
   const s=studio,a=S.account;
   const wrap=$(`<div>
-  <div class="card"><h2>1 · Your clips</h2>
+  <div class="card"><div class="step"><span class="n">1</span><h2>Your clips</h2></div>
    <input type="file" id="clips" accept="video/*" multiple>
    <div id="cl"></div>
-   <label>What is the video about?</label><textarea id="tp" placeholder="e.g. 3 mistakes beginners make when proofing sourdough">${esc(s.topic)}</textarea>
+   <label for="tp">What is the video about?</label><textarea id="tp" placeholder="e.g. 3 mistakes beginners make when proofing sourdough">${esc(s.topic)}</textarea>
    <div class="row"><div><label>Post to</label><select id="pf">${Object.entries(PLATFORMS).map(([k,p])=>`<option value="${k}" ${s.platform===k?"selected":""}>${p.name}</option>`).join("")}</select></div>
    <div><label>Target length (seconds)</label><input id="tg" type="number" min="5" max="90" value="${s.target}"></div></div>
    <label>Hook text (first seconds on screen — leave blank to auto-write)</label><input id="hk" value="${esc(s.hook)}">
-   <label style="color:var(--tx)"><input type="checkbox" id="cp" style="width:auto" ${s.captions?"checked":""}> Burn in captions</label></div>
+   <label style="color:var(--tx);font-weight:400;display:flex;align-items:center"><input type="checkbox" id="cp" ${s.captions?"checked":""}>Burn in captions</label></div>
 
-  <div class="card"><h2>2 · Editing style</h2>
+  <div class="card"><div class="step"><span class="n">2</span><h2>Editing style</h2></div>
    <select id="md"><option value="trend" ${s.mode==="trend"?"selected":""}>Use best-practice data for what grows on this platform</option>
    <option value="sample" ${s.mode==="sample"?"selected":""}>Match my own edited sample video</option>
    <option value="url" ${s.mode==="url"?"selected":""}>Match a video from social media (link or downloaded file)</option></select>
    <div id="md-extra"></div></div>
 
-  <div class="card"><h2>3 · Plan, predict, render</h2>
+  <div class="card"><div class="step"><span class="n">3</span><h2>Plan, predict, render</h2></div>
    <button class="p" id="plan">Analyze &amp; build edit plan</button> <button class="s" id="render" disabled>Render video</button>
    <div id="out"></div></div></div>`);
   app.append(wrap);
@@ -250,17 +371,18 @@ function predict(p){
 
 function showPlan(out,renderBtn){
   const s=studio,p=s.plan,r=s.result;renderBtn.disabled=false;
-  const tips=r.factors.filter(x=>x.tip);
-  out.innerHTML=`<hr><div class="row"><div><div class="muted">Viral potential</div><div class="score">${r.score}<span class="muted" style="font-size:18px">/100</span></div>
-   <div class="bar"><i style="width:${r.score}%"></i></div>
-   <p>Estimated views <b>${r.views[0].toLocaleString()}–${r.views[1].toLocaleString()}</b><br>New followers <b>${r.followers[0].toLocaleString()}–${r.followers[1].toLocaleString()}</b></p>
-   <div class="notice">Estimates come from a simple scoring rule (length, pacing, hook, captions, format) and your account type. They're a guide, not a guarantee — real results depend on the platform's algorithm, your audience and timing.</div></div>
-   <div><h3>Edit plan</h3><div class="muted">${p.segs.length} cuts · ${p.length.toFixed(1)}s · ~${p.shot.toFixed(1)}s per shot${p.mode!=="trend"&&s.sampleStats?" (matched to your reference)":""}</div>
-   <p>Hook: <b>${esc(p.hook)}</b></p>
-   ${r.factors.map(x=>`<div class="muted">${x.name}: ${Math.round(x.score)}/${x.max}</div>`).join("")}</div></div>
-   <h3>Suggested improvements</h3><div id="tips">${tips.length?tips.map(t=>`<div class="tip">${esc(t.tip)}</div>`).join(""):'<div class="tip good">Nice — nothing major to fix.</div>'}</div>
-   <div>
-    <button class="s" data-t="faster">⚡ Speed up cuts</button> <button class="s" data-t="shorter">✂️ Make 25% shorter</button> <button class="s" data-t="hook">🪝 Punchier hook</button></div>
+  const tips=r.factors.filter(x=>x.tip),n=v=>v.toLocaleString();
+  const col=v=>v>=.75?"var(--good)":v>=.45?"var(--warn)":"var(--bad)";
+  out.innerHTML=`<hr>
+   <div class="plan"><div class="gauge">${ringSVG(r.score)}<div class="score">${r.score}<small>VIRAL SCORE</small></div></div>
+   <div><div class="est"><div><span class="k">Est. views</span><b>${n(r.views[0])}–${n(r.views[1])}</b></div><div><span class="k">New followers</span><b>${n(r.followers[0])}–${n(r.followers[1])}</b></div></div>
+   <div class="fx">${r.factors.map(x=>`<div><span>${x.name}<em>${Math.round(x.score)}/${x.max}</em></span><div class="bar"><i style="width:${x.score/x.max*100}%;background:${col(x.score/x.max)}"></i></div></div>`).join("")}</div></div></div>
+   <div class="notice">Estimates come from a simple scoring rule (length, pacing, hook, captions, format) and your account type. Treat them as a guide. Real results depend on the platform's algorithm, your audience and timing.</div>
+   <h3>Edit plan</h3>${timeline(p)}
+   <div class="legend"><span class="pill">${p.segs.length} cuts</span><span class="pill">${fmtT(p.length)} long</span><span class="pill">${p.shot.toFixed(1)}s per shot${p.mode!=="trend"&&s.sampleStats?" · matched to your reference":""}</span></div>
+   <p style="margin:14px 0 0"><span class="k">Hook</span><br><b style="font:600 17px var(--display)">${esc(p.hook)}</b></p>
+   <h3>Suggested improvements</h3><div id="tips">${tips.length?tips.map(t=>`<div class="tip">${esc(t.tip)}</div>`).join(""):'<div class="tip good">Nothing major to fix.</div>'}</div>
+   <div class="actions"><button class="s" data-t="faster">Speed up cuts</button><button class="s" data-t="shorter">Make 25% shorter</button><button class="s" data-t="hook">Punchier hook</button></div>
    <h3>Ideas to grow faster</h3>${growthIdeas(p).map(t=>`<div class="tip good">${esc(t)}</div>`).join("")}
    <div id="res"></div>`;
   out.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{s.tweaks[b.dataset.t]=true;s.plan=buildPlan();s.result=predict(s.plan);showPlan(out,renderBtn)});
@@ -309,7 +431,7 @@ function connect(app){
   Object.entries(PLATFORMS).forEach(([k,p])=>{
     const L=LIVE&&LIVE.platforms[k],avail=!LIVE||L.available,on=LIVE?(L&&L.connected):S.conn[k];
     const note=LIVE&&!avail?(L.note||"Not set up on this server."):"";
-    const r=$(`<div class="clip"><span>${p.icon} ${p.name} — ${on?"connected":avail?"not connected":"not available yet"}${note?`<br><span class="muted">${esc(note)}</span>`:""}</span><button class="${on?"s":"p"}" ${avail?"":"disabled"}>${on?"Disconnect":"Connect"}</button></div>`);
+    const r=$(`<div class="clip"><span><span class="plat">${p.icon}</span>${p.name} · ${on?"connected":avail?"not connected":"not available yet"}${note?`<br><span class="muted">${esc(note)}</span>`:""}</span><button class="${on?"s":"p"}" ${avail?"":"disabled"}>${on?"Disconnect":"Connect"}</button></div>`);
     r.querySelector("button").onclick=async()=>{
       if(!LIVE){S.conn[k]=!on;save();render();return}
       if(on){await fetch("/api/disconnect",{method:"POST"});await detectServer();return}
@@ -319,14 +441,14 @@ function connect(app){
 function schedule(app){
   const s=studio,def=new Date(Date.now()+36e5*3);def.setMinutes(0,0,0);
   const iso=new Date(def-def.getTimezoneOffset()*6e4).toISOString().slice(0,16);
-  const f=$(`<div class="card"><h2>Schedule a post</h2>
+  const f=$(`<div class="card"><div class="step"><h2>Schedule a post</h2></div>
    ${s.blob?'<p class="muted">✅ Using the video you just rendered.</p>':'<p class="muted">Render a video in the Studio first, or attach a file here.</p><input type="file" id="vf" accept="video/*">'}
    ${LIVE?'<p class="muted">Live mode: the video is uploaded to your server and posted at the scheduled time, even if this tab is closed.</p>':""}
    <label>Caption</label><textarea id="cap">${esc(s.plan?s.plan.hook+"\n\n"+s.topic:"")}</textarea>
    <label>Hashtags</label><input id="ht" value="${esc(PLATFORMS[s.platform].tags)}">
    <label>Publish at</label><input type="datetime-local" id="dt" value="${iso}">
    <label>Platforms</label><div id="pp"></div><p><button class="p" id="add">Schedule</button></p></div>`);
-  f.querySelector("#pp").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<label style="display:inline-block;margin-right:14px;color:var(--tx)"><input type="checkbox" style="width:auto" value="${k}" ${isConn(k)?"checked":"disabled"}> ${p.name}${isConn(k)?"":" (connect first)"}</label>`).join("");
+  f.querySelector("#pp").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<label style="display:inline-flex;align-items:center;margin:4px 16px 4px 0;color:var(--tx);font-weight:400"><input type="checkbox" value="${k}" ${isConn(k)?"checked":"disabled"}>${p.name}${isConn(k)?"":" (connect first)"}</label>`).join("");
   f.querySelector("#add").onclick=async()=>{const pl=[...f.querySelectorAll("#pp input:checked")].map(i=>i.value);if(!pl.length)return alert("Connect and pick at least one platform.");
     const vf=f.querySelector("#vf");
     if(LIVE){const body=s.blob||(vf&&vf.files[0]);if(!body)return alert("Render a video or attach one first.");
@@ -337,7 +459,7 @@ function schedule(app){
   const l=$(`<div class="card"><h2>Queue</h2><div id="q"></div></div>`);
   const list=LIVE?SERVER_POSTS:S.posts;
   if(!list.length)l.querySelector("#q").innerHTML='<p class="muted">Nothing scheduled yet.</p>';
-  [...list].sort((a,b)=>a.at-b.at).forEach(p=>{const r=$(`<div class="clip"><span><b>${new Date(p.at).toLocaleString()}</b> · ${p.platforms.map(k=>PLATFORMS[k].name).join(", ")} · <span class="pill">${p.status}</span><br><span class="muted">${esc(p.caption.slice(0,80))}${p.results?" · "+Object.entries(p.results).map(([k,v])=>PLATFORMS[k].name+": "+(v.ok?"posted":esc(v.error))).join(" · "):""}</span></span>${p.status==="scheduled"?'<button class="s">Remove</button>':""}</div>`);
+  [...list].sort((a,b)=>a.at-b.at).forEach(p=>{const r=$(`<div class="clip"><span><b>${new Date(p.at).toLocaleString()}</b> · ${p.platforms.map(k=>PLATFORMS[k].name).join(", ")} · <span class="pill ${p.status.split(" ")[0]}">${p.status}</span><br><span class="muted">${esc(p.caption.slice(0,80))}${p.results?" · "+Object.entries(p.results).map(([k,v])=>PLATFORMS[k].name+": "+(v.ok?"posted":esc(v.error))).join(" · "):""}</span></span>${p.status==="scheduled"?'<button class="s">Remove</button>':""}</div>`);
     const rb=r.querySelector("button");if(rb)rb.onclick=async()=>{if(LIVE){await fetch("/api/posts/"+p.id,{method:"DELETE"});await loadServerPosts()}else{S.posts=S.posts.filter(x=>x!==p);save()}render()};l.querySelector("#q").append(r)});
   app.append(l);
 }
