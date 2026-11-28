@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Merge Garden</title>
+<style>
+:root{--bg:#fdf6ec;--card:#fff;--ink:#3b2f2f;--accent:#ff7a59;--green:#4caf7d;--gold:#f5b700;--shadow:0 4px 0 rgba(0,0,0,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100dvh;display:flex;justify-content:center}
+#app{width:100%;max-width:440px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.pill{background:var(--card);border-radius:999px;padding:6px 12px;font-weight:700;box-shadow:var(--shadow);font-size:15px;white-space:nowrap}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 14px;background:var(--accent);color:#fff;box-shadow:var(--shadow);cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+button.alt{background:var(--green)} button.gold{background:var(--gold);color:#3b2f2f} button.ghost{background:#eadfce;color:var(--ink)}
+button:disabled{opacity:.45}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.hud{display:flex;justify-content:space-between;align-items:center}
+.next{display:flex;align-items:center;gap:8px;font-weight:800}
+.next .cell{width:52px;height:52px;font-size:30px}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--board,#e8d9bf);padding:8px;border-radius:20px;aspect-ratio:1}
+.cell{background:rgba(255,255,255,.55);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,9vw,40px);transition:transform .15s}
+.cell.pop{animation:pop .3s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.lvl{position:absolute;font-size:10px;opacity:.5;margin:30px 0 0 30px}
+.room{background:var(--card);border-radius:18px;padding:10px 12px;box-shadow:var(--shadow)}
+.bar{height:12px;background:#eee;border-radius:99px;overflow:hidden;margin-top:6px}.bar>i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.scene{font-size:26px;letter-spacing:4px;min-height:34px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:440px;max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.item .t{flex:1;font-weight:700}.item small{display:block;font-weight:500;opacity:.7}
+.item button{padding:8px 12px;min-width:76px}
+h2,h3{margin:4px 0}
+.tag{background:var(--gold);border-radius:6px;padding:1px 6px;font-size:11px;margin-left:6px}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:99px;opacity:0;transition:opacity .25s;z-index:20;pointer-events:none}
+#toast.on{opacity:1}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div class="pill">🪙 <span id="coins">0</span></div>
+    <div class="pill">💎 <span id="gems">0</span></div>
+    <button class="gold" id="shopBtn">🛍️ Shop</button>
+  </div>
+
+  <div class="room">
+    <div class="hud"><b id="roomName"></b><span id="roomPct"></span></div>
+    <div class="scene" id="scene"></div>
+    <div class="bar"><i id="roomBar"></i></div>
+    <div class="row" style="margin-top:8px"><button class="alt" id="buildBtn"></button></div>
+  </div>
+
+  <div class="hud">
+    <div class="pill">Score <span id="score">0</span></div>
+    <div class="next">Next <div class="cell" id="next"></div></div>
+    <div class="pill">Best <span id="best">0</span></div>
+  </div>
+
+  <div id="board"></div>
+
+  <div class="row">
+    <button class="ghost" id="undoBtn">↩️ Undo (<span id="undoN">0</span>)</button>
+    <button class="ghost" id="swapBtn">🔀 Swap Next</button>
+    <button class="ghost" id="newBtn">🔄 New</button>
+  </div>
+  <div class="center" style="font-size:12px;opacity:.6">Tap an empty square. Match 3+ touching to merge up. Prototype: purchases are simulated.</div>
+</div>
+
+<div class="modal" id="shop" style="z-index:12"><div class="sheet" id="shopBody"></div></div>
+<div class="modal" id="over"><div class="sheet center" id="overBody"></div></div>
+<div class="modal" id="ad" style="align-items:center;z-index:14"><div class="sheet center" style="border-radius:24px;max-width:320px"><h3>📺 Ad</h3><div id="adTxt"></div><button id="adClose" disabled>Wait…</button></div></div>
+<div id="toast"></div>
+
+<script>
+// ===== Config =====
+const N=5, MAXL=8;
+const SKINS={
+  garden:{name:'Garden',icon:'🌻',set:['🌱','🌿','🌷','🌻','🌳','🏡','⛲','🏰'],price:0,board:'#e8d9bf'},
+  sweets:{name:'Sweets',icon:'🍰',set:['🍬','🍭','🧁','🍩','🍰','🎂','🍨','🏪'],price:200,board:'#f6d5e2'},
+  pets:{name:'Pets',icon:'🐱',set:['🐣','🐥','🐹','🐰','🐱','🐶','🦊','🦁'],price:200,board:'#d7e8f5'},
+  space:{name:'Space (premium)',icon:'🚀',set:['⭐','🌙','🪐','☄️','🛰️','🚀','🌍','🌌'],gems:120,board:'#2d3047'},
+};
+const ROOMS=[
+  {name:'Sunny Porch',steps:['🪴','🪑','🌸','🏮','🦋'],cost:[50,120,250,400,700]},
+  {name:'Cozy Kitchen',steps:['🍳','☕','🥐','🕯️','🐈'],cost:[600,900,1300,1800,2600]},
+  {name:'Dream Library',steps:['📚','🛋️','🪔','🖼️','🦉'],cost:[2500,3500,5000,7000,10000]},
+];
+const SHOP=[
+  {id:'starter',name:'Starter Pack',desc:'500 🪙 + 50 💎 + 3 undos + Space skin',price:'$1.99',tag:'ONE TIME',once:true,give:{coins:500,gems:50,undo:3,skin:'space'}},
+  {id:'noads',name:'Remove Ads',desc:'No more interstitials. Forever.',price:'$3.99',once:true,give:{noads:1}},
+  {id:'gems1',name:'Handful of Gems',desc:'80 💎',price:'$0.99',give:{gems:80}},
+  {id:'gems2',name:'Bag of Gems',desc:'450 💎 (+bonus)',price:'$4.99',tag:'BEST VALUE',give:{gems:450}},
+  {id:'pass',name:'Garden Pass',desc:'+25% coins on every merge & 1 free Continue per game',price:'$4.99/mo',once:true,give:{pass:1}},
+];
+
+// ===== State =====
+const SAVE='mergeGarden1';
+let S=Object.assign({coins:0,gems:30,best:0,undo:1,noads:0,pass:0,skin:'garden',owned:['garden'],bought:[],room:0,step:0,games:0},load());
+function load(){try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
+let board,score,next,hist,usedContinue,swapUsed;
+const $=id=>document.getElementById(id);
+
+function rollNext(){const r=Math.random();return r<.6?1:r<.9?2:3}
+function newGame(){board=Array(N*N).fill(0);score=0;hist=[];usedContinue=false;swapUsed=false;next=rollNext();render();}
+
+// ===== Core =====
+function neighbors(i){const r=Math.floor(i/N),c=i%N,o=[];if(r>0)o.push(i-N);if(r<N-1)o.push(i+N);if(c>0)o.push(i-1);if(c<N-1)o.push(i+1);return o}
+function group(i){const l=board[i],seen=new Set([i]),q=[i];while(q.length){const x=q.pop();for(const n of neighbors(x))if(!seen.has(n)&&board[n]===l){seen.add(n);q.push(n)}}return seen}
+function place(i){
+  if(board[i])return;
+  hist.push({board:board.slice(),score,next});if(hist.length>5)hist.shift();
+  board[i]=next;let chain=0,gained=0;
+  for(;;){
+    const g=group(i);
+    if(g.size<3||board[i]>=MAXL)break;
+    const l=board[i];g.forEach(x=>board[x]=0);board[i]=l+1;chain++;
+    const pts=g.size*l*chain*10;score+=pts;gained+=Math.ceil(pts/10);
+  }
+  if(gained){S.coins+=Math.round(gained*(S.pass?1.25:1))}
+  next=rollNext();
+  if(score>S.best)S.best=score;
+  save();render(i);
+  if(board.every(Boolean))setTimeout(gameOver,350);
+}
+function gameOver(){
+  S.games++;save();
+  const showAd=!S.noads&&S.games%3===0;
+  const free=S.pass&&!usedContinue;
+  $('overBody').innerHTML=`<h2>Garden's full! 🌧️</h2><div>Score <b>${score}</b> · Best <b>${S.best}</b></div>
+  <button class="alt" id="cont">${free?'Continue (Pass: free)':'Continue — clear 8 tiles · 20 💎'}</button>
+  ${free?'':'<button class="ghost" id="contAd">📺 Watch ad to continue</button>'}
+  <button class="gold" id="goShop">🛍️ Shop</button>
+  <button class="ghost" id="again">Play again</button>`;
+  $('over').classList.add('on');
+  $('cont').onclick=()=>{ if(free||spend('gems',20)){usedContinue=true;clearLow();$('over').classList.remove('on')} };
+  const ca=$('contAd'); if(ca)ca.onclick=()=>showRewarded(()=>{usedContinue=true;clearLow();$('over').classList.remove('on')});
+  $('goShop').onclick=()=>openShop();
+  $('again').onclick=()=>{$('over').classList.remove('on');newGame();if(showAd)showInterstitial()};
+}
+function clearLow(){
+  const idx=board.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]).slice(0,8).map(x=>x[1]);
+  idx.forEach(i=>board[i]=0);render();
+}
+function spend(k,n){if(S[k]<n){toast('Not enough '+(k==='gems'?'💎':'🪙'));openShop();return false}S[k]-=n;save();render();return true}
+
+// ===== Render =====
+function render(popIdx){
+  const set=SKINS[S.skin].set;
+  $('board').style.setProperty('--board',SKINS[S.skin].board);
+  $('board').innerHTML=board.map((v,i)=>`<div class="cell ${i===popIdx?'pop':''}" data-i="${i}">${v?set[v-1]:''}</div>`).join('');
+  $('next').textContent=set[next-1];
+  $('coins').textContent=Math.floor(S.coins);$('gems').textContent=S.gems;
+  $('score').textContent=score;$('best').textContent=S.best;$('undoN').textContent=S.undo;
+  const room=ROOMS[S.room%ROOMS.length];
+  const cost=room.cost[S.step];
+  $('roomName').textContent=room.name;
+  $('roomPct').textContent=`${S.step}/${room.steps.length}`;
+  $('scene').textContent=room.steps.slice(0,S.step).join(' ')||'(empty — decorate me!)';
+  $('roomBar').style.width=(S.step/room.steps.length*100)+'%';
+  $('buildBtn').textContent=`Add ${room.steps[S.step]} · ${cost} 🪙`;
+  $('buildBtn').disabled=S.coins<cost;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+
+// ===== Ads (simulated) =====
+function runAd(label,done){
+  $('adTxt').textContent=label;$('ad').classList.add('on');
+  const b=$('adClose');b.disabled=true;let t=3;b.textContent='Wait '+t+'s';
+  const iv=setInterval(()=>{t--;if(t>0)b.textContent='Wait '+t+'s';else{clearInterval(iv);b.disabled=false;b.textContent='Close'}},1000);
+  b.onclick=()=>{$('ad').classList.remove('on');done&&done()};
+}
+function showInterstitial(){runAd('Your ad here. (Remove ads in the Shop!)')}
+function showRewarded(cb){runAd('Rewarded ad — thanks for watching!',cb)}
+
+// ===== Shop (simulated IAP — swap `buy` for a real store/RevenueCat/Stripe call) =====
+function openShop(){
+  const skins=Object.entries(SKINS).map(([k,s])=>{
+    const own=S.owned.includes(k),eq=S.skin===k;
+    const label=eq?'Equipped':own?'Equip':s.gems?s.gems+' 💎':s.price?s.price+' 🪙':'Free';
+    return `<div class="item"><span style="font-size:28px">${s.icon}</span><div class="t">${s.name}</div><button data-skin="${k}" ${eq?'disabled':''}>${label}</button></div>`}).join('');
+  const iaps=SHOP.map(p=>{
+    const done=p.once&&S.bought.includes(p.id);
+    return `<div class="item"><div class="t">${p.name}${p.tag?`<span class="tag">${p.tag}</span>`:''}<small>${p.desc}</small></div><button class="gold" data-iap="${p.id}" ${done?'disabled':''}>${done?'Owned':p.price}</button></div>`}).join('');
+  $('shopBody').innerHTML=`<h2>Shop</h2>
+   <h3>Boosts</h3>
+   <div class="item"><div class="t">Undo ×3<small>Take back a move</small></div><button data-gem="undo" >30 💎</button></div>
+   <div class="item"><div class="t">Free 💎 ×10<small>Watch a short ad</small></div><button class="alt" data-ad="1">📺 Watch</button></div>
+   <h3>Offers</h3>${iaps}
+   <h3>Looks</h3>${skins}
+   <button class="ghost" id="closeShop">Close</button>`;
+  $('shop').classList.add('on');
+  $('closeShop').onclick=()=>$('shop').classList.remove('on');
+  $('shopBody').querySelectorAll('[data-iap]').forEach(b=>b.onclick=()=>buy(b.dataset.iap));
+  $('shopBody').querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>buySkin(b.dataset.skin));
+  $('shopBody').querySelector('[data-gem]').onclick=()=>{if(spend('gems',30)){S.undo+=3;save();render();openShop()}};
+  $('shopBody').querySelector('[data-ad]').onclick=()=>showRewarded(()=>{S.gems+=10;save();render();openShop()});
+}
+function buy(id){
+  const p=SHOP.find(x=>x.id===id);
+  if(!confirm(`[TEST MODE] Pretend to pay ${p.price} for ${p.name}?`))return;
+  const g=p.give;
+  if(g.coins)S.coins+=g.coins; if(g.gems)S.gems+=g.gems; if(g.undo)S.undo+=g.undo;
+  if(g.noads)S.noads=1; if(g.pass)S.pass=1;
+  if(g.skin&&!S.owned.includes(g.skin))S.owned.push(g.skin);
+  if(p.once)S.bought.push(id);
+  save();render();openShop();toast('Thank you! 💛');
+}
+function buySkin(k){
+  const s=SKINS[k];
+  if(!S.owned.includes(k)){
+    if(s.gems){if(!spend('gems',s.gems))return}
+    else if(!spend('coins',s.price))return;
+    S.owned.push(k);
+  }
+  S.skin=k;save();render();openShop();
+}
+
+// ===== Wiring =====
+$('board').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c)place(+c.dataset.i)});
+$('shopBtn').onclick=openShop;
+$('buildBtn').onclick=()=>{
+  const room=ROOMS[S.room%ROOMS.length],cost=room.cost[S.step];
+  if(!spend('coins',cost))return;
+  S.step++;S.gems+=5;
+  if(S.step>=room.steps.length){S.room++;S.step=0;S.gems+=25;toast('Room finished! +25 💎')}
+  save();render();
+};
+$('undoBtn').onclick=()=>{
+  if(!hist.length)return toast('Nothing to undo');
+  if(S.undo<1)return openShop();
+  const h=hist.pop();board=h.board;score=h.score;next=h.next;S.undo--;save();render();
+};
+$('swapBtn').onclick=()=>{
+  if(swapUsed)return toast('One swap per game');
+  swapUsed=true;let n;do{n=rollNext()}while(n===next&&Math.random()<.7);next=n;render();
+};
+$('newBtn').onclick=()=>{if(confirm('Start a new game?'))newGame()};
+newGame();
+</script>
+</body>
+</html>
