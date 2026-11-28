@@ -81,9 +81,15 @@ button:disabled{opacity:.45;filter:saturate(.5)}
 .orb.starorb{background:none;box-shadow:none;text-shadow:none;filter:drop-shadow(0 0 calc(5px*var(--s,1)) hsl(var(--h) 100% 72%)) drop-shadow(0 0 calc(13px*var(--s,1)) hsl(var(--h) 100% 62% / .8))}
 .orb.starorb::before{display:none}
 .orb.starorb.ghostly{filter:drop-shadow(0 0 6px hsl(var(--h) 100% 72%))}
-.orb.starorb i{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#fff 0%,#fff 12%,hsl(var(--h) 100% 84%) 38%,hsl(var(--h) 95% 64%) 100%);animation:spinstar 18s linear infinite}
-@keyframes spinstar{to{transform:rotate(360deg)}}
-@keyframes bob{50%{transform:translateY(-3px) scale(1.03)}}
+.orb svg{width:100%;height:100%;overflow:visible;display:block}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite;animation-delay:calc(var(--d,0)*-.9s)}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.hap,.open{display:none}
+.hap path{fill:none;stroke:#3b1f5c;stroke-width:2.8;stroke-linecap:round}
+.cell.will .eyes,.cell.will .smile,.orb.joy .eyes,.orb.joy .smile{display:none}
+.cell.will .hap,.cell.will .open,.orb.joy .hap,.orb.joy .open{display:block}
+.orb.ghostly .eyes{animation:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg) scale(1.04)}}
 @keyframes born{0%{transform:scale(.2);filter:brightness(2.2)}60%{transform:scale(1.3)}100%{transform:scale(1);filter:none}}
 @keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @keyframes floaty{50%{transform:translateY(-4px)}}
@@ -173,7 +179,20 @@ const SHOP=[
 const QUIPS=['Ooh, shiny!','Link three, make a brighter star!','Make a wish! 🌠','Try a chain reaction!','Stars love company 💕','Tiny lights grow big!','You\'re doing great!'];
 // star shape: more points + bigger as the tier climbs
 const STAR_PTS=[4,5,5,6,6,7,8,8];
-function starPoly(v){const n=STAR_PTS[v-1],inner=n===4?.36:n>=7?.52:.46,o=[];for(let k=0;k<n*2;k++){const a=(-90+k*180/n)*Math.PI/180,r=k%2?inner*50:50;o.push((50+Math.cos(a)*r).toFixed(1)+'% '+(50+Math.sin(a)*r).toFixed(1)+'%')}return 'polygon('+o.join(',')+')'}
+// chubby, rounded, smiling star (SVG so the tips can be round)
+function starSVG(v){
+  const n=STAR_PTS[v-1],inner=n===4?.5:.58,R=40,pts=[];
+  for(let k=0;k<n*2;k++){const a=(-90+k*180/n)*Math.PI/180,r=k%2?inner*R:R;pts.push((50+Math.cos(a)*r).toFixed(1)+','+(50+Math.sin(a)*r).toFixed(1))}
+  const ink='#3b1f5c';
+  return `<svg viewBox="0 0 100 100"><polygon points="${pts.join(' ')}" fill="url(#sg${v})" stroke="hsl(${HUES[v-1]} 100% 80%)" stroke-width="9" stroke-linejoin="round"/>
+  <ellipse cx="35" cy="56" rx="4.2" ry="2.8" fill="#ff7aa8" opacity=".6"/><ellipse cx="65" cy="56" rx="4.2" ry="2.8" fill="#ff7aa8" opacity=".6"/>
+  <g class="eyes"><ellipse cx="42" cy="47" rx="3.7" ry="4.8" fill="${ink}"/><ellipse cx="58" cy="47" rx="3.7" ry="4.8" fill="${ink}"/><circle cx="43.3" cy="45.2" r="1.5" fill="#fff"/><circle cx="59.3" cy="45.2" r="1.5" fill="#fff"/></g>
+  <g class="hap"><path d="M37.5 48.5 Q42 42.5 46.5 48.5"/><path d="M53.5 48.5 Q58 42.5 62.5 48.5"/></g>
+  <path class="smile" d="M45 56 Q50 62.5 55 56" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path class="open" d="M44.5 55.5 Q50 67 55.5 55.5 Z" fill="#c2306b" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+}
+// gradients for each tier, referenced by the stars
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute"><defs>'+HUES.map((h,i)=>`<radialGradient id="sg${i+1}" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="hsl(${h} 100% 88%)"/><stop offset=".75" stop-color="hsl(${h} 95% 70%)"/><stop offset="1" stop-color="hsl(${h} 85% 60%)"/></radialGradient>`).join('')+'</defs></svg>');
 
 // ===== State =====
 const SAVE='starlink1';
@@ -254,14 +273,15 @@ function buildBoard(){
   }
 }
 function styleOrb(o,v,i){
-  if(SKINS[S.skin].star){o.classList.add('starorb');o.innerHTML=`<i style="clip-path:${starPoly(v)}"></i>`;o.style.inset=(15-v*1.4).toFixed(1)+'%'}
+  if(SKINS[S.skin].star){o.classList.add('starorb');o.innerHTML=starSVG(v);o.style.inset=(11-v*1.2).toFixed(1)+'%'}
   else{o.classList.remove('starorb');o.textContent=set()[v-1];o.style.inset=''}
   o.style.setProperty('--h',HUES[v-1]);o.style.setProperty('--s',1+v*.2);o.style.setProperty('--d',((i||0)%7)*.5)}
 function paintCell(i){
   const c=cells[i],v=board[i];
   if(!v){c.orb.hidden=true;c.v=0;c.el.classList.add('empty');return}
   c.el.classList.remove('empty');
-  if(c.v!==v){c.orb.hidden=false;styleOrb(c.orb,v,i);c.orb.classList.remove('born');void c.orb.offsetWidth;c.orb.classList.add('born');c.v=v}
+  if(c.v!==v){c.orb.hidden=false;styleOrb(c.orb,v,i);const o=c.orb;o.classList.remove('born');void o.offsetWidth;o.classList.add('born','joy');c.v=v;
+    setTimeout(()=>o.classList.remove('born'),600);setTimeout(()=>o.classList.remove('joy'),1500)}
 }
 
 // ===== Core =====
@@ -309,18 +329,34 @@ function place(i){
   if(board.every(Boolean))setTimeout(gameOver,steps.length?steps.length*380+500:350);
 }
 
+// One second chance per game: first time the sky fills up you can watch an ad (or spend gems) to keep going.
 function gameOver(){
-  S.games++;save();sfx.over();say('Aww… let\'s try again!',3000);
-  const showAd=!S.noads&&S.games%3===0;
-  const free=S.pass&&!usedContinue;
-  $('overBody').innerHTML=`<div style="font-size:48px">☁️</div><h2>The sky is full!</h2><div>Score <b>${score}</b> · Best <b>${S.best}</b></div>
-  <button class="alt" id="cont">${free?'✨ Continue (Pass: free)':'✨ Continue — clear 8 tiles · 20 💎'}</button>
-  ${free?'':'<button class="ghost" id="contAd">📺 Watch ad to continue</button>'}
-  <button class="gold" id="goShop">🛍️ Shop</button>
-  <button class="ghost" id="again">Play again</button>`;
+  sfx.over();
+  if(!usedContinue){say('Oh no! One more chance?',3500);return secondChance()}
+  finalOver();
+}
+function secondChance(){
+  const take=()=>{usedContinue=true;$('over').classList.remove('on');clearLow()};
+  $('overBody').innerHTML=`<div style="font-size:48px">☁️</div><h2>The sky is full!</h2>
+  <div>Score <b>${score}</b> · Best <b>${S.best}</b></div>
+  <div style="color:var(--muted)">Light up a second chance — <b>one per game</b>.</div>
+  ${S.pass?'<button class="alt" id="contFree">✨ Free continue (Star Pass)</button>':'<button class="alt" id="contAd">📺 Watch an ad to continue</button><button class="gold" id="contGem">✨ Continue · 20 💎</button>'}
+  <button class="ghost" id="goShop">🛍️ Shop</button>
+  <button class="ghost" id="endIt">No thanks, end game</button>`;
   $('over').classList.add('on');
-  $('cont').onclick=()=>{if(free||spend('gems',20)){usedContinue=true;clearLow();$('over').classList.remove('on')}};
-  const ca=$('contAd');if(ca)ca.onclick=()=>showRewarded(()=>{usedContinue=true;clearLow();$('over').classList.remove('on')});
+  const f=$('contFree');if(f)f.onclick=take;
+  const a=$('contAd');if(a)a.onclick=()=>showRewarded(take);
+  const g=$('contGem');if(g)g.onclick=()=>{if(spend('gems',20))take()};
+  $('goShop').onclick=()=>openShop();
+  $('endIt').onclick=finalOver;
+}
+function finalOver(){
+  S.games++;save();say('Aww… let\'s shine again!',3000);
+  const showAd=!S.noads&&S.games%3===0;
+  $('overBody').innerHTML=`<div style="font-size:48px">🌑</div><h2>Game over</h2><div>Score <b>${score}</b> · Best <b>${S.best}</b></div>
+  <button class="alt" id="again">⭐ Play again</button>
+  <button class="gold" id="goShop">🛍️ Shop</button>`;
+  $('over').classList.add('on');
   $('goShop').onclick=()=>openShop();
   $('again').onclick=()=>{$('over').classList.remove('on');newGame();if(showAd)showInterstitial()};
 }
@@ -455,6 +491,8 @@ $('swapBtn').onclick=()=>{
   if(swapUsed)return toast('One swap per game');
   swapUsed=true;let n;do{n=rollNext()}while(n===next&&Math.random()<.7);next=n;render();sfx.coin();
 };
+// little twinkles drift off the stars
+setInterval(()=>{if(document.hidden||!board)return;const occ=[];board.forEach((v,i)=>{if(v)occ.push(i)});if(!occ.length)return;const i=occ[Math.random()*occ.length|0],c=centerOf(cells[i].el);spark(c.x+(Math.random()-.5)*34,c.y+(Math.random()-.5)*34,HUES[board[i]-1],{vy:-22,g:0,max:.9,size:6})},600);
 buildBoard();newGame();
 setTimeout(()=>say('Hi, I\'m Pip! Link 3 stars ✨',3000),600);
 </script>
