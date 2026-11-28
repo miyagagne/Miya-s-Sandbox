@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shindig – whimsical event planning</title>
+<meta name="theme-color" content="#8b1048">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FF8A1F;--p:#C2185B;--dp:#8b1048;--dd:#5a0a2e;--y:#FFD93B;--cream:#FFF4D6;--ink:#4a0b28}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--cream);background:radial-gradient(120% 80% at 50% 0%,var(--dp),var(--dd) 70%);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.beams{position:fixed;left:50%;top:-30vh;width:260vmax;height:260vmax;margin-left:-130vmax;pointer-events:none;z-index:0;
+ background:repeating-conic-gradient(from 0deg,rgba(255,217,59,.17) 0 5deg,rgba(255,138,31,.07) 5deg 9deg,transparent 9deg 18deg);
+ -webkit-mask-image:radial-gradient(circle,#000 0,transparent 45%);mask-image:radial-gradient(circle,#000 0,transparent 45%);animation:spin 160s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.star{position:fixed;color:var(--y);pointer-events:none;z-index:0;animation:tw 3s ease-in-out infinite;text-shadow:0 0 8px rgba(255,217,59,.7)}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+#app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:16px 16px 90px}
+h1,h2,h3{margin:0;font-weight:700}
+.logo{font-size:clamp(2.6rem,10vw,4rem);letter-spacing:-1px;color:var(--y);text-shadow:3px 3px 0 var(--o),6px 6px 0 var(--p);cursor:pointer;display:inline-block}
+.tag{opacity:.9;margin:8px 0 22px;font-size:1.05rem}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{background:rgba(255,244,214,.14);border:0;color:var(--cream);font:inherit;padding:8px 14px;border-radius:99px;cursor:pointer}
+.sec{margin:26px 0 12px;font-size:1.3rem;color:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tcard{border:0;text-align:left;font:inherit;cursor:pointer;border-radius:22px;padding:16px;color:var(--ink);background:linear-gradient(135deg,var(--y),var(--o));box-shadow:0 5px 0 var(--p);transition:transform .15s}
+.tcard:nth-child(2n){background:linear-gradient(135deg,var(--o),#ff6f61)}
+.tcard:nth-child(3n){background:linear-gradient(135deg,#ffb3c9,var(--y))}
+.tcard:hover{transform:translateY(-3px) rotate(-1deg)}.tcard:active{transform:translateY(3px);box-shadow:0 2px 0 var(--p)}
+.tcard .em{font-size:2.2rem;display:block}.tcard b{font-size:1.2rem;display:block}.tcard small{opacity:.8}
+.card{background:var(--cream);color:var(--ink);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.card h3{color:var(--p);margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.ev{display:flex;gap:12px;align-items:center;cursor:pointer}
+.ev .em{font-size:2rem}.ev small{opacity:.75}
+.pill{display:inline-block;background:var(--p);color:#fff;border-radius:99px;padding:3px 11px;font-size:.85rem}
+.pill.y{background:var(--y);color:var(--ink)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;background:var(--o);color:var(--ink);box-shadow:0 3px 0 var(--p);text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--p)}
+.btn.p{background:var(--p);color:#fff;box-shadow:0 3px 0 var(--dd)}
+.btn.y{background:var(--y)}
+.btn.sm{padding:5px 12px;font-size:.85rem}
+.btn.ghost{background:transparent;color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+label{display:block;font-size:.85rem;color:var(--p);font-weight:600;margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #f3c9a0;border-radius:14px;padding:10px 12px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--o)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:linear-gradient(var(--dd) 70%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:inherit;border:0;border-radius:99px;padding:8px 14px;background:rgba(255,244,214,.14);color:var(--cream);cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--y);color:var(--ink);font-weight:700}
+.hero{border-radius:26px;padding:20px;background:linear-gradient(135deg,var(--p),var(--o));box-shadow:0 5px 0 rgba(0,0,0,.3);margin-bottom:12px;position:relative;overflow:hidden}
+.hero .big{font-size:3rem;line-height:1}.hero h2{font-size:1.7rem;color:#fff;margin-top:4px}
+.hero .count{position:absolute;right:16px;top:14px;background:var(--y);color:var(--ink);border-radius:18px;padding:6px 12px;font-weight:700;text-align:center;transform:rotate(4deg)}
+.hero .count span{display:block;font-size:1.6rem;line-height:1}
+.item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:2px dotted #f3c9a0}
+.item:last-child{border:0}
+.item.done .tx{text-decoration:line-through;opacity:.5}
+.chk{width:26px;height:26px;border-radius:50%;border:3px solid var(--o);background:#fff;flex:none;cursor:pointer;padding:0;font-size:14px;line-height:1;color:var(--ink)}
+.item.done .chk{background:var(--y)}
+.x{border:0;background:none;color:#b88;cursor:pointer;font-size:1.1rem}
+.meta{font-size:.82rem;opacity:.75}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.85rem;border:2px dashed var(--o);background:#fff8e8;color:var(--ink);border-radius:99px;padding:4px 11px;cursor:pointer}
+.chip:hover{background:var(--y)}
+.st{font:inherit;border:0;border-radius:99px;padding:4px 12px;cursor:pointer;font-weight:600}
+.st.going{background:#9be7a8}.st.maybe{background:var(--y)}.st.no{background:#ffb3b3}.st.wait{background:#e6d9c2}
+.tl{position:relative;padding-left:4px}
+.time{background:var(--p);color:#fff;border-radius:12px;padding:3px 9px;font-weight:600;font-size:.85rem;flex:none}
+.mini{font-size:.8rem;display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.mini a{color:var(--p);font-weight:600}
+.note{background:#fff8e8;border-left:5px solid var(--o);border-radius:10px;padding:8px 12px;font-size:.88rem;margin:8px 0}
+.empty{text-align:center;opacity:.7;padding:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--y);color:var(--ink);padding:10px 20px;border-radius:99px;font-weight:600;z-index:50;box-shadow:0 4px 0 var(--p);animation:pop .3s}
+@keyframes pop{from{transform:translate(-50%,20px);opacity:0}}
+.conf{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+.invite{text-align:center;padding:26px 18px;border-radius:26px;background:linear-gradient(160deg,var(--y),var(--o) 55%,var(--p));color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.invite h2{font-size:2rem;margin:6px 0}
+.invite .em{font-size:3.4rem}
+a{color:inherit}
+@media(max-width:480px){.two{grid-template-columns:1fr}.hero .count{position:static;display:inline-block;margin:0 0 10px}}
+</style>
+</head>
+<body>
+<div class="beams"></div>
+<div id="app"></div>
+<script>
+'use strict';
+/* ---------- storage ---------- */
+const LS='shindig.v1';
+let S=(()=>{try{return Object.assign({events:[],invites:[],me:''},JSON.parse(localStorage.getItem(LS))||{})}catch{return{events:[],invites:[],me:''}}})();
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch{}};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))))}catch{return null}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- event types ---------- */
+const TYPES={
+ hangout:{em:'🛋️',name:'Simple Hangout',tag:'Snacks, couch, good company',ph:'Movie night with the crew',travel:false,
+  acts:['Movie marathon','Board game tournament','Karaoke','Build-your-own pizza','Backyard fire pit','Mario Kart showdown','Puzzle party','Face masks & gossip','Bake-off','Trivia night'],
+  shop:['Popcorn','Snack mix','Drinks','Paper plates & cups','Candles','Pizza dough','String lights','Board games']},
+ daytrip:{em:'🚗',name:'Day Trip',tag:'Out and back by bedtime',ph:'Beach day with the girls',travel:true,
+  acts:['Hike a trail','Farmers market','Thrift stores','Picnic','Scenic drive','Mini golf','Museum','Sunset watching'],
+  shop:['Sunscreen','Snacks','Water bottles','Cooler & ice','Picnic blanket','Phone charger','Camera / film','Tote bag']},
+ vacation:{em:'🏝️',name:'Vacation',tag:'Passport optional, joy required',ph:'Summer getaway',travel:true,
+  acts:['Beach day','Sightseeing tour','Local food crawl','Spa day','Snorkeling','Night market','Day hike','Souvenir hunt'],
+  shop:['Passport / ID','Sunscreen','Swimsuits','Travel adapter','Toiletries','Luggage tags','Neck pillow','Chargers']},
+ birthday:{em:'🎂',name:'Birthday Party',tag:'Another trip around the sun',ph:"Mia's 25th Birthday Bash",travel:false,
+  acts:['Piñata','Photo booth','Karaoke','Cake cutting','Truth or dare','Dance-off','Gift opening','Candle wishes game','Murder mystery'],
+  shop:['Cake','Candles','Balloons','Banner','Party hats','Confetti poppers','Plates & cups','Party favors','Ice cream','Gift wrap']},
+ holiday:{em:'🎄',name:'Holiday Celebration',tag:'Twinkle lights & traditions',ph:'Friendsgiving Feast',travel:false,
+  acts:['Gift exchange','Cookie decorating','Ugly sweater contest','Carols','Holiday movie','Potluck','Ornament swap','Cocoa bar','Countdown / toast'],
+  shop:['Decorations','Wrapping paper','Gift tags','Ingredients','Drinks','Table settings','Candles','Gifts','Holiday cards']},
+ custom:{em:'🪄',name:'Custom Gathering',tag:'Your party, your rules',ph:'Whatever we are celebrating',travel:false,
+  acts:['Icebreaker game','Photo scavenger hunt','Toast / speeches','Dance floor','Craft station','Potluck','Playlist swap','Mocktail bar'],
+  shop:['Decorations','Snacks','Drinks','Plates & cups','Party supplies','Gifts','Candles','Name tags']}
+};
+const TAGS=['Make it sparkle ✨','Fun first, spreadsheets never','Confetti is a personality','Plan it. Party it. Remember it.','Main-character energy only'];
+
+/* ---------- list definitions ---------- */
+const F=(k,type,label,opts)=>({k,type,label,opts});
+const LISTS={
+ plan:{icon:'🗓️',title:'Time blocks',sub:'Block out the day so nothing gets squished.',fields:[F('time','time','Time'),F('t','text','What\'s happening?')],sort:true,check:true},
+ rides:{icon:'🚗',title:'Rides & carpools',sub:'Who\'s driving, who\'s riding, and when.',fields:[F('time','time','Pickup'),F('t','text','Driver · pickup → drop-off'),F('seats','text','Seats / riders')]},
+ stays:{icon:'🏨',title:'Hotels, Airbnbs & flights',sub:'Paste the booking link or confirmation so it\'s all in one place.',fields:[F('kind','select','Type',['Hotel','Airbnb','Flight','Other']),F('t','text','Name / confirmation #'),F('when','text','Dates / times'),F('link','url','Booking link')]},
+ eats:{icon:'🍽️',title:'Restaurant plans',sub:'Where are we eating? (Reservations are a love language.)',fields:[F('t','text','Restaurant'),F('when','text','Day & time'),F('link','url','Reservation link')],check:true},
+ outfits:{icon:'👗',title:'Outfit planning',sub:'Who\'s wearing what? Coordinate or clash on purpose.',fields:[F('who','text','Whose outfit?'),F('t','text','Outfit idea / theme')],check:true},
+ acts:{icon:'🎈',title:'Activities',sub:'Tap an idea to add it, or write your own.',fields:[F('t','text','Add an activity')],check:true,chips:'acts'},
+ shop:{icon:'🛒',title:'Shopping list',sub:'Search any item at your favorite stores in one tap.',fields:[F('t','text','Add an item')],check:true,chips:'shop',shop:true}
+};
+const tabsFor=e=>{
+ const t=TYPES[e.type],base=[['home','✨','Overview'],['guests','💌','Guests']];
+ if(t.travel)return base.concat([['plan','🗓️','Time blocks'],['rides','🚗','Rides'],['stays','🏨','Stays & flights'],['eats','🍽️','Eats'],['outfits','👗','Outfits'],['shop','🛒','Shopping'],['acts','🎈','Activities']]);
+ const x=base.concat([['acts','🎈','Activities'],['shop','🛒','Shopping']]);
+ if(e.type!=='hangout')x.push(['outfits','👗','Outfits']);
+ if(e.type==='holiday'||e.type==='custom')x.push(['eats','🍽️','Menu']);
+ return x;
+};
+
+/* ---------- date helpers ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const startDate=e=>e.date?new Date(e.date+'T'+(e.time||'12:00')):null;
+function fmtDate(e){
+ if(!e.date)return 'Date TBD';
+ const d=new Date(e.date+'T12:00'),o={weekday:'short',month:'short',day:'numeric'};
+ let s=d.toLocaleDateString(undefined,o);
+ if(e.endDate&&e.endDate!==e.date)s+=' → '+new Date(e.endDate+'T12:00').toLocaleDateString(undefined,o);
+ if(e.time){const [h,m]=e.time.split(':').map(Number);s+=' · '+((h%12)||12)+':'+pad(m)+(h<12?' am':' pm')}
+ return s;
+}
+function daysTo(e){const d=startDate(e);if(!d)return null;const t=new Date();t.setHours(0,0,0,0);const s=new Date(e.date+'T00:00');return Math.round((s-t)/864e5)}
+function countdown(e){const n=daysTo(e);if(n===null)return '';return n>0?`<div class="count"><span>${n}</span>day${n>1?'s':''} to go</div>`:n===0?`<div class="count"><span>🎉</span>TODAY!</div>`:''}
+const ymd=s=>s.replace(/-/g,'');
+function stamp(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
+function calRange(e){
+ if(!e.date)return null;
+ if(e.time){const s=new Date(e.date+'T'+e.time);let en=new Date(s.getTime()+2*36e5);if(e.endDate&&e.endDate>e.date)en=new Date(e.endDate+'T23:00');return[stamp(s),stamp(en),false]}
+ const end=new Date((e.endDate||e.date)+'T12:00');end.setDate(end.getDate()+1);
+ return[ymd(e.date),end.getFullYear()+pad(end.getMonth()+1)+pad(end.getDate()),true];
+}
+function gcalUrl(e){
+ const r=calRange(e);if(!r)return null;
+ const p=new URLSearchParams({action:'TEMPLATE',text:(TYPES[e.type]?.em||'')+' '+e.name,dates:r[0]+'/'+r[1],details:(e.notes||'')+'\n\nPlanned with Shindig ✨',location:e.place||''});
+ return 'https://calendar.google.com/calendar/render?'+p;
+}
+function downloadIcs(e){
+ const r=calRange(e);if(!r)return toast('Add a date first!');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shindig//EN','BEGIN:VEVENT','UID:'+e.id+'@shindig','DTSTAMP:'+stamp(new Date()),
+  r[2]?'DTSTART;VALUE=DATE:'+r[0]:'DTSTART:'+r[0],r[2]?'DTEND;VALUE=DATE:'+r[1]:'DTEND:'+r[1],
+  'SUMMARY:'+e.name.replace(/[,;\n]/g,' '),'LOCATION:'+(e.place||'').replace(/[,;\n]/g,' '),'DESCRIPTION:'+(e.notes||'').replace(/\n/g,'\\n').replace(/[,;]/g,' '),
+  'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Starting soon!','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=e.name.replace(/\W+/g,'-')+'.ics';a.click();
+}
+
+/* ---------- fun stuff ---------- */
+function stars(){
+ for(let i=0;i<26;i++){const s=document.createElement('span');s.className='star';s.textContent='★';
+  s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${8+Math.random()*20}px;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;document.body.appendChild(s)}
+}
+function confetti(n=60){
+ const c=['⭐','🎉','✨','🟠','🌸','🟡'];
+ for(let i=0;i<n;i++){const s=document.createElement('span');s.className='conf';s.textContent=pick(c);
+  s.style.cssText=`left:${Math.random()*100}vw;font-size:${12+Math.random()*18}px;animation-duration:${1.8+Math.random()*2.2}s;animation-delay:${Math.random()*.6}s`;
+  document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}
+}
+let tt;function toast(m){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2600)}
+async function share(title,text,url){
+ try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url||text);toast('Link copied! Paste it anywhere 💌')}catch{prompt('Copy this:',url||text)}
+}
+
+/* ---------- reminders (local notifications while app is open + .ics alarm) ---------- */
+let timers=[];
+function schedule(){
+ timers.forEach(clearTimeout);timers=[];
+ const all=S.events.map(e=>({...e,_t:'e'})).concat(S.invites.filter(i=>i.rsvp&&i.rsvp!=='no').map(i=>({...i.ev,remind:i.remind,_t:'i'})));
+ all.forEach(e=>{
+  if(!e.remind)return;const d=startDate(e);if(!d)return;
+  const ms=d-Date.now()-e.remind*6e4;
+  if(ms>0&&ms<2147e6)timers.push(setTimeout(()=>{
+   const msg=`${e.name} is coming up! ${TYPES[e.type]?.em||'🎉'}`;
+   try{if(Notification.permission==='granted')new Notification('Shindig ✨',{body:msg,icon:'icon.svg'})}catch{}
+   toast(msg);
+  },ms));
+ });
+}
+async function askNotify(){try{if(Notification.permission==='default')await Notification.requestPermission()}catch{}}
+
+/* ---------- views ---------- */
+const app=document.getElementById('app');
+const go=h=>{location.hash=h};
+const getE=id=>S.events.find(e=>e.id===id);
+
+function vHome(){
+ const evs=S.events.slice().sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
+ return `<div class="logo" data-go="/">Shindig ★</div><div class="tag">${esc(pick(TAGS))}</div>
+ <h2 class="sec" style="margin-top:0">What are we celebrating?</h2>
+ <div class="grid">${Object.entries(TYPES).map(([k,t])=>`<button class="tcard" data-go="/new/${k}"><span class="em">${t.em}</span><b>${t.name}</b><small>${t.tag}</small></button>`).join('')}</div>
+ ${evs.length?`<h2 class="sec">Your events</h2>`+evs.map(e=>{const g=e.guests||[];return `<div class="card ev" data-go="/e/${e.id}/home"><span class="em">${TYPES[e.type].em}</span><div class="grow"><b>${esc(e.name)}</b><br><small>${esc(fmtDate(e))}${e.place?' · '+esc(e.place):''}</small></div><span class="pill y">${g.filter(x=>x.r==='going').length}/${g.length} 💌</span></div>`}).join(''):''}
+ ${S.invites.length?`<h2 class="sec">You're invited 💌</h2>`+S.invites.map(i=>`<div class="card ev" data-go="/invite/${i.code}"><span class="em">${TYPES[i.ev.type]?.em||'🎉'}</span><div class="grow"><b>${esc(i.ev.name)}</b><br><small>${esc(fmtDate(i.ev))} · hosted by ${esc(i.ev.host||'a friend')}</small></div><span class="pill">${{going:'Going ✅',maybe:'Maybe 🤔',no:"Can't ❌"}[i.rsvp]||'RSVP?'}</span></div>`).join(''):''}
+ <h2 class="sec">Got an invite?</h2>
+ <form class="card" data-form="paste"><label style="margin-top:0">Paste the invite link a friend sent you</label><div class="row"><input class="grow" name="link" placeholder="https://…#/invite/…"><button class="btn p">Open</button></div></form>
+ <div class="note" style="color:var(--ink)">📲 Tip: add Shindig to your home screen (Share → Add to Home Screen) and it works like a real app.</div>`;
+}
+
+function vNew(type){
+ const t=TYPES[type];if(!t)return vHome();
+ return `<div class="top"><button class="back" data-go="/">← Back</button></div>
+ <div class="hero"><div class="big">${t.em}</div><h2>New ${t.name}</h2><div>${t.tag}</div></div>
+ <form class="card" data-form="create" data-type="${type}">
+  <label style="margin-top:0">What should we call it?</label><input name="name" required placeholder="${esc(t.ph)}">
+  <div class="two"><div><label>${t.travel?'Starts':'Date'}</label><input type="date" name="date"></div><div><label>Time</label><input type="time" name="time"></div></div>
+  <div class="two"><div><label>${t.travel?'Ends':'Ends (optional)'}</label><input type="date" name="endDate"></div><div><label>${t.travel?'Destination':'Where?'}</label><input name="place" placeholder="${t.travel?'City, beach, trailhead…':'Address or \'my place\''}"></div></div>
+  <label>Your name (shows on invites)</label><input name="host" value="${esc(S.me)}" placeholder="Host name">
+  <label>Notes / vibe</label><textarea name="notes" rows="2" placeholder="Dress code, theme, what to bring…"></textarea>
+  <div class="btns"><button class="btn p">Let's plan it! 🎉</button></div>
+ </form>`;
+}
+
+function listPanel(e,key){
+ const L=LISTS[key],T=TYPES[e.type],items=(e.lists[key]=e.lists[key]||[]);
+ const label=key==='shop'&&T.travel?'Packing & shopping list':key==='eats'&&!T.travel?'Menu & food plans':L.title;
+ let h=`<div class="card"><h3>${L.icon} ${label}</h3><div class="meta" style="margin-bottom:8px">${L.sub}</div>`;
+ if(key==='stays'&&e.place){const q=encodeURIComponent(e.place);h+=`<div class="btns" style="margin:0 0 10px"><a class="btn sm y" target="_blank" rel="noopener" href="https://www.airbnb.com/s/${q}/homes">Airbnbs</a><a class="btn sm y" target="_blank" rel="noopener" href="https://www.google.com/travel/hotels?q=${q}">Hotels</a><a class="btn sm y" target="_blank" rel="noopener" href="https://www.google.com/travel/flights?q=Flights%20to%20${q}">Flights</a></div>`}
+ if(key==='eats'&&e.place){const q=encodeURIComponent('restaurants near '+e.place);h+=`<div class="btns" style="margin:0 0 10px"><a class="btn sm y" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q}">Find on Maps</a><a class="btn sm y" target="_blank" rel="noopener" href="https://www.opentable.com/s?term=${encodeURIComponent(e.place)}">OpenTable</a></div>`}
+ if(key==='rides')h+=`<div class="btns" style="margin:0 0 10px"><a class="btn sm y" target="_blank" rel="noopener" href="https://m.uber.com">Uber</a><a class="btn sm y" target="_blank" rel="noopener" href="https://www.lyft.com">Lyft</a>${e.place?`<a class="btn sm y" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(e.place)}">Directions</a>`:''}</div>`;
+ if(L.chips){const have=new Set(items.map(i=>i.t));const ch=T[L.chips].filter(x=>!have.has(x));
+  h+=`<div class="chips" style="margin-bottom:10px">${ch.map(x=>`<button class="chip" data-act="quick" data-list="${key}" data-t="${esc(x)}">+ ${esc(x)}</button>`).join('')}${key==='acts'?`<button class="chip" data-act="surprise" style="border-style:solid">🎲 Surprise me</button>`:''}</div>`}
+ const rows=(L.sort?items.map((it,i)=>[it,i]).sort((a,b)=>(a[0].time||'99')<(b[0].time||'99')?-1:1):items.map((it,i)=>[it,i]));
+ h+=rows.length?rows.map(([it,i])=>{
+  const q=encodeURIComponent(it.t||'');
+  let sub='';
+  if(key==='shop'&&L.shop)sub=`<div class="mini"><a target="_blank" rel="noopener" href="https://www.amazon.com/s?k=${q}">Amazon</a><a target="_blank" rel="noopener" href="https://www.target.com/s?searchTerm=${q}">Target</a><a target="_blank" rel="noopener" href="https://www.walmart.com/search?q=${q}">Walmart</a><a target="_blank" rel="noopener" href="https://www.etsy.com/search?q=${q}">Etsy</a></div>`;
+  const bits=[it.who,it.seats&&('🪑 '+it.seats),it.kind,it.when].filter(Boolean).map(esc).join(' · ');
+  if(bits)sub+=`<div class="meta">${bits}</div>`;
+  if(it.link)sub+=`<div class="mini"><a target="_blank" rel="noopener" href="${esc(/^https?:/.test(it.link)?it.link:'https://'+it.link)}">🔗 Open link</a></div>`;
+  return `<div class="item ${it.done?'done':''}">${L.check?`<button class="chk" data-act="tog" data-list="${key}" data-i="${i}">${it.done?'★':''}</button>`:''}${it.time?`<span class="time">${esc(it.time)}</span>`:''}<div class="grow tx"><div>${esc(it.t)}</div>${sub}</div><button class="x" data-act="del" data-list="${key}" data-i="${i}" aria-label="Remove">✕</button></div>`}).join(''):`<div class="empty">Nothing here yet — add the first one! ✨</div>`;
+ h+=`<form data-form="add" data-list="${key}" style="margin-top:10px">${L.fields.map(f=>`<label>${f.label}</label>`+(f.type==='select'?`<select name="${f.k}">${f.opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${f.k}" type="${f.type}" ${f.k==='t'?'required':''} placeholder="${f.label}">`)).join('')}<div class="btns"><button class="btn p">Add ＋</button>${key==='shop'&&items.length?`<button type="button" class="btn ghost" data-act="sharelist">Share list</button>`:''}</div></form></div>`;
+ return h;
+}
+
+function guestsPanel(e){
+ const g=e.guests,c=r=>g.filter(x=>x.r===r).length,link=inviteUrl(e);
+ const lab={going:'✅ Going',maybe:'🤔 Maybe',no:'❌ Can\'t',wait:'⏳ Waiting'};
+ return `<div class="card"><h3>💌 Invite your people</h3>
+  <div class="meta">Friends tap the link, RSVP in Shindig, and the event lands in their calendar. They can add the app to their home screen too.</div>
+  <div class="btns"><button class="btn p" data-act="shareinv">Share invite link</button><button class="btn" data-act="copyinv">Copy link</button>
+  <a class="btn y" target="_blank" rel="noopener" href="mailto:?subject=${encodeURIComponent("You're invited: "+e.name)}&body=${encodeURIComponent("Join me! RSVP here: "+link)}">Email it</a></div>
+  <div class="note">When a friend RSVPs they get a <b>reply link</b> to send back. Open it on this device and their answer lands here automatically.</div></div>
+  <div class="card"><h3>Guest list <span class="pill y">${c('going')} going · ${c('maybe')} maybe · ${c('no')} no</span></h3>
+  ${g.length?g.map((x,i)=>`<div class="item"><div class="grow"><b>${esc(x.name)}</b>${x.plus?` <span class="meta">+${x.plus}</span>`:''}</div><button class="st ${x.r}" data-act="gcycle" data-i="${i}">${lab[x.r]}</button><button class="x" data-act="gdel" data-i="${i}">✕</button></div>`).join(''):`<div class="empty">No guests yet. Add some below or share the link!</div>`}
+  <form data-form="guest" class="row" style="margin-top:10px"><input class="grow" name="name" placeholder="Add a guest by name" required><button class="btn p">Add</button></form></div>`;
+}
+
+function homePanel(e){
+ const t=TYPES[e.type],gu=gcalUrl(e);
+ const canva='https://www.canva.com/search/templates?q='+encodeURIComponent((e.type==='daytrip'||e.type==='vacation'?'trip itinerary':e.type==='custom'||e.type==='hangout'?'party':e.type)+' invitation');
+ return `<div class="card"><h3>📅 Calendar & reminders</h3>
+  <div class="btns" style="margin-top:0">${gu?`<a class="btn y" target="_blank" rel="noopener" href="${esc(gu)}">Add to Google Calendar</a><button class="btn" data-act="ics">Apple / Outlook (.ics)</button>`:`<span class="meta">Set a date below to add this to your calendar.</span>`}</div>
+  <label>Remind me</label><select data-act="remind"><option value="0">No reminder</option>${[[60,'1 hour before'],[180,'3 hours before'],[1440,'1 day before'],[10080,'1 week before']].map(([v,l])=>`<option value="${v}" ${+e.remind===v?'selected':''}>${l}</option>`).join('')}</select>
+  <div class="meta" style="margin-top:6px">Popup reminders fire while Shindig is open; the calendar file carries a 1-hour alert for when it isn't.</div></div>
+ <div class="card"><h3>🎨 Invitation</h3><div class="meta">Design something gorgeous in Canva, then share your Shindig RSVP link alongside it.</div>
+  <div class="btns"><a class="btn y" target="_blank" rel="noopener" href="${canva}">Open Canva templates</a><button class="btn p" data-act="shareinv">Share RSVP link</button></div></div>
+ <div class="card"><h3>✏️ Details</h3>
+  <form data-form="edit"><label style="margin-top:0">Name</label><input name="name" value="${esc(e.name)}" required>
+  <div class="two"><div><label>Date</label><input type="date" name="date" value="${esc(e.date)}"></div><div><label>Time</label><input type="time" name="time" value="${esc(e.time)}"></div></div>
+  <div class="two"><div><label>Ends</label><input type="date" name="endDate" value="${esc(e.endDate)}"></div><div><label>Where</label><input name="place" value="${esc(e.place)}"></div></div>
+  <label>Notes</label><textarea name="notes" rows="2">${esc(e.notes)}</textarea>
+  <div class="btns"><button class="btn p">Save</button><button type="button" class="btn ghost" data-act="delev">Delete event</button></div></form></div>`;
+}
+
+function vEvent(id,tab){
+ const e=getE(id);if(!e)return vHome();
+ const tabs=tabsFor(e);tab=tabs.some(t=>t[0]===tab)?tab:'home';
+ return `<div class="top"><button class="back" data-go="/">← All events</button></div>
+ <div class="hero">${countdown(e)}<div class="big">${TYPES[e.type].em}</div><h2>${esc(e.name)}</h2><div>${esc(fmtDate(e))}${e.place?' · 📍'+esc(e.place):''}</div></div>
+ <div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===tab?'on':''}" data-go="/e/${id}/${t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div>
+ ${tab==='home'?homePanel(e):tab==='guests'?guestsPanel(e):listPanel(e,tab)}`;
+}
+
+function inviteUrl(e){return location.href.split('#')[0]+'#/invite/'+b64e({id:e.id,n:e.name,d:e.date,t:e.time,x:e.endDate,p:e.place,y:e.type,h:e.host,o:e.notes})}
+
+function vInvite(code){
+ const o=b64d(code);if(!o)return `<div class="top"><button class="back" data-go="/">← Home</button></div><div class="card">That invite link looks scrambled. Ask your friend to send it again.</div>`;
+ if(getE(o.id))return vEvent(o.id,'guests');
+ const ev={id:o.id,name:o.n,date:o.d,time:o.t,endDate:o.x,place:o.p,type:TYPES[o.y]?o.y:'custom',host:o.h,notes:o.o};
+ let inv=S.invites.find(i=>i.ev.id===ev.id);
+ const gu=gcalUrl(ev);
+ return `<div class="top"><button class="back" data-go="/">← Home</button></div>
+ <div class="invite"><div class="em">${TYPES[ev.type].em}</div><div>${esc(ev.host||'A friend')} invited you to</div><h2>${esc(ev.name)}</h2>
+ <div><b>${esc(fmtDate(ev))}</b>${ev.place?'<br>📍 '+esc(ev.place):''}</div>${ev.notes?`<p>${esc(ev.notes)}</p>`:''}</div>
+ <div class="card"><h3>Can you make it?</h3>
+  <form data-form="rsvp" data-code="${esc(code)}"><label style="margin-top:0">Your name</label><input name="name" required value="${esc(inv?.name||S.me)}" placeholder="So the host knows it's you">
+  <label>Bringing extra guests?</label><select name="plus">${[0,1,2,3,4].map(n=>`<option ${inv&&+inv.plus===n?'selected':''}>${n}</option>`).join('')}</select>
+  <div class="btns"><button class="btn st going" name="r" value="going" style="padding:10px 18px">✅ I'm in!</button><button class="btn st maybe" name="r" value="maybe" style="padding:10px 18px">🤔 Maybe</button><button class="btn st no" name="r" value="no" style="padding:10px 18px">❌ Can't</button></div></form>
+  ${inv?`<div class="note">You answered <b>${{going:'going ✅',maybe:'maybe 🤔',no:"can't make it ❌"}[inv.rsvp]}</b>. Send your reply so ${esc(ev.host||'the host')} sees it:</div>
+  <div class="btns"><button class="btn p" data-act="sendrsvp" data-code="${esc(code)}">Send my RSVP</button>${gu&&inv.rsvp!=='no'?`<a class="btn y" target="_blank" rel="noopener" href="${esc(gu)}">Add to Google Calendar</a><button class="btn" data-act="icsinv" data-code="${esc(code)}">.ics</button>`:''}</div>
+  ${inv.rsvp!=='no'?`<label>Remind me</label><select data-act="invremind" data-code="${esc(code)}"><option value="0">No reminder</option>${[[60,'1 hour before'],[1440,'1 day before']].map(([v,l])=>`<option value="${v}" ${+inv.remind===v?'selected':''}>${l}</option>`).join('')}</select>`:''}`:''}</div>
+ <div class="note" style="color:var(--ink)">📲 Add Shindig to your home screen to keep this invite and plan your own parties.</div>`;
+}
+
+function vReply(code){
+ const o=b64d(code),e=o&&getE(o.id);
+ if(!e)return `<div class="top"><button class="back" data-go="/">← Home</button></div><div class="card"><h3>Hmm 🤔</h3>That RSVP is for an event that isn't on this device. Open it on the phone you planned the event on.</div>`;
+ const g=e.guests.find(x=>x.name.toLowerCase()===o.name.toLowerCase());
+ if(g){g.r=o.r;g.plus=o.plus}else e.guests.push({name:o.name,r:o.r,plus:o.plus});
+ save();setTimeout(()=>{go(`/e/${e.id}/guests`);toast(`${o.name} RSVP'd ${o.r==='going'?'yes! 🎉':o.r==='maybe'?'maybe 🤔':'no 💔'}`);if(o.r==='going')confetti(40)},0);
+ return '';
+}
+
+/* ---------- router ---------- */
+function render(){
+ const [,a,b,c]=location.hash.slice(1).split('/');
+ const y=scrollY;
+ app.innerHTML=a==='new'?vNew(b):a==='e'?vEvent(b,c):a==='invite'?vInvite(b):a==='reply'?vReply(b):vHome();
+ if(!a||a==='new'||a==='invite')scrollTo(0,0);else scrollTo(0,y);
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+/* ---------- events ---------- */
+function curE(){const[,a,b]=location.hash.slice(1).split('/');return a==='e'?getE(b):null}
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('[data-go],[data-act]');if(!el)return;
+ if(el.dataset.go){go(el.dataset.go);return}
+ const act=el.dataset.act,e=curE(),list=el.dataset.list,i=+el.dataset.i;
+ if(act==='quick'){e.lists[list].push({t:el.dataset.t});save();render()}
+ else if(act==='surprise'){const have=new Set((e.lists.acts||[]).map(x=>x.t));const p=TYPES[e.type].acts.filter(x=>!have.has(x));if(!p.length)return toast('You already have every idea! 🌟');const t=pick(p);e.lists.acts.push({t});save();render();toast('🎲 '+t);confetti(14)}
+ else if(act==='tog'){e.lists[list][i].done=!e.lists[list][i].done;save();render()}
+ else if(act==='del'){e.lists[list].splice(i,1);save();render()}
+ else if(act==='sharelist'){share(e.name+' shopping list',e.lists.shop.map(x=>(x.done?'✅ ':'⬜ ')+x.t).join('\n'))}
+ else if(act==='gcycle'){const g=e.guests[i],o=['wait','going','maybe','no'];g.r=o[(o.indexOf(g.r)+1)%4];save();render()}
+ else if(act==='gdel'){e.guests.splice(i,1);save();render()}
+ else if(act==='shareinv')share("You're invited: "+e.name,`${e.host||'Your friend'} invited you to ${e.name} 🎉 RSVP here:`,inviteUrl(e));
+ else if(act==='copyinv'){navigator.clipboard?.writeText(inviteUrl(e)).then(()=>toast('Link copied! 💌'),()=>prompt('Copy:',inviteUrl(e)))}
+ else if(act==='ics')downloadIcs(e);
+ else if(act==='delev'){if(confirm('Delete "'+e.name+'" for good?')){S.events=S.events.filter(x=>x!==e);save();schedule();go('/')}}
+ else if(act==='sendrsvp'){
+  const inv=S.invites.find(x=>x.code===el.dataset.code);
+  const url=location.href.split('#')[0]+'#/reply/'+b64e({id:inv.ev.id,name:inv.name,r:inv.rsvp,plus:inv.plus});
+  share('My RSVP for '+inv.ev.name,`${inv.name}: ${{going:"I'm in! 🎉",maybe:'Maybe 🤔',no:"Can't make it 💔"}[inv.rsvp]} Tap to record my RSVP:`,url);
+ }
+ else if(act==='icsinv'){const inv=S.invites.find(x=>x.code===el.dataset.code);if(inv)downloadIcs(inv.ev)}
+});
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(el.dataset.act==='remind'){const e=curE();e.remind=+el.value;save();schedule();if(e.remind){askNotify();toast('Reminder set ⏰')}}
+ if(el.dataset.act==='invremind'){const inv=S.invites.find(x=>x.code===el.dataset.code);inv.remind=+el.value;save();schedule();if(inv.remind){askNotify();toast('Reminder set ⏰')}}
+});
+document.addEventListener('submit',ev=>{
+ const f=ev.target;if(!f.dataset.form)return;ev.preventDefault();
+ const d=Object.fromEntries(new FormData(f)),e=curE();
+ switch(f.dataset.form){
+  case 'create':{
+   const ne={id:uid(),type:f.dataset.type,name:d.name.trim(),date:d.date,time:d.time,endDate:d.endDate,place:d.place.trim(),host:d.host.trim(),notes:d.notes.trim(),remind:0,guests:[],lists:{}};
+   S.me=ne.host||S.me;S.events.push(ne);save();confetti();go(`/e/${ne.id}/home`);break}
+  case 'edit':Object.assign(e,{name:d.name.trim(),date:d.date,time:d.time,endDate:d.endDate,place:d.place.trim(),notes:d.notes.trim()});save();schedule();render();toast('Saved ✨');break;
+  case 'guest':e.guests.push({name:d.name.trim(),r:'wait',plus:0});save();render();break;
+  case 'add':{const it={};for(const k in d)if(d[k])it[k]=d[k].trim();const L=e.lists[f.dataset.list]=e.lists[f.dataset.list]||[];L.push(it);save();render();confetti(8);break}
+  case 'paste':{const m=(d.link||'').match(/#\/invite\/([\w-]+)/)||(d.link||'').match(/^([\w-]{20,})$/);if(m)go('/invite/'+m[1]);else toast('Hmm, that link doesn\'t look right');break}
+  case 'rsvp':{
+   const code=f.dataset.code,o=b64d(code),r=ev.submitter?.value||'going';
+   const ev2={id:o.id,name:o.n,date:o.d,time:o.t,endDate:o.x,place:o.p,type:TYPES[o.y]?o.y:'custom',host:o.h,notes:o.o};
+   let inv=S.invites.find(i=>i.ev.id===o.id);
+   if(!inv){inv={code,ev:ev2,remind:0};S.invites.push(inv)}
+   Object.assign(inv,{name:d.name.trim(),plus:+d.plus,rsvp:r});S.me=inv.name;save();schedule();render();
+   if(r==='going')confetti();toast(r==='no'?'Sorry you can\'t make it 💔':'RSVP saved! Now send it to your host 💌');break}
+ }
+});
+
+stars();schedule();render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
