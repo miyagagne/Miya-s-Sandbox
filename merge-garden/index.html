@@ -6,6 +6,8 @@
 <title>Merge Garden</title>
 <style>
 :root{--bg:#fdf6ec;--card:#fff;--ink:#3b2f2f;--accent:#ff7a59;--green:#4caf7d;--gold:#f5b700;--shadow:0 4px 0 rgba(0,0,0,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2320;--card:#3a302b;--ink:#f6ece0}}
+:root[data-theme="dark"]{--bg:#2a2320;--card:#3a302b;--ink:#f6ece0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100dvh;display:flex;justify-content:center}
 #app{width:100%;max-width:440px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
@@ -203,8 +205,7 @@ function openShop(){
 }
 function buy(id){
   const p=SHOP.find(x=>x.id===id);
-  if(!confirm(`[TEST MODE] Pretend to pay ${p.price} for ${p.name}?`))return;
-  const g=p.give;
+  const g=p.give; // TEST MODE: no real payment; add store/Stripe call here
   if(g.coins)S.coins+=g.coins; if(g.gems)S.gems+=g.gems; if(g.undo)S.undo+=g.undo;
   if(g.noads)S.noads=1; if(g.pass)S.pass=1;
   if(g.skin&&!S.owned.includes(g.skin))S.owned.push(g.skin);
@@ -240,7 +241,7 @@ $('swapBtn').onclick=()=>{
   if(swapUsed)return toast('One swap per game');
   swapUsed=true;let n;do{n=rollNext()}while(n===next&&Math.random()<.7);next=n;render();
 };
-$('newBtn').onclick=()=>{if(confirm('Start a new game?'))newGame()};
+$('newBtn').onclick=()=>newGame();
 newGame();
 </script>
 </body>
