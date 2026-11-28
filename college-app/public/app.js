@@ -146,17 +146,17 @@ function focusItems() {
     const iso = dueOf(a); if (!iso) return; const d = daysUntil(iso);
     if (d < 0) {
       const alt = laterPlan(a);
-      items.push({ sev: 0, icon: '⛔', text: `<b>${esc(a.name)}</b>: the ${esc(a.plan)} deadline (${fmtDate(iso)}) has passed.${alt ? '' : ' Check with admissions about options.'}`, btn: alt ? `Switch to ${alt[0]} · ${fmtDate(alt[1])}` : 'Open', act: alt ? 'set-plan' : 'open', id: a.id, v: alt ? alt[0] : '' });
+      items.push({ sev: 0, icon: 'red', text: `<b>${esc(a.name)}</b>: the ${esc(a.plan)} deadline (${fmtDate(iso)}) has passed.${alt ? '' : ' Check with admissions about options.'}`, btn: alt ? `Switch to ${alt[0]} · ${fmtDate(alt[1])}` : 'Open', act: alt ? 'set-plan' : 'open', id: a.id, v: alt ? alt[0] : '' });
     } else if (d <= 7) {
       const left = a.tasks.filter((t) => !t.done).length;
-      items.push({ sev: 1, icon: '🔥', text: `<b>${esc(a.name)}</b> is due ${d === 0 ? '<b>today</b>' : `in <b>${d} day${d === 1 ? '' : 's'}</b>`} — ${left} task${left === 1 ? '' : 's'} left.`, btn: 'Open', act: 'open', id: a.id });
+      items.push({ sev: 1, icon: 'amber', text: `<b>${esc(a.name)}</b> is due ${d === 0 ? '<b>today</b>' : `in <b>${d} day${d === 1 ? '' : 's'}</b>`} — ${left} task${left === 1 ? '' : 's'} left.`, btn: 'Open', act: 'open', id: a.id });
     }
   });
-  if (open.length && !S.aid.fafsa) items.push({ sev: 2, icon: '💰', text: 'File the <b>FAFSA</b>. The 2027–28 form is open, and many schools\' aid dates sit close to their application dates.', btn: 'Aid checklist', act: 'goto', v: 'aid' });
-  if (open.some(needsCSS) && !S.aid.css) items.push({ sev: 2, icon: '💰', text: `<b>CSS Profile</b> — ${open.filter(needsCSS).length} school(s) on your list typically require it (often due with the application, e.g. Nov 15 for ED).`, btn: 'Aid checklist', act: 'goto', v: 'aid' });
+  if (open.length && !S.aid.fafsa) items.push({ sev: 2, icon: 'blue', text: 'File the <b>FAFSA</b>. The 2027–28 form is open, and many schools\' aid dates sit close to their application dates.', btn: 'Aid checklist', act: 'goto', v: 'aid' });
+  if (open.some(needsCSS) && !S.aid.css) items.push({ sev: 2, icon: 'blue', text: `<b>CSS Profile</b> — ${open.filter(needsCSS).length} school(s) on your list typically require it (often due with the application, e.g. Nov 15 for ED).`, btn: 'Aid checklist', act: 'goto', v: 'aid' });
   const tasks = []; open.forEach((a) => a.tasks.forEach((t) => { if (!t.done && t.due && daysUntil(t.due) >= 0) tasks.push({ a, t }); }));
   tasks.sort((x, y) => x.t.due.localeCompare(y.t.due));
-  tasks.slice(0, 2).forEach(({ a, t }) => items.push({ sev: 3, icon: '✅', text: `${esc(t.t)} · <span class="muted">${esc(a.name)} · ${fmtDate(t.due)}</span>`, btn: 'Open', act: 'open', id: a.id }));
+  tasks.slice(0, 2).forEach(({ a, t }) => items.push({ sev: 3, icon: 'green', text: `${esc(t.t)} · <span class="muted">${esc(a.name)} · ${fmtDate(t.due)}</span>`, btn: 'Open', act: 'open', id: a.id }));
   return items.sort((x, y) => x.sev - y.sev).slice(0, 6);
 }
 function balanceHTML() {
@@ -167,9 +167,9 @@ function balanceHTML() {
   if (n >= 4 && !cnt.Likely) tips.push('<b>No "likely" school yet.</b> Add at least one you\'re very likely to get into and would be happy to attend.');
   if (n >= 4 && cnt.Reach / n > 0.5) tips.push('Your list is heavy on reaches. Add a few targets to balance it.');
   if (n > 12) tips.push('That\'s a long list — essay quality usually suffers past ~12 schools.');
-  return `<div class="card"><h2>⚖️ List balance</h2><div class="row" style="gap:6px;margin-bottom:8px">${TIERS.map(([t, c]) => `<div class="pill ${c}" style="padding:4px 12px;font-size:14px">${t} <b>${cnt[t]}</b></div>`).join('')}</div>
+  return `<div class="card"><h2>List balance</h2><div class="row" style="gap:6px;margin-bottom:8px">${TIERS.map(([t, c]) => `<div class="pill ${c}" style="padding:4px 12px;font-size:14px">${t} <b>${cnt[t]}</b></div>`).join('')}</div>
     <div class="bar" style="display:flex;background:var(--gray-soft)">${TIERS.map(([t, c]) => `<i style="width:${(cnt[t] / n) * 100}%;background:var(--${c === 'red' ? 'red' : c === 'amber' ? 'amber' : 'green'})"></i>`).join('')}</div>
-    ${tips.map((t) => `<p class="small" style="margin:8px 0 0">💡 ${t}</p>`).join('') || '<p class="small muted" style="margin:8px 0 0">Nice — your list looks balanced.</p>'}
+    ${tips.map((t) => `<p class="small" style="margin:8px 0 0">${t}</p>`).join('') || '<p class="small muted" style="margin:8px 0 0">Nice — your list looks balanced.</p>'}
     <p class="tiny muted" style="margin:8px 0 0">Tiers are estimates from acceptance rate and your scores. You can override them on each college page.</p></div>`;
 }
 function buildICS() {
@@ -198,11 +198,52 @@ function summaryText() {
   return `College application progress — ${name} (${todayISO()})\n${apps.length} colleges · ${apps.length - left} submitted · ${left} to go\n\n` + apps.map((a) => `• ${a.name}${a.major ? ' (' + a.major + ')' : ''} — ${planName(a.plan)}${dueOf(a) ? ', due ' + fmtDate(dueOf(a)) : ''} — ${a.status}, ${progressOf(a)}% done`).join('\n');
 }
 
-/* ---------- photos (Wikipedia, with a graceful gradient fallback) ---------- */
+/* ---------- rock-garden graphics ---------- */
+const STONES = { slate: ['#a9b6c4', '#6f7a86', '#2f353b'], moss: ['#a5bd9f', '#6d8068', '#2c382a'], plum: ['#c9b5c3', '#85707f', '#40343c'], clay: ['#dcc0a0', '#a2805f', '#4a3826'] };
+const STONE_KEYS = Object.keys(STONES);
+const stoneDefs = (p) => STONE_KEYS.map((k) => `<radialGradient id="${p}${k}" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="${STONES[k][0]}"/><stop offset=".55" stop-color="${STONES[k][1]}"/><stop offset="1" stop-color="${STONES[k][2]}"/></radialGradient>`).join('');
+const hashN = (s) => [...String(s)].reduce((h, ch) => (h * 33 + ch.charCodeAt(0)) >>> 0, 5381);
+function sandBg(key) {
+  const h = hashN(key); const k1 = STONE_KEYS[h % 4], k2 = STONE_KEYS[(h >> 3) % 4];
+  const cx = 360 + (h % 150), cy = 140 + ((h >> 4) % 40), r = 54 + (h % 22);
+  const rings = [1, 2, 3, 4, 5, 6, 7].map((i) => `<ellipse cx="${cx}" cy="${cy + 8}" rx="${r + 12 + i * 18}" ry="${(r + 12 + i * 18) * 0.82}" fill="none" stroke="#bfa267" stroke-opacity="${0.55 - i * 0.05}" stroke-width="2"/>`).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="s" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#f3e6c4"/><stop offset=".7" stop-color="#e2cc97"/><stop offset="1" stop-color="#bfa267"/></radialGradient>${stoneDefs('g')}</defs><rect width="600" height="300" fill="url(#s)"/>${rings}<ellipse cx="${cx + 18}" cy="${cy + r * 0.8}" rx="${r * 1.2}" ry="${r * 0.28}" fill="#6b5424" opacity=".4"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#g${k1})"/><ellipse cx="${cx - r * 0.35}" cy="${cy - r * 0.4}" rx="${r * 0.3}" ry="${r * 0.16}" fill="#fff" opacity=".18"/><circle cx="${cx - r * 1.55}" cy="${cy + r * 0.35}" r="${r * 0.42}" fill="url(#g${k2})"/></svg>`;
+  return `url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}')`;
+}
+function logoSVG(size) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 512 512" aria-hidden="true"><defs>${stoneDefs('lg')}</defs><rect width="512" height="512" fill="#1a201c"/><circle cx="256" cy="256" r="236" fill="#6a5a46"/><circle cx="256" cy="256" r="218" fill="#e2cc97"/><ellipse cx="290" cy="360" rx="120" ry="26" fill="#6b5424" opacity=".45"/><circle cx="278" cy="288" r="104" fill="url(#lgslate)"/><circle cx="188" cy="190" r="58" fill="url(#lgmoss)"/><circle cx="344" cy="168" r="30" fill="#85707f"/></svg>`;
+}
+function emptyArt() {
+  return `<div class="art"><svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><defs>${stoneDefs('em')}</defs><ellipse cx="60" cy="48" rx="56" ry="38" fill="#e2cc97"/><ellipse cx="60" cy="48" rx="46" ry="30" fill="none" stroke="#bfa267" stroke-width="1.5"/><ellipse cx="60" cy="48" rx="34" ry="21" fill="none" stroke="#bfa267" stroke-width="1.5"/><ellipse cx="66" cy="62" rx="20" ry="5" fill="#6b5424" opacity=".4"/><circle cx="64" cy="48" r="17" fill="url(#emslate)"/><circle cx="43" cy="40" r="9" fill="url(#emmoss)"/></svg></div>`;
+}
+const ICONS = { home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', cap: 'M2 9l10-5 10 5-10 5z M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5', table: 'M3 5h18v14H3z M3 10h18 M9 5v14', cal: 'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4', pen: 'M4 20l1-4L16 5l3 3L8 19z M14 7l3 3', coin: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 7v10 M9.5 9.5c0-1 1.1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 2-2.5 1-2.5 2 1.1 1.5 2.5 1.5 2.5-.5 2.5-1.5', chat: 'M4 5h16v11H9l-5 4z', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 4-6 8-6s8 2 8 6' };
+const icon = (n) => `<svg class="ic-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+const TIER_STONE = { Reach: 'slate', Target: 'moss', Likely: 'clay', '': 'plum' };
+const TIER_HEX = { slate: '#6f7a86', moss: '#6d8068', clay: '#a2805f', plum: '#85707f' };
+function gardenHTML() {
+  const apps = [...S.apps].sort((a, b) => (dueOf(a) || '9').localeCompare(dueOf(b) || '9')); const n = apps.length; if (!n) return '';
+  const cols = Math.min(n, Math.max(3, Math.ceil(Math.sqrt(n * 2.6)))), rows = Math.ceil(n / cols), W = 130, H = 128;
+  const R = { High: 38, Medium: 30, Low: 22, Done: 26 };
+  const stones = apps.map((a, i) => {
+    const h = hashN(a.id); const col = i % cols, row = Math.floor(i / cols);
+    const cx = col * W + W / 2 + ((h % 17) - 8), cy = row * H + 58 + (((h >> 5) % 13) - 6); const r = R[a.priority] || 28; const t = tierOf(a); const k = TIER_STONE[t];
+    const done = DONE_STATUSES.includes(a.status); const cc = collegeOf(a); const nm = a.name.replace(/^(The )?University of /, 'U. ').replace(/ University$/, ''); const label = nm.length > 16 ? (cc && cc.id.length <= 6 ? cc.id.toUpperCase() : nm.slice(0, 15) + '…') : nm;
+    const rakes = [1, 2, 3].map((j) => `<ellipse cx="${cx}" cy="${cy + 6}" rx="${r + 8 + j * 9}" ry="${(r + 8 + j * 9) * 0.8}" fill="none" stroke="#bfa267" stroke-opacity="${0.6 - j * 0.12}" stroke-width="1.6"/>`).join('');
+    return `<a href="#/college/${a.id}" aria-label="${esc(a.name)}, ${esc(t || 'no tier')}, ${esc(a.status)}"><title>${esc(a.name)} · ${esc(t || 'no tier')} · ${esc(a.status)}</title>${rakes}
+      <ellipse cx="${cx + 8}" cy="${cy + r * 0.78}" rx="${r * 1.1}" ry="${r * 0.24}" fill="#6b5424" opacity=".38"/>
+      <circle class="stone" cx="${cx}" cy="${cy}" r="${r}" fill="url(#gd${k})" opacity="${a.status === 'Not started' ? 0.82 : 1}"/><ellipse cx="${cx - r * 0.33}" cy="${cy - r * 0.4}" rx="${r * 0.28}" ry="${r * 0.15}" fill="#fff" opacity=".2"/>
+      ${done ? `<circle cx="${cx + r * 0.72}" cy="${cy - r * 0.72}" r="10" fill="#f6f7f3" stroke="#4f6b3a" stroke-width="2"/><path d="M${cx + r * 0.72 - 4.5} ${cy - r * 0.72} l3.2 3.2 l5.8 -6.2" fill="none" stroke="#4f6b3a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+      <text x="${cx}" y="${cy + r * 0.82 + 20}" text-anchor="middle" font-size="12.5" font-weight="500" style="font-family:var(--rock);fill:#4a3b19">${esc(label)}</text></a>`;
+  }).join('');
+  return `<div class="garden" style="margin-bottom:16px"><svg viewBox="0 0 ${cols * W} ${rows * H + 8}" role="img" aria-label="Your applications as stones in a sand garden"><defs>${stoneDefs('gd')}</defs>${stones}</svg>
+    <div class="garden-legend"><b style="font-family:var(--display)">Your garden</b>${[['Reach', 'slate'], ['Target', 'moss'], ['Likely', 'clay']].map(([t, k]) => `<span><i class="stone-dot" style="background:${TIER_HEX[k]}"></i>${t}</span>`).join('')}<span>Bigger stone = higher priority</span><span>Check = submitted</span></div></div>`;
+}
+
+/* ---------- photos (Wikipedia, with a graceful sand-garden fallback) ---------- */
 const hue = (s) => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7);
 const gradient = (s) => `linear-gradient(135deg,hsl(${hue(s)} 55% 42%),hsl(${(hue(s) + 40) % 360} 60% 28%))`;
 const photoCache = safeJSON(lsGet('ca:photos'), {});
-function photoStyle(key) { const p = photoCache[key]; return p && p.src ? `background-image:url('${esc(p.src)}')` : `background-image:${gradient(key)}`; }
+function photoStyle(key) { const p = photoCache[key]; return p && p.src ? `background-image:url('${esc(p.src)}')` : `background-image:${sandBg(key)}`; }
 const initials = (n) => n.replace(/\b(of|the|at|in)\b/gi, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 async function hydratePhotos() {
   for (const el of $$('[data-photo]')) {
@@ -228,7 +269,7 @@ const route = () => { const h = location.hash.replace(/^#\/?/, '').split('/'); r
 const go = (p) => { if (location.hash === '#/' + p) render(); else location.hash = '#/' + p; };
 
 /* ---------- views ---------- */
-const NAV = [['dashboard', '🏠', 'Home'], ['colleges', '🎓', 'Colleges'], ['overview', '📊', 'Overview'], ['calendar', '📅', 'Calendar'], ['essays', '✍️', 'Essays'], ['aid', '💰', 'Aid'], ['ask', '💬', 'Ask'], ['profile', '👤', 'Profile']];
+const NAV = [['dashboard', icon('home'), 'Home'], ['colleges', icon('cap'), 'Colleges'], ['overview', icon('table'), 'Overview'], ['calendar', icon('cal'), 'Calendar'], ['essays', icon('pen'), 'Essays'], ['aid', icon('coin'), 'Aid'], ['ask', icon('chat'), 'Ask'], ['profile', icon('user'), 'Profile']];
 const pill = (t, cls = '') => `<span class="pill ${cls}">${esc(t)}</span>`;
 const selectHTML = (opts, val, attrs, cls = '') => `<select ${attrs} class="${cls}">${opts.map((o) => { const v = Array.isArray(o) ? o[0] : o; return `<option ${v === val ? 'selected' : ''}>${esc(v)}</option>`; }).join('')}</select>`;
 function deadlineChip(iso, done) {
@@ -243,7 +284,7 @@ function shell(inner) {
   const r = route(); const u = SESSION.user; const nm = S.profile.name || (u && u.name) || 'Guest';
   const act = r.name === 'college' ? 'colleges' : r.name;
   return `<div class="shell"><aside class="side">
-    <div class="logo"><i>✓</i>Admit</div>
+    <div class="logo">${logoSVG(30)}Admit</div>
     <nav class="nav" aria-label="Main">${NAV.map(([k, ic, l]) => `<a href="#/${k}" class="${act === k ? 'on' : ''}"><span class="ic">${ic}</span><span class="lbl">${l}</span>${k === 'colleges' && S.apps.length ? `<span class="count">${S.apps.length}</span>` : ''}</a>`).join('')}</nav>
     <div class="me">${u && u.picture ? `<img class="avatar" src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer">` : `<div class="avatar">${esc(nm[0].toUpperCase())}</div>`}
       <div style="min-width:0"><div style="font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm)}</div><button class="btn ghost sm" data-a="signout" style="padding:0;color:var(--muted)">${u ? 'Sign out' : 'Leave guest mode'}</button></div></div>
@@ -252,11 +293,11 @@ function shell(inner) {
 
 function signInView() {
   return `<div class="signin"><div class="box">
-    <div class="logo"><i>✓</i>Admit</div>
+    <div class="logo">${logoSVG(44)}Admit</div>
     <p class="muted" style="margin:6px 0 0">Your whole college application season, in one place.</p>
     <ul><li>Add every college, program &amp; plan (ED / EA / RD)</li><li>Deadlines, calendar and a progress overview</li><li>Ask questions about any school</li><li>Essay workspace with topic ideas from <em>your</em> story</li></ul>
     <div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div>
-    ${CONFIG.googleClientId ? '' : `<div class="banner info small" style="text-align:left"><span>ℹ️</span><span>Google sign-in isn't set up on this server yet (set <code>GOOGLE_CLIENT_ID</code>). You can keep going as a guest — data stays on this device.</span></div>`}
+    ${CONFIG.googleClientId ? '' : `<div class="banner info small" style="text-align:left"><span class="stone-dot blue"></span><span>Google sign-in isn't set up on this server yet (set <code>GOOGLE_CLIENT_ID</code>). You can keep going as a guest — data stays on this device.</span></div>`}
     <button class="btn primary" style="width:100%;justify-content:center;margin-top:6px" data-a="demo">Explore with sample data</button>
     <button class="btn" style="width:100%;justify-content:center;margin-top:8px" data-a="guest">Start fresh as a guest</button>
     <p class="tiny muted" style="margin-top:14px">Guest and sample data are saved in this browser only.</p>
@@ -269,7 +310,7 @@ function allDeadlines() {
 }
 function focusCard() {
   const items = focusItems();
-  return `<div class="card" style="margin-bottom:16px"><h2>🎯 Do this next</h2>${items.map((i) => `<div class="deadline-item"><span style="font-size:20px">${i.icon}</span><div style="flex:1" class="small">${i.text}</div><button class="btn sm ${i.sev < 2 ? 'primary' : ''}" data-a="${i.act}" data-id="${i.id || ''}" data-v="${esc(i.v || '')}">${esc(i.btn)}</button></div>`).join('') || '<div class="muted small">You\'re all caught up. 🎉</div>'}</div>`;
+  return `<div class="card" style="margin-bottom:16px"><h2>Do this next</h2>${items.map((i) => `<div class="deadline-item"><span class="stone-dot ${i.icon}"></span><div style="flex:1" class="small">${i.text}</div><button class="btn sm ${i.sev < 2 ? 'primary' : ''}" data-a="${i.act}" data-id="${i.id || ''}" data-v="${esc(i.v || '')}">${esc(i.btn)}</button></div>`).join('') || '<div class="muted small">You\'re all caught up.</div>'}</div>`;
 }
 function dashboardView() {
   const first = (S.profile.name || (SESSION.user && SESSION.user.name) || '').split(' ')[0];
@@ -287,31 +328,32 @@ function dashboardView() {
   const dueTasks = [];
   apps.forEach((a) => a.tasks.forEach((t) => { if (!t.done && t.due && !DONE_STATUSES.includes(a.status)) dueTasks.push({ a, t }); }));
   dueTasks.sort((x, y) => x.t.due.localeCompare(y.t.due));
-  return `<div class="page-head"><div><h1>${first ? `Hi ${esc(first)} 👋` : 'Welcome 👋'}</h1>
+  return `<div class="page-head"><div><h1>${first ? `Hi ${esc(first)}` : 'Welcome'}</h1>
       <p>${!n ? 'Add your first college to get started.' : next ? `Next deadline: <b>${esc(next.a.name)}</b> ${daysUntil(next.iso) === 0 ? 'is <b>today</b>' : `in <b>${daysUntil(next.iso)} days</b>`} (${fmtDate(next.iso, true)}).` : 'No upcoming deadlines — nice work.'}</p></div>
-      <div class="right row"><a class="btn" href="#/overview">📊 View overview</a><button class="btn primary" data-a="add-college">＋ Add college</button></div></div>
-    ${warn.map((w) => `<div class="banner"><span>⚠️</span><span>${w}</span></div>`).join('')}
+      <div class="right row"><a class="btn" href="#/overview">View overview</a><button class="btn primary" data-a="add-college">＋ Add college</button></div></div>
+    ${warn.map((w) => `<div class="banner"><span class="stone-dot amber"></span><span>${w}</span></div>`).join('')}
     ${n ? focusCard() : ''}
-    ${!n ? `<div class="card empty"><div class="big">🎓</div><h2 style="justify-content:center">No colleges yet</h2><p>Search our list of 60+ schools or add your own, choose your program and application plan, and we'll build your checklist and deadlines.</p><button class="btn primary" data-a="add-college">＋ Add your first college</button></div>` : `
+    ${!n ? `<div class="card empty">${emptyArt()}<h2 style="justify-content:center">No colleges yet</h2><p>Search our list of 60+ schools or add your own, choose your program and application plan, and we'll build your checklist and deadlines.</p><button class="btn primary" data-a="add-college">＋ Add your first college</button></div>` : `
     <div class="grid g4" style="margin-bottom:16px">
       <div class="card stat"><b>${n}</b><span>Colleges on your list</span></div>
       <div class="card stat"><b>${submitted}<span style="font-size:15px;color:var(--muted);font-weight:500"> / ${n}</span></b><span>Submitted</span></div>
       <div class="card stat"><b>${openTasks}</b><span>Tasks left</span></div>
       <div class="card stat"><b>${next ? daysUntil(next.iso) + 'd' : '—'}</b><span>Until next deadline</span></div>
     </div>
+    ${gardenHTML()}
     <div class="grid g-main">
-      <div class="card"><h2>⏰ Upcoming deadlines</h2>
-        ${upcoming.slice(0, 7).map(({ a, iso }) => { const d = parseISO(iso), dd = daysUntil(iso); return `<div class="deadline-item"><div class="datebox ${dd <= 7 ? 'soon' : ''}"><span>${MONTHS[d.getMonth()]}</span><b>${d.getDate()}</b></div><div style="flex:1;min-width:0"><a class="link" href="#/college/${a.id}" style="font-weight:650">${esc(a.name)}</a><div class="small muted">${planName(a.plan)} · ${a.major ? esc(a.major) : 'No major set'}</div></div>${pill(dd === 0 ? 'today' : dd + ' days', dd <= 7 ? 'red' : dd <= 21 ? 'amber' : '')}</div>`; }).join('') || '<div class="empty">Nothing coming up 🎉</div>'}
+      <div class="card"><h2>Upcoming deadlines</h2>
+        ${upcoming.slice(0, 7).map(({ a, iso }) => { const d = parseISO(iso), dd = daysUntil(iso); return `<div class="deadline-item"><div class="datebox ${dd <= 7 ? 'soon' : ''}"><span>${MONTHS[d.getMonth()]}</span><b>${d.getDate()}</b></div><div style="flex:1;min-width:0"><a class="link" href="#/college/${a.id}" style="font-weight:650">${esc(a.name)}</a><div class="small muted">${planName(a.plan)} · ${a.major ? esc(a.major) : 'No major set'}</div></div>${pill(dd === 0 ? 'today' : dd + ' days', dd <= 7 ? 'red' : dd <= 21 ? 'amber' : '')}</div>`; }).join('') || '<div class="empty">Nothing coming up</div>'}
         <div style="margin-top:10px"><a class="btn sm" href="#/calendar">Open calendar →</a></div></div>
       <div class="col">
-        <div class="card"><h2>📈 Progress</h2><div class="row" style="gap:18px;flex-wrap:nowrap"><div class="ring" style="--p:${avg}"><div>${avg}%</div></div>
+        <div class="card"><h2>Progress</h2><div class="row" style="gap:18px;flex-wrap:nowrap"><div class="ring" style="--p:${avg}"><div>${avg}%</div></div>
           <div class="col" style="gap:6px">${byStatus.map(([s, c, k]) => `<div>${pill(s, c)} <b>${k}</b></div>`).join('')}</div></div>
           <div style="margin-top:14px"><a class="btn sm" href="#/overview">See full overview →</a></div></div>
-        <div class="card"><h2>🗓️ Your plan</h2><div class="small col" style="gap:6px">
+        <div class="card"><h2>Your plan</h2><div class="small col" style="gap:6px">
           ${['ED', 'ED2', 'EA', 'REA', 'RD', 'Rolling'].map((p) => { const k = apps.filter((a) => a.plan === p).length; return k ? `<div class="row">${pill(p, isBinding(p) ? 'red' : 'blue')}<span>${planName(p)}</span><b class="right">${k}</b></div>` : ''; }).join('')}</div></div>
         ${balanceHTML()}
       </div></div>
-    ${dueTasks.length ? `<div class="card" style="margin-top:16px"><h2>✅ Tasks with due dates</h2>${dueTasks.slice(0, 6).map(({ a, t }) => taskRow(a, t, true)).join('')}</div>` : ''}`}`;
+    ${dueTasks.length ? `<div class="card" style="margin-top:16px"><h2>Tasks with due dates</h2>${dueTasks.slice(0, 6).map(({ a, t }) => taskRow(a, t, true)).join('')}</div>` : ''}`}`;
 }
 
 /* --- colleges list --- */
@@ -329,7 +371,7 @@ function collegesView() {
   const list = S.apps.filter((a) => !q || (a.name + a.major + a.state).toLowerCase().includes(q)).sort((a, b) => (dueOf(a) || '9').localeCompare(dueOf(b) || '9'));
   return `<div class="page-head"><div><h1>Colleges</h1><p>${S.apps.length} on your list. Click one for photos, stats, tasks and questions.</p></div>
     <div class="right row"><input type="search" placeholder="Filter your list…" value="${esc(S.ui.filter || '')}" data-input="filter" style="width:220px" aria-label="Filter colleges"><button class="btn primary" data-a="add-college">＋ Add college</button></div></div>
-    ${list.length ? `<div class="cards">${list.map(collegeCard).join('')}</div>` : `<div class="card empty"><div class="big">🎓</div><p>${S.apps.length ? 'No matches.' : 'Your list is empty.'}</p><button class="btn primary" data-a="add-college">＋ Add college</button></div>`}`;
+    ${list.length ? `<div class="cards">${list.map(collegeCard).join('')}</div>` : `<div class="card empty">${emptyArt()}<p>${S.apps.length ? 'No matches.' : 'Your list is empty.'}</p><button class="btn primary" data-a="add-college">＋ Add college</button></div>`}`;
 }
 
 /* --- college detail --- */
@@ -350,7 +392,7 @@ function collegeDetail(id) {
   return `<p class="small"><a href="#/colleges">← All colleges</a></p>
   <div class="hero ${photoCache[key] && photoCache[key].src ? '' : 'fallback'}" ${c ? `data-photo="${c.id}"` : ''} data-init="${esc(initials(a.name))}" style="${photoStyle(key)}">
     <span class="credit"></span><div class="shade"></div>
-    <div class="txt"><h1>${esc(a.name)}</h1><div class="row" style="gap:8px;margin-top:6px"><span>📍 ${esc(loc || 'Add a location')}</span>${loc ? `<a href="https://www.google.com/maps/search/${encodeURIComponent(a.name + ' ' + loc)}" target="_blank" rel="noopener" style="color:#fff;opacity:.85" class="small">View map ↗</a>` : ''}${c ? `<span class="pill" style="background:rgba(255,255,255,.2);color:#fff">${c.type}</span>` : ''}</div></div></div>
+    <div class="txt"><h1>${esc(a.name)}</h1><div class="row" style="gap:8px;margin-top:6px"><span>${esc(loc || 'Add a location')}</span>${loc ? `<a href="https://www.google.com/maps/search/${encodeURIComponent(a.name + ' ' + loc)}" target="_blank" rel="noopener" style="color:#fff;opacity:.85" class="small">View map ↗</a>` : ''}${c ? `<span class="pill" style="background:rgba(255,255,255,.2);color:#fff">${c.type}</span>` : ''}</div></div></div>
   <div class="facts">
     ${fact('Overall acceptance', arOf(a) != null ? pct(arOf(a)) : '—', c ? 'All applicants, approx.' : 'Edit below to set')}
     ${fact(`${a.major ? esc(a.major) : 'Your program'} (est.)`, p ? pct(p.value) : '—', p && p.estimated ? 'Estimated — programs vary' : a.major ? 'About the same as overall' : 'Add a major to estimate')}
@@ -360,11 +402,11 @@ function collegeDetail(id) {
     ${c ? fact('Apply via', esc(c.app), c.supp ? `~${c.supp} supplemental essays` : 'No supplements typical') : ''}
   </div>
   <div class="grid g-main"><div class="col">
-    <div class="card"><h2>🗓️ Plan &amp; status</h2>
+    <div class="card"><h2>Plan &amp; status</h2>
       <div class="small muted" style="margin-bottom:6px">Application plan ${c ? '(dashed = not typically offered)' : ''}</div>
       <div class="seg" role="group" aria-label="Application plan">${PLANS.map(([k, n, tip]) => `<button class="${a.plan === k ? 'on' : ''} ${c && !off.includes(k) && !(k === 'RD' && off.length) ? 'na' : ''}" data-a="set-plan" data-id="${a.id}" data-v="${k}" title="${esc(tip)}">${k === 'RD' ? 'Regular' : k}</button>`).join('')}</div>
-      ${!done && iso && daysUntil(iso) < 0 ? (() => { const alt = laterPlan(a); return `<div class="banner" style="margin:12px 0 0"><span>⛔</span><span style="flex:1">The ${esc(a.plan)} deadline has passed.${alt ? '' : ' Check with the admissions office about options.'}</span>${alt ? `<button class="btn sm primary" data-a="set-plan" data-id="${a.id}" data-v="${alt[0]}">Switch to ${alt[0]} · ${fmtDate(alt[1])}</button>` : ''}</div>`; })() : ''}
-      ${isBinding(a.plan) ? `<div class="banner" style="margin:12px 0 0"><span>⚠️</span><span>${planName(a.plan)} is <b>binding</b>. Apply ED to one school only, and only if it's your clear first choice and the aid works for you.</span></div>` : ''}
+      ${!done && iso && daysUntil(iso) < 0 ? (() => { const alt = laterPlan(a); return `<div class="banner" style="margin:12px 0 0"><span class="stone-dot red"></span><span style="flex:1">The ${esc(a.plan)} deadline has passed.${alt ? '' : ' Check with the admissions office about options.'}</span>${alt ? `<button class="btn sm primary" data-a="set-plan" data-id="${a.id}" data-v="${alt[0]}">Switch to ${alt[0]} · ${fmtDate(alt[1])}</button>` : ''}</div>`; })() : ''}
+      ${isBinding(a.plan) ? `<div class="banner" style="margin:12px 0 0"><span class="stone-dot amber"></span><span>${planName(a.plan)} is <b>binding</b>. Apply ED to one school only, and only if it's your clear first choice and the aid works for you.</span></div>` : ''}
       <div class="grid g3" style="margin-top:14px">
         <label class="f"><span>Status</span>${selectHTML(STATUSES, a.status, `data-change="app-f" data-f="status" data-id="${a.id}"`)}</label>
         <label class="f"><span>Priority</span>${selectHTML(PRIORITY, a.priority, `data-change="app-f" data-f="priority" data-id="${a.id}"`)}</label>
@@ -376,17 +418,17 @@ function collegeDetail(id) {
         ${c && c.tp !== 'blind' ? `<label class="f"><span>Send test scores?</span>${selectHTML(SCORE_CHOICES, a.scores || 'Undecided', `data-change="app-f" data-f="scores" data-id="${a.id}"`)}</label>` : ''}
         ${!c ? `<label class="f"><span>City</span><input value="${esc(a.city)}" data-change="app-f" data-f="city" data-id="${a.id}"></label><label class="f"><span>State</span><input value="${esc(a.state)}" data-change="app-f" data-f="state" data-id="${a.id}"></label><label class="f"><span>Overall acceptance %</span><input type="number" min="0" max="100" step="0.1" value="${a.ar == null ? '' : a.ar}" data-change="app-f" data-f="ar" data-id="${a.id}"></label>` : ''}
       </div>
-      <div class="row">${a.portal ? `<a class="btn sm" href="${esc(a.portal)}" target="_blank" rel="noopener">Open portal ↗</a>` : ''}<a class="btn sm" href="https://www.google.com/search?q=${encodeURIComponent(a.name + ' net price calculator')}" target="_blank" rel="noopener">💰 Net price calculator ↗</a></div></div>
-    <div class="card"><h2>✅ Checklist <span class="pill">${a.tasks.filter((t) => t.done).length}/${a.tasks.length}</span></h2>
+      <div class="row">${a.portal ? `<a class="btn sm" href="${esc(a.portal)}" target="_blank" rel="noopener">Open portal ↗</a>` : ''}<a class="btn sm" href="https://www.google.com/search?q=${encodeURIComponent(a.name + ' net price calculator')}" target="_blank" rel="noopener">Net price calculator ↗</a></div></div>
+    <div class="card"><h2>Checklist <span class="pill">${a.tasks.filter((t) => t.done).length}/${a.tasks.length}</span></h2>
       <div class="bar" style="margin-bottom:8px"><i style="width:${progressOf(a)}%"></i></div>
       ${a.tasks.map((t) => taskRow(a, t)).join('') || '<div class="muted small">No tasks yet.</div>'}
       <form data-submit="task-add" data-id="${a.id}" class="row" style="margin-top:12px"><input name="t" placeholder="Add a task…" style="flex:1;min-width:160px" required><input type="date" name="due" style="width:auto"><button class="btn">Add</button></form></div>
-    <div class="card"><h2>✍️ Essays <span class="pill">${ess.length}</span></h2>
+    <div class="card"><h2>Essays <span class="pill">${ess.length}</span></h2>
       ${ess.map((e) => `<div class="essay-row" data-a="essay-open" data-id="${e.id}"><div style="flex:1"><div class="et" style="font-weight:650">${esc(e.title || 'Untitled')}</div><div class="small muted">${wordCount(e.text)} words${e.limit ? ' / ' + e.limit : ''}</div></div>${pill(e.status, essayCls(e.status))}</div>`).join('') || `<div class="muted small">No essays linked yet.${c && c.supp ? ` Most applicants write about ${c.supp} supplements here.` : ''}</div>`}
       <div style="margin-top:10px"><button class="btn sm" data-a="essay-new" data-app="${a.id}">＋ Add essay for this school</button></div></div>
-    <div class="card"><h2>📝 Notes</h2><textarea data-change="app-f" data-f="notes" data-id="${a.id}" placeholder="Why this school? Visit notes, interview, contacts…">${esc(a.notes)}</textarea></div>
+    <div class="card"><h2>Notes</h2><textarea data-change="app-f" data-f="notes" data-id="${a.id}" placeholder="Why this school? Visit notes, interview, contacts…">${esc(a.notes)}</textarea></div>
   </div><div class="col">
-    <div class="card"><h2>💬 Ask about ${esc(c ? c.name.replace(/^(The )?University of /, '').replace(/ University$/, '') : a.name)}</h2>
+    <div class="card"><h2>Ask about ${esc(c ? c.name.replace(/^(The )?University of /, '').replace(/ University$/, '') : a.name)}</h2>
       ${chatHTML(a.id, chat, a)}</div>
     <div class="card"><button class="btn danger sm" data-a="app-del" data-id="${a.id}">Remove from my list</button></div>
   </div></div>`;
@@ -504,7 +546,7 @@ function overviewView() {
   const left = S.apps.filter((a) => !DONE_STATUSES.includes(a.status)).length;
   const tabs = [['all', 'All applications'], ['status', 'By status'], ['checklist', 'Checklist']];
   let body = '';
-  if (!S.apps.length) body = `<div class="card empty"><div class="big">📊</div><p>Add colleges to see your overview.</p><button class="btn primary" data-a="add-college">＋ Add college</button></div>`;
+  if (!S.apps.length) body = `<div class="card empty">${emptyArt()}<p>Add colleges to see your overview.</p><button class="btn primary" data-a="add-college">＋ Add college</button></div>`;
   else if (tab === 'all') body = `<div class="tbl-wrap"><table class="ov"><thead><tr>${th('name', 'College')}${th('ar', 'A.R.')}<th>Program est.</th>${th('tier', 'Tier')}${th('plan', 'Plan')}${th('due', 'Due date')}${th('status', 'Status')}${th('essay', 'Essays')}${th('test', 'Test score range')}${th('supp', 'Supplementals')}${th('priority', 'Priority')}${th('progress', 'Progress')}<th>Portal</th></tr></thead><tbody>
     ${apps.map((a) => { const p = progRate(a); const tl = testLabel(a); const done = DONE_STATUSES.includes(a.status);
       return `<tr><td class="name" data-a="open" data-id="${a.id}">${esc(a.name)}${a.major ? `<div class="tiny muted" style="font-weight:400">${esc(a.major)}</div>` : ''}</td>
@@ -521,7 +563,7 @@ function overviewView() {
     <tfoot><tr><td>${S.apps.length} colleges</td><td></td><td></td><td></td><td></td><td></td><td>${STATUSES.filter(([s]) => counts[s]).map(([s]) => `${counts[s]} ${s}`).join(' · ')}</td><td></td><td></td><td>${S.apps.reduce((s, a) => s + a.supp, 0)} total</td><td></td><td>${left} left</td><td></td></tr></tfoot></table></div>`;
   else if (tab === 'status') body = `<div class="kanban">${STATUSES.map(([s, cls]) => { const items = S.apps.filter((a) => a.status === s); return `<div class="kcol"><h3>${pill(s, cls)} <span class="muted">${items.length}</span></h3>${items.map((a) => `<div class="kcard" data-a="open" data-id="${a.id}"><b>${esc(a.name)}</b><div class="small muted">${planName(a.plan)} · ${dueOf(a) ? fmtDate(dueOf(a)) : 'no date'}</div><div class="bar" style="margin:8px 0"><i style="width:${progressOf(a)}%"></i></div>${selectHTML(STATUSES, a.status, `data-change="app-f" data-f="status" data-id="${a.id}"`, 'small')}</div>`).join('') || '<div class="tiny muted" style="padding:6px">Nothing here</div>'}</div>`; }).join('')}</div>`;
   else body = `<div class="grid g2">${S.apps.map((a) => `<div class="card"><h2><a class="link" href="#/college/${a.id}">${esc(a.name)}</a> <span class="pill">${a.tasks.filter((t) => t.done).length}/${a.tasks.length}</span></h2><div class="bar" style="margin-bottom:6px"><i style="width:${progressOf(a)}%"></i></div>${a.tasks.map((t) => taskRow(a, t)).join('')}</div>`).join('')}</div>`;
-  return `<div class="page-head"><div><h1>Overview</h1><p>Every application, status and progress at a glance. Edit right in the table.</p></div><div class="right row"><button class="btn" data-a="copy-summary">📤 Copy summary for parent/counselor</button><button class="btn primary" data-a="add-college">＋ Add college</button></div></div>
+  return `<div class="page-head"><div><h1>Overview</h1><p>Every application, status and progress at a glance. Edit right in the table.</p></div><div class="right row"><button class="btn" data-a="copy-summary">Copy summary for parent/counselor</button><button class="btn primary" data-a="add-college">＋ Add college</button></div></div>
     <div class="grid g4" style="margin-bottom:16px">${[['Not started', counts['Not started']], ['In progress', counts['In progress']], ['Submitted', S.apps.filter((a) => DONE_STATUSES.includes(a.status)).length], ['Total', S.apps.length]].map(([l, v]) => `<div class="card stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
     <div class="tabs" role="tablist">${tabs.map(([k2, l]) => `<button class="${tab === k2 ? 'on' : ''}" data-a="ov-tab" data-v="${k2}" role="tab">${l}</button>`).join('')}</div>${body}`;
 }
@@ -552,7 +594,7 @@ function calendarView() {
     cells.push(`<div class="day ${d.getMonth() !== cal.m ? 'other' : ''} ${iso === todayISO() ? 'today' : ''}" data-a="day" data-iso="${iso}"><span class="n">${d.getDate()}</span>${es.slice(0, 3).map((e) => `<span class="ev ${e.kind} ${e.done ? 'done' : ''}" title="${esc(e.t)}">${esc(e.t)}</span>`).join('')}${es.length > 3 ? `<span class="tiny muted">+${es.length - 3} more</span>` : ''}</div>`);
   }
   const up = evs.filter((e) => e.kind !== 'alt' && e.iso >= todayISO() && !e.done).sort((a, b) => a.iso.localeCompare(b.iso)).slice(0, 12);
-  return `<div class="page-head"><div><h1>Calendar</h1><p>Deadlines, tasks and expected decision dates.</p></div><div class="right row"><button class="btn" data-a="ics" title="Adds deadlines with 7-day and 1-day reminders to Google/Apple/Outlook calendar">⬇ Export to my calendar (.ics)</button><button class="btn" data-a="event-new">＋ Add event</button></div></div>
+  return `<div class="page-head"><div><h1>Calendar</h1><p>Deadlines, tasks and expected decision dates.</p></div><div class="right row"><button class="btn" data-a="ics" title="Adds deadlines with 7-day and 1-day reminders to Google/Apple/Outlook calendar">Export to my calendar (.ics)</button><button class="btn" data-a="event-new">＋ Add event</button></div></div>
     <div class="row" style="margin-bottom:12px;gap:8px"><button class="btn sm" data-a="cal-nav" data-d="-1" aria-label="Previous month">‹</button><h2 style="min-width:160px;text-align:center">${MONTHS_LONG[cal.m]} ${cal.y}</h2><button class="btn sm" data-a="cal-nav" data-d="1" aria-label="Next month">›</button><button class="btn sm" data-a="cal-today">Today</button>
       <label class="small right row" style="gap:6px"><input type="checkbox" style="width:auto" data-change="ui-flag" data-f="showAlt" ${S.ui.showAlt ? 'checked' : ''}> Other plan dates</label><label class="small row" style="gap:6px"><input type="checkbox" style="width:auto" data-change="ui-flag" data-f="showDec" ${S.ui.showDec !== false ? 'checked' : ''}> Decision dates</label></div>
     <div class="cal">${DOW.map((d) => `<div class="dow">${d}</div>`).join('')}${cells.join('')}</div>
@@ -565,20 +607,20 @@ function calendarView() {
 function essaysView() {
   const ca = S.commonApp;
   const mine = [...S.essays].sort((a, b) => (b.updated || 0) - (a.updated || 0));
-  return `<div class="page-head"><div><h1>Essays</h1><p>Drafts, supplements and topic ideas based on your story.</p></div><div class="right row"><button class="btn" data-a="essay-import">⬆ Import file</button><button class="btn primary" data-a="essay-new">＋ New essay</button></div></div>
+  return `<div class="page-head"><div><h1>Essays</h1><p>Drafts, supplements and topic ideas based on your story.</p></div><div class="right row"><button class="btn" data-a="essay-import">Import file</button><button class="btn primary" data-a="essay-new">＋ New essay</button></div></div>
   <div class="grid g-main" style="margin-bottom:16px">
-    <div class="card"><h2>🔗 Common App</h2>
+    <div class="card"><h2>Common App</h2>
       <p class="small" style="margin-top:0">Common App doesn't offer a public connection for student accounts, so we can't pull essays in automatically. Here's the fastest way to keep them in sync:</p>
       <ol class="small" style="padding-left:18px;margin:8px 0 12px"><li>Open your Common App <b>Writing</b> section.</li><li>Copy your essay text and use <b>Paste from Common App</b> (or upload a .txt/.md/Google-Doc export).</li><li>Track word count against the 650 limit, status, and which colleges it's used for.</li></ol>
       <div class="row"><a class="btn sm" href="https://apply.commonapp.org" target="_blank" rel="noopener">Open Common App ↗</a><button class="btn sm primary" data-a="essay-paste">Paste from Common App</button>
         <label class="small row" style="gap:6px;margin-left:auto"><input type="checkbox" style="width:auto" data-change="ca-linked" ${ca.linked ? 'checked' : ''}> My Common App is set up${ca.linked ? ' ✓' : ''}</label></div></div>
-    <div class="card"><h2>💡 Topic ideas</h2><p class="small" style="margin-top:0">Fresh angles drawn from your Profile (activities, challenges, values). ${S.profile.activities || S.profile.story ? '' : '<b>Fill in your profile first for better ideas.</b>'}</p>
+    <div class="card"><h2>Topic ideas</h2><p class="small" style="margin-top:0">Fresh angles drawn from your Profile (activities, challenges, values). ${S.profile.activities || S.profile.story ? '' : '<b>Fill in your profile first for better ideas.</b>'}</p>
       <button class="btn primary" data-a="ideas">Get topic ideas</button></div></div>
-  <div class="banner info"><span>🧭</span><span><b>Use AI to brainstorm, not to write.</b> The Common App treats AI-written essays as fraud, and in a <a href="https://kaplan.com/about/press-media/college-admissions-officers-survey-2025-essays-ai" target="_blank" rel="noopener">Kaplan survey</a> 30% of colleges banned AI for essays while most others had no policy. Check each school's rules (there's a task for it on each college page). Admit's ideas are questions to think about — the words should be yours.</span></div>
+  <div class="banner info"><span class="stone-dot green"></span><span><b>Use AI to brainstorm, not to write.</b> The Common App treats AI-written essays as fraud, and in a <a href="https://kaplan.com/about/press-media/college-admissions-officers-survey-2025-essays-ai" target="_blank" rel="noopener">Kaplan survey</a> 30% of colleges banned AI for essays while most others had no policy. Check each school's rules (there's a task for it on each college page). Admit's ideas are questions to think about — the words should be yours.</span></div>
   <div id="ideas-box"></div>
-  <div class="card" style="margin-bottom:16px"><h2>📄 Your essays <span class="pill">${mine.length}</span></h2>
+  <div class="card" style="margin-bottom:16px"><h2>Your essays <span class="pill">${mine.length}</span></h2>
     ${mine.map((e) => { const app = e.appId && getApp(e.appId); return `<div class="essay-row" data-a="essay-open" data-id="${e.id}"><div style="flex:1;min-width:0"><div class="et" style="font-weight:650">${esc(e.title || 'Untitled')}</div><div class="small muted">${e.kind === 'common' ? 'Common App' : app ? esc(app.name) : 'General'} · ${wordCount(e.text)} words${e.limit ? ' / ' + e.limit : ''}</div></div>${pill(e.status, essayCls(e.status))}</div>`; }).join('') || '<div class="empty">No essays yet. Start a new one or import from Common App.</div>'}</div>
-  <div class="card"><h2>📋 Common App prompts (2026–27, same seven as last year)</h2><p class="small muted" style="margin-top:0">Prompt 7 (topic of your choice) was the most popular last cycle, picked by roughly 28% of applicants. The word limit is 650.</p>${COMMON_APP_PROMPTS.map((p, i) => `<div class="essay-row" style="cursor:default;align-items:flex-start"><b style="min-width:22px">${i + 1}</b><div style="flex:1" class="small">${esc(p)}</div><button class="btn sm" data-a="essay-new" data-prompt="${i + 1}">Start</button></div>`).join('')}</div>`;
+  <div class="card"><h2>Common App prompts (2026–27, same seven as last year)</h2><p class="small muted" style="margin-top:0">Prompt 7 (topic of your choice) was the most popular last cycle, picked by roughly 28% of applicants. The word limit is 650.</p>${COMMON_APP_PROMPTS.map((p, i) => `<div class="essay-row" style="cursor:default;align-items:flex-start"><b style="min-width:22px">${i + 1}</b><div style="flex:1" class="small">${esc(p)}</div><button class="btn sm" data-a="essay-new" data-prompt="${i + 1}">Start</button></div>`).join('')}</div>`;
 }
 function essayModal(e, hint) {
   e = e || { id: '', kind: 'common', title: '', prompt: '', text: '', status: 'Drafting', limit: 650, appId: '' };
@@ -607,7 +649,7 @@ function offlineIdeas() {
   return ideas.slice(0, 7);
 }
 function ideasHTML(list) {
-  return `<div class="card" style="margin-bottom:16px"><h2>💡 Ideas for you</h2><div class="grid g2">${list.map((i, n) => `<div class="idea"><b>${esc(i.title)}</b><div class="small" style="margin:4px 0">${esc(i.angle)}</div>${i.starter ? `<div class="small muted"><i>Think about: ${esc(i.starter)}</i></div>` : ''}<div class="row" style="margin-top:8px">${i.prompt ? pill(String(i.prompt), 'purple') : ''}<button class="btn sm right" data-a="idea-use" data-n="${n}">Start essay</button></div></div>`).join('')}</div></div>`;
+  return `<div class="card" style="margin-bottom:16px"><h2>Ideas for you</h2><div class="grid g2">${list.map((i, n) => `<div class="idea"><b>${esc(i.title)}</b><div class="small" style="margin:4px 0">${esc(i.angle)}</div>${i.starter ? `<div class="small muted"><i>Think about: ${esc(i.starter)}</i></div>` : ''}<div class="row" style="margin-top:8px">${i.prompt ? pill(String(i.prompt), 'purple') : ''}<button class="btn sm right" data-a="idea-use" data-n="${n}">Start essay</button></div></div>`).join('')}</div></div>`;
 }
 let LAST_IDEAS = [];
 
@@ -619,18 +661,18 @@ function aidView() {
   const nets = comp.filter((x) => x.net != null).map((x) => x.net); const best = nets.length > 1 ? Math.min(...nets) : null;
   return `<div class="page-head"><div><h1>Financial aid</h1><p>Cost is applicants' #1 worry. Track the forms, the dates, and what each offer really costs.</p></div></div>
   <div class="grid g-main" style="margin-bottom:16px">
-    <div class="card"><h2>📝 Forms checklist</h2>
+    <div class="card"><h2>Forms checklist</h2>
       ${chk('fafsa', 'FAFSA (2027–28)', 'Required for federal aid and most school aid. The 2027–28 form opened early this fall. File it as soon as you can; the federal deadline is June 30, 2028 but school and state dates are much earlier.', 'https://studentaid.gov/h/apply-for-aid/fafsa')}
       ${chk('css', 'CSS Profile', `${nCss ? `${nCss} school${nCss === 1 ? '' : 's'} on your list typically require it` : 'Many private colleges require it'}. For Early Decision it is often due around Nov 15 — check each school.`, 'https://cssprofile.collegeboard.org')}
       ${chk('state', 'State aid application', 'State deadlines vary a lot and some are first-come, first-served (e.g. California\'s priority date is March 2).', '')}
     </div>
-    <div class="card"><h2>💡 Tips</h2><ul class="small" style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px"><li>Run every school's <b>net price calculator</b> before you apply — sticker price is rarely what you pay.</li><li>Compare offers by <b>net cost</b> (cost of attendance − grants &amp; scholarships). Loans and work-study aren't free money.</li><li>Ask each school's aid office about outside scholarships and appeals if your situation changed.</li></ul></div></div>
-  ${S.apps.length ? `<div class="card" style="margin-bottom:16px"><h2>🏫 Aid by school</h2><div class="tbl-wrap" style="border:0"><table class="ov" style="min-width:720px"><thead><tr><th>College</th><th>Forms</th><th>Aid deadline</th><th>Done</th><th>Net price</th></tr></thead><tbody>
+    <div class="card"><h2>Tips</h2><ul class="small" style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px"><li>Run every school's <b>net price calculator</b> before you apply — sticker price is rarely what you pay.</li><li>Compare offers by <b>net cost</b> (cost of attendance − grants &amp; scholarships). Loans and work-study aren't free money.</li><li>Ask each school's aid office about outside scholarships and appeals if your situation changed.</li></ul></div></div>
+  ${S.apps.length ? `<div class="card" style="margin-bottom:16px"><h2>Aid by school</h2><div class="tbl-wrap" style="border:0"><table class="ov" style="min-width:720px"><thead><tr><th>College</th><th>Forms</th><th>Aid deadline</th><th>Done</th><th>Net price</th></tr></thead><tbody>
     ${S.apps.map((a) => `<tr><td class="name" data-a="open" data-id="${a.id}">${esc(a.name)}</td><td>${pill('FAFSA', 'blue')} ${needsCSS(a) ? pill('CSS Profile', 'purple') : ''}</td><td><input type="date" value="${esc(a.aidDue || '')}" data-change="app-f" data-f="aidDue" data-id="${a.id}" style="width:auto;padding:3px 6px" aria-label="Aid deadline"></td><td><input type="checkbox" style="width:18px;height:18px;accent-color:var(--green)" ${a.aidDone ? 'checked' : ''} data-change="app-chk" data-f="aidDone" data-id="${a.id}" aria-label="Aid forms done"></td><td><a class="small" href="https://www.google.com/search?q=${encodeURIComponent(a.name + ' net price calculator')}" target="_blank" rel="noopener">Calculator ↗</a></td></tr>`).join('')}</tbody></table></div>
     <p class="tiny muted">Forms listed are typical; confirm on each school's financial aid page and enter the school's own aid deadline.</p></div>
-  <div class="card"><h2>⚖️ Compare offers</h2><p class="small muted" style="margin-top:0">Enter each school's cost of attendance and the grants/scholarships offered. Lowest net cost is highlighted.</p>
+  <div class="card"><h2>Compare offers</h2><p class="small muted" style="margin-top:0">Enter each school's cost of attendance and the grants/scholarships offered. Lowest net cost is highlighted.</p>
     <div class="tbl-wrap" style="border:0"><table class="ov" style="min-width:640px"><thead><tr><th>College</th><th>Status</th><th>Cost of attendance / yr</th><th>Grants &amp; scholarships / yr</th><th>Net cost / yr</th><th>4-yr net</th></tr></thead><tbody>
-    ${comp.map(({ a, net }) => `<tr><td class="name" data-a="open" data-id="${a.id}">${esc(a.name)}</td><td>${pill(a.status, statusCls(a.status))}</td><td><input type="number" min="0" step="500" value="${esc(a.coa)}" placeholder="$" data-change="app-f" data-f="coa" data-id="${a.id}" style="width:120px;padding:4px 8px" aria-label="Cost of attendance"></td><td><input type="number" min="0" step="500" value="${esc(a.grants)}" placeholder="$" data-change="app-f" data-f="grants" data-id="${a.id}" style="width:120px;padding:4px 8px" aria-label="Grants and scholarships"></td><td>${net == null ? '—' : `<b ${best != null && net === best ? 'style="color:var(--green)"' : ''}>${money(net)}</b>${best != null && net === best ? ' ' + pill('Lowest', 'green') : ''}`}</td><td class="muted">${net == null ? '—' : money(net * 4)}</td></tr>`).join('')}</tbody></table></div></div>` : '<div class="card empty"><div class="big">💰</div><p>Add colleges to track aid and compare offers.</p><button class="btn primary" data-a="add-college">＋ Add college</button></div>'}`;
+    ${comp.map(({ a, net }) => `<tr><td class="name" data-a="open" data-id="${a.id}">${esc(a.name)}</td><td>${pill(a.status, statusCls(a.status))}</td><td><input type="number" min="0" step="500" value="${esc(a.coa)}" placeholder="$" data-change="app-f" data-f="coa" data-id="${a.id}" style="width:120px;padding:4px 8px" aria-label="Cost of attendance"></td><td><input type="number" min="0" step="500" value="${esc(a.grants)}" placeholder="$" data-change="app-f" data-f="grants" data-id="${a.id}" style="width:120px;padding:4px 8px" aria-label="Grants and scholarships"></td><td>${net == null ? '—' : `<b ${best != null && net === best ? 'style="color:var(--green)"' : ''}>${money(net)}</b>${best != null && net === best ? ' ' + pill('Lowest', 'green') : ''}`}</td><td class="muted">${net == null ? '—' : money(net * 4)}</td></tr>`).join('')}</tbody></table></div></div>` : '<div class="card empty">${emptyArt()}<p>Add colleges to track aid and compare offers.</p><button class="btn primary" data-a="add-college">＋ Add college</button></div>'}`;
 }
 
 /* --- ask --- */
@@ -646,11 +688,11 @@ function profileView() {
   const p = S.profile; const f = (k, label, ph, type = 'text') => `<label class="f"><span>${label}</span><input type="${type}" value="${esc(p[k] || '')}" placeholder="${esc(ph || '')}" data-change="pf" data-k="${k}"></label>`;
   const ta = (k, label, ph) => `<label class="f"><span>${label}</span><textarea data-change="pf" data-k="${k}" placeholder="${esc(ph)}">${esc(p[k] || '')}</textarea></label>`;
   return `<div class="page-head"><div><h1>Profile</h1><p>Used for test-score comparisons, program estimates and essay topic ideas. Saved automatically.</p></div></div>
-  <div class="grid g-main"><div class="col"><div class="card"><h2>🎒 The basics</h2><div class="grid g2">${f('name', 'Name')}${f('school', 'High school')}${f('gradYear', 'Graduation year', '2027', 'number')}${f('home', 'Home state / country')}${f('gpa', 'GPA', '3.9', 'number')}${f('gpaScale', 'GPA scale', '4.0 or 5.0')}${f('sat', 'SAT (best total)', '1500', 'number')}${f('act', 'ACT (composite)', '34', 'number')}</div>${f('majors', 'Intended major(s)', 'Computer Science, Economics')}</div>
-    <div class="card"><h2>🌱 Your story <span class="small muted" style="font-weight:400">— powers essay topic ideas</span></h2>
+  <div class="grid g-main"><div class="col"><div class="card"><h2>The basics</h2><div class="grid g2">${f('name', 'Name')}${f('school', 'High school')}${f('gradYear', 'Graduation year', '2027', 'number')}${f('home', 'Home state / country')}${f('gpa', 'GPA', '3.9', 'number')}${f('gpaScale', 'GPA scale', '4.0 or 5.0')}${f('sat', 'SAT (best total)', '1500', 'number')}${f('act', 'ACT (composite)', '34', 'number')}</div>${f('majors', 'Intended major(s)', 'Computer Science, Economics')}</div>
+    <div class="card"><h2>Your story <span class="small muted" style="font-weight:400">— powers essay topic ideas</span></h2>
       ${ta('activities', 'Activities (one per line)', 'Robotics team captain\nCoaching youth soccer\nGrandma’s bakery on weekends')}${ta('awards', 'Awards & honors', '')}${ta('story', 'Background, identity or interest that defines you', 'The thing someone must know about you…')}${ta('challenge', 'A challenge or setback you faced', '')}${ta('proud', 'A moment you’re proud of', '')}${ta('values', 'What you care about most', '')}</div></div>
-  <div class="col"><div class="card"><h2>⚙️ Account</h2><p class="small muted" style="margin-top:0">${SESSION.user ? `Signed in as <b>${esc(SESSION.user.email)}</b>. Your data syncs to your account.` : 'You are using guest mode — data is stored in this browser only.'}</p>
-    <div class="col"><button class="btn" data-a="export">⬇ Export my data (JSON)</button><button class="btn danger" data-a="wipe">Delete all my data</button></div></div></div></div>`;
+  <div class="col"><div class="card"><h2>Account</h2><p class="small muted" style="margin-top:0">${SESSION.user ? `Signed in as <b>${esc(SESSION.user.email)}</b>. Your data syncs to your account.` : 'You are using guest mode — data is stored in this browser only.'}</p>
+    <div class="col"><button class="btn" data-a="export">Export my data (JSON)</button><button class="btn danger" data-a="wipe">Delete all my data</button></div></div></div></div>`;
 }
 
 /* ---------- modal ---------- */

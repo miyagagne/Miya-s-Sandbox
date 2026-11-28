@@ -1,22 +1,24 @@
 :root{
-  --bg:#faf7f5; --surface:#fff; --surface2:#f5f1ee; --line:#e8e1dc; --text:#2a2325; --muted:#7a6f72;
-  --brand:#c2415c; --brand-soft:#fbe9ee; --brand-ink:#fff;
-  --green:#2f7d57; --green-soft:#e1f3e9; --blue:#2f66b3; --blue-soft:#e3edfb; --amber:#a86a0a; --amber-soft:#fcefd2;
-  --red:#b83a3a; --red-soft:#fbe3e3; --gray-soft:#ece8e5; --purple:#7a4fb3; --purple-soft:#ede4f9; --orange:#c05a1c; --orange-soft:#fde6d6;
-  --shadow:0 1px 2px rgba(60,30,40,.06),0 4px 16px rgba(60,30,40,.06); --r:14px;
+  --bg:#e8ebe4; --surface:#f6f7f3; --surface2:#eceee7; --line:#cbd1c5; --text:#1f2622; --muted:#667068;
+  --brand:#4f6b3a; --brand-soft:#dde5d0; --brand-ink:#fff;
+  --green:#3d7a55; --green-soft:#d9e8dc; --blue:#2f6db5; --blue-soft:#dae6f4; --amber:#8f6417; --amber-soft:#f0e5c6;
+  --red:#a23b3b; --red-soft:#f0dcdc; --gray-soft:#dfe3d8; --purple:#6b5266; --purple-soft:#e8dde5; --orange:#a85a28; --orange-soft:#f0dcca;
+  --sand1:#f3e6c4; --sand2:#e2cc97; --sand3:#bfa267; --sand-ink:#5b4720;
+  --shadow:0 1px 2px rgba(31,38,34,.06),0 6px 18px rgba(31,38,34,.06); --r:14px;
+  --rock:"Fredoka","Nunito","Trebuchet MS",system-ui,sans-serif; --display:"Shippori Mincho","Hiragino Mincho ProN",Georgia,serif; --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#171315; --surface:#211b1e; --surface2:#2a2327; --line:#3a3135; --text:#f1eaed; --muted:#a79a9f;
-  --brand:#e0607b; --brand-soft:#3a1f28; --brand-ink:#1b0e12;
-  --green:#5cc592; --green-soft:#183326; --blue:#7aa8ee; --blue-soft:#1c2a42; --amber:#e6b24d; --amber-soft:#3b2d12;
-  --red:#ee8080; --red-soft:#40201f; --gray-soft:#2f282c; --purple:#b996ec; --purple-soft:#2c2140; --orange:#f0985b; --orange-soft:#3d2615; --shadow:0 1px 2px rgba(0,0,0,.4);}}
+  --bg:#121614; --surface:#1d2420; --surface2:#252d28; --line:#38423b; --text:#e9ede6; --muted:#98a39a;
+  --brand:#a5c27d; --brand-soft:#27321d; --brand-ink:#16200f;
+  --green:#7fc99a; --green-soft:#1a3324; --blue:#7fb0ee; --blue-soft:#1c2a40; --amber:#dbb25a; --amber-soft:#38301a;
+  --red:#e07a7a; --red-soft:#3d2020; --gray-soft:#2a322c; --purple:#c3a6bb; --purple-soft:#33283a; --orange:#e29a62; --orange-soft:#3a2819; --sand-ink:#5b4720; --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}}
 :root[data-theme=dark]{
-  --bg:#171315; --surface:#211b1e; --surface2:#2a2327; --line:#3a3135; --text:#f1eaed; --muted:#a79a9f;
-  --brand:#e0607b; --brand-soft:#3a1f28; --brand-ink:#1b0e12;
-  --green:#5cc592; --green-soft:#183326; --blue:#7aa8ee; --blue-soft:#1c2a42; --amber:#e6b24d; --amber-soft:#3b2d12;
-  --red:#ee8080; --red-soft:#40201f; --gray-soft:#2f282c; --purple:#b996ec; --purple-soft:#2c2140; --orange:#f0985b; --orange-soft:#3d2615; --shadow:0 1px 2px rgba(0,0,0,.4);}
+  --bg:#121614; --surface:#1d2420; --surface2:#252d28; --line:#38423b; --text:#e9ede6; --muted:#98a39a;
+  --brand:#a5c27d; --brand-soft:#27321d; --brand-ink:#16200f;
+  --green:#7fc99a; --green-soft:#1a3324; --blue:#7fb0ee; --blue-soft:#1c2a40; --amber:#dbb25a; --amber-soft:#38301a;
+  --red:#e07a7a; --red-soft:#3d2020; --gray-soft:#2a322c; --purple:#c3a6bb; --purple-soft:#33283a; --orange:#e29a62; --orange-soft:#3a2819; --sand-ink:#5b4720; --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}
 *{box-sizing:border-box} html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
 h1,h2,h3{line-height:1.2;margin:0} h1{font-size:26px;letter-spacing:-.02em} h2{font-size:18px} h3{font-size:15px}
 a{color:var(--brand)} button,input,select,textarea{font:inherit;color:inherit}
 .muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px} .right{margin-left:auto} .center{text-align:center}
@@ -142,3 +144,22 @@ table.ov{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px}
 .modal h2{margin-bottom:14px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:99;font-weight:600}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---- Rock-garden look: type, stones, sand ---- */
+h1,h2,h3{font-family:var(--display);font-weight:700}
+.logo,.pill,.btn,.seg button,.tabs button,.fact .k,.stat b,.fact .v,.datebox b,.datebox span,.ring>div,.chips button,label.f>span{font-family:var(--rock)}
+.logo{font-weight:600} .pill,.btn{font-weight:500} .stat b,.fact .v,.datebox b,.ring>div{font-weight:600}
+.logo svg{flex:none;border-radius:9px}
+.nav .ic{display:grid;place-items:center} .ic-svg{display:block}
+.stone-dot{width:14px;height:14px;border-radius:50%;flex:none;margin-top:4px;display:inline-block;background:radial-gradient(circle at 34% 28%,#a9b6c4,#6f7a86 55%,#2f353b)}
+.stone-dot.red{background:radial-gradient(circle at 34% 28%,#e0a8a0,#a23b3b 55%,#4a1c1c)} .stone-dot.amber{background:radial-gradient(circle at 34% 28%,#e8cf9a,#b88a3a 55%,#58401a)}
+.stone-dot.green{background:radial-gradient(circle at 34% 28%,#a5bd9f,#6d8068 55%,#2c382a)} .stone-dot.blue{background:radial-gradient(circle at 34% 28%,#b9c9dc,#5f7fa8 55%,#25364a)}
+.deadline-item .stone-dot{margin-top:0}
+.garden{border-radius:var(--r);border:1px solid #bfa267;overflow:hidden;box-shadow:var(--shadow);background:radial-gradient(120% 140% at 50% 35%,var(--sand1),var(--sand2) 70%,var(--sand3))}
+.garden svg{display:block;width:100%;height:auto} .garden a{cursor:pointer} .garden a:hover .stone{filter:brightness(1.12)} .garden a:focus-visible{outline:none} .garden a:focus-visible .stone{stroke:var(--brand);stroke-width:3}
+.garden-legend{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;background:rgba(246,247,243,.55);color:#4a3b19;font-size:12.5px;border-top:1px solid rgba(91,71,32,.2)}
+.garden-legend span{display:inline-flex;align-items:center;gap:6px} .garden-legend .stone-dot{margin:0;width:12px;height:12px}
+.art{display:grid;place-items:center;margin-bottom:6px}
+.photo.fallback::after,.hero.fallback::after{color:var(--sand-ink);opacity:.22;font-family:var(--display)}
+.hero.fallback h1,.hero.fallback .txt{color:#fff}
+.banner .stone-dot{margin-top:3px}
