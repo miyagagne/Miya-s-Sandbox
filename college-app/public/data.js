@@ -28,7 +28,7 @@
     c('cmc','Claremont McKenna College','Claremont','CA',9.6,[1500,1560],'optional',CA,'Private',3,[['ED','11-01'],['ED2','01-05'],['RD','01-05']],'Claremont_McKenna_College','https://www.cmc.edu/admission'),
     c('usc','University of Southern California','Los Angeles','CA',10.4,[1480,1560],'optional',CA,'Private',4,[['RD','01-15']],'University_of_Southern_California','https://admission.usc.edu',{cs:.7,arts:.55}),
     c('bu','Boston University','Boston','MA',10.8,[1440,1540],'optional',CA,'Private',2,[['ED','11-01'],['ED2','01-04'],['RD','01-04']],'Boston_University','https://www.bu.edu/admissions'),
-    c('georgetown','Georgetown University','Washington','DC',12,[1450,1550],'required','Georgetown Application','Private',4,[['REA','11-01'],['RD','01-10']],'Georgetown_University','https://uadmissions.georgetown.edu'),
+    c('georgetown','Georgetown University','Washington','DC',12,[1450,1550],'required','Common App or Georgetown App','Private',4,[['REA','11-01'],['RD','01-10']],'Georgetown_University','https://uadmissions.georgetown.edu'),
     c('bc','Boston College','Chestnut Hill','MA',12.6,[1450,1540],'optional',CA,'Private',2,[['ED','11-01'],['ED2','01-02'],['RD','01-02']],'Boston_College','https://www.bc.edu/admission'),
     c('miami','University of Miami','Coral Gables','FL',19,[1370,1500],'optional',CA,'Private',2,[['ED','11-01'],['ED2','01-15'],['RD','01-05']],'University_of_Miami','https://admissions.miami.edu'),
     c('ucsb','University of California, Santa Barbara','Santa Barbara','CA',27.8,null,'blind',UC,'Public',0,[['RD','11-30']],'University_of_California,_Santa_Barbara','https://admissions.sa.ucsb.edu',{cs:.5,eng:.7}),
@@ -110,5 +110,8 @@
     'Share an essay on any topic of your choice. It can be one you\'ve already written, one that responds to a different prompt, or one of your own design.',
   ];
 
-  window.CA_DATA = { COLLEGES, majorCategory, programRate, COMMON_APP_PROMPTS };
+  // Schools that typically require the CSS Profile in addition to the FAFSA (confirm on each school's aid page).
+  const CSS_IDS = new Set(['stanford','caltech','harvard','columbia','princeton','mit','yale','duke','upenn','brown','northeastern','dartmouth','nyu','cornell','cmc','usc','bu','georgetown','bc','miami','uchicago','jhu','northwestern','rice','vanderbilt','wustl','notredame','cmu','emory','tufts','williams','amherst','swarthmore','pomona','wellesley','wakeforest','tulane','lehigh','case','brandeis','syracuse','fordham']);
+
+  window.CA_DATA = { COLLEGES, majorCategory, programRate, COMMON_APP_PROMPTS, CSS_IDS };
 })();

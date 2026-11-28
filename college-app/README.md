@@ -16,7 +16,13 @@ node server.js          # http://localhost:3000  (Node 18+, no npm install neede
 - **Overview** (like a Notion table): sortable, inline-editable status, plan, essay progress, priority, supplementals, test-range fit and progress, with a summary footer. Also *By status* (board) and *Checklist* tabs.
 - **Calendar**: deadlines, task due dates, typical decision dates, and your own events. Warns if you list more than one binding ED school.
 - **Essays**: drafts with word counts, Common App prompts, supplements per college, and **topic ideas generated from your Profile**.
+- **Do this next** (Home): missed/imminent deadlines with one-click switch to a later plan, aid forms, and upcoming tasks.
+- **List balance**: automatic Reach/Target/Likely tiers with nudges.
+- **Aid**: FAFSA/CSS checklist, per-school aid deadlines and net-price links, and a net-cost offer comparison.
+- **Export**: calendar `.ics` with reminders; copy a progress summary for a parent or counselor.
 - **Profile**: GPA, scores, majors, activities and story; used for score comparisons and essay ideas.
+
+See [RESEARCH.md](RESEARCH.md) for the market research behind these features.
 
 ## Configuration (environment variables)
 

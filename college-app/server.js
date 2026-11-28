@@ -88,7 +88,7 @@ async function handleAsk(req, res) {
   const b = await readBody(req, 200_000);
   const c = b.college || {};
   const sys = `You are a warm, honest college-admissions advisor inside a college application organizer. Answer concisely (under 200 words unless asked for more), use plain language and short bullets when helpful.
-Never invent statistics. If you aren't sure of a figure or a policy, say so and tell the student to confirm on the college's admissions site. Acceptance rates and deadlines below come from the app and are approximate.
+Never write essays or essay paragraphs for the student (brainstorm, give feedback on structure and questions to think about instead); the Common App treats AI-written essays as fraud. Never invent statistics. If you aren't sure of a figure or a policy, say so and tell the student to confirm on the college's admissions site. Acceptance rates and deadlines below come from the app and are approximate.
 ${c.name ? `\nCollege in focus: ${clip(c.name, 120)} (${clip(c.city, 80)}, ${clip(c.state, 40)})
 Overall acceptance rate: ${clip(c.ar, 20)}%  | Program/major applied to: ${clip(c.major, 120) || 'undecided'} | Est. program rate: ${clip(c.programRate, 20)}%
 Plan chosen: ${clip(c.plan, 20)} | Deadline: ${clip(c.deadline, 40)} | Test policy: ${clip(c.tp, 20)} | SAT mid-50%: ${clip(c.sat, 40)} | Platform: ${clip(c.platform, 40)}` : ''}
@@ -104,7 +104,8 @@ async function handleIdeas(req, res) {
   if (rateLimited(req, 10)) return json(res, 429, { error: 'Slow down a little.' });
   const b = await readBody(req, 200_000);
   const sys = `You help high-school students find authentic college essay topics. Using ONLY facts in the student's profile (do not invent experiences), propose 6 distinct essay topic ideas.
-Respond with JSON only: {"ideas":[{"title":"...","angle":"1-2 sentence angle the essay could take","prompt":"which Common App prompt number 1-7 it fits best (or 'Supplement: why us' etc.)","starter":"a concrete opening-line suggestion"}]}`;
+Never write essay sentences or openings for the student: the Common App treats AI-written essays as fraud. Give brainstorming only.
+Respond with JSON only: {"ideas":[{"title":"...","angle":"1-2 sentence angle the essay could take","prompt":"which Common App prompt number 1-7 it fits best (or 'Supplement: why us' etc.)","starter":"ONE reflection question the student should answer for themselves (not essay text)"}]}`;
   const user = `Student profile:\n${profileBlurb(b.profile)}\n${b.college ? `\nThey want ideas for a supplement for ${clip(b.college, 120)}.` : ''}${b.prompt ? `\nPrompt: ${clip(b.prompt, 600)}` : ''}`;
   try {
     const txt = await claude(sys, [{ role: 'user', content: user }], 1400);
