@@ -8,85 +8,122 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
 <style>
-:root{--o:#FF8A1F;--p:#C2185B;--dp:#8b1048;--dd:#5a0a2e;--y:#FFD93B;--cream:#FFF4D6;--ink:#4a0b28}
+:root{--o:#FF8A1F;--p:#C2185B;--dp:#8b1048;--dd:#4a0726;--y:#FFD93B;--cream:#FFF4D6;--ink:#4a0b28;--pink:#ff7eb6;
+--spark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFD93B' d='M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:'Fredoka',system-ui,sans-serif;color:var(--cream);background:radial-gradient(120% 80% at 50% 0%,var(--dp),var(--dd) 70%);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(60% 40% at 12% 8%,rgba(255,138,31,.38),transparent 62%),radial-gradient(50% 40% at 92% 28%,rgba(255,126,182,.32),transparent 62%),radial-gradient(70% 50% at 50% 100%,rgba(255,217,59,.2),transparent 62%),linear-gradient(180deg,var(--dp),var(--dd)) fixed}
 .beams{position:fixed;left:50%;top:-30vh;width:260vmax;height:260vmax;margin-left:-130vmax;pointer-events:none;z-index:0;
- background:repeating-conic-gradient(from 0deg,rgba(255,217,59,.17) 0 5deg,rgba(255,138,31,.07) 5deg 9deg,transparent 9deg 18deg);
- -webkit-mask-image:radial-gradient(circle,#000 0,transparent 45%);mask-image:radial-gradient(circle,#000 0,transparent 45%);animation:spin 160s linear infinite}
+ background:repeating-conic-gradient(from 0deg,rgba(255,217,59,.2) 0 5deg,rgba(255,138,31,.08) 5deg 9deg,transparent 9deg 18deg);
+ -webkit-mask-image:radial-gradient(circle,#000 0,transparent 42%);mask-image:radial-gradient(circle,#000 0,transparent 42%);animation:spin 150s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.star{position:fixed;color:var(--y);pointer-events:none;z-index:0;animation:tw 3s ease-in-out infinite;text-shadow:0 0 8px rgba(255,217,59,.7)}
-@keyframes tw{0%,100%{opacity:.2;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
-#app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:16px 16px 90px}
+.spk{position:fixed;pointer-events:none;z-index:0;background:var(--spark) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(255,217,59,.9));animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(25deg)}}
+.bln{position:fixed;bottom:-140px;z-index:0;pointer-events:none;opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--dx,30px),-125vh) rotate(8deg)}}
+#app{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:0 16px 100px}
+.bunting{height:50px;margin:0 -16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='50' viewBox='0 0 150 50'%3E%3Cpath d='M0 6Q37 24 75 6Q112 24 150 6' stroke='%23FFF4D6' stroke-width='2' fill='none'/%3E%3Cpath d='M7 12L30 13L18 38Z' fill='%23FF8A1F'/%3E%3Cpath d='M45 15L68 12L56 38Z' fill='%23ff7eb6'/%3E%3Cpath d='M83 12L105 13L94 38Z' fill='%23FFD93B'/%3E%3Cpath d='M120 15L143 12L131 38Z' fill='%23C2185B'/%3E%3C/svg%3E") repeat-x top/150px 50px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
 h1,h2,h3{margin:0;font-weight:700}
-.logo{font-size:clamp(2.6rem,10vw,4rem);letter-spacing:-1px;color:var(--y);text-shadow:3px 3px 0 var(--o),6px 6px 0 var(--p);cursor:pointer;display:inline-block}
-.tag{opacity:.9;margin:8px 0 22px;font-size:1.05rem}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.back{background:rgba(255,244,214,.14);border:0;color:var(--cream);font:inherit;padding:8px 14px;border-radius:99px;cursor:pointer}
-.sec{margin:26px 0 12px;font-size:1.3rem;color:var(--y)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.tcard{border:0;text-align:left;font:inherit;cursor:pointer;border-radius:22px;padding:16px;color:var(--ink);background:linear-gradient(135deg,var(--y),var(--o));box-shadow:0 5px 0 var(--p);transition:transform .15s}
-.tcard:nth-child(2n){background:linear-gradient(135deg,var(--o),#ff6f61)}
-.tcard:nth-child(3n){background:linear-gradient(135deg,#ffb3c9,var(--y))}
-.tcard:hover{transform:translateY(-3px) rotate(-1deg)}.tcard:active{transform:translateY(3px);box-shadow:0 2px 0 var(--p)}
-.tcard .em{font-size:2.2rem;display:block}.tcard b{font-size:1.2rem;display:block}.tcard small{opacity:.8}
-.card{background:var(--cream);color:var(--ink);border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.card h3{color:var(--p);margin-bottom:8px}
+.logo{font-family:'Pacifico',cursive;font-size:clamp(3.2rem,13vw,5rem);line-height:1.1;cursor:pointer;display:inline-block;background:linear-gradient(180deg,#fff2a8,var(--y) 45%,var(--o));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 var(--p)) drop-shadow(0 0 18px rgba(255,138,31,.5))}
+.tag{opacity:.95;margin:10px 0 14px;font-size:1.05rem;line-height:1.3}
+.homehero{display:flex;align-items:center;gap:6px;justify-content:space-between;padding-top:6px}
+.homehero svg{flex:none;width:44%;max-width:230px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+.top{display:flex;align-items:center;gap:10px;margin:8px 0}
+.back{background:rgba(255,244,214,.16);border:0;color:var(--cream);font:inherit;padding:8px 14px;border-radius:99px;cursor:pointer;backdrop-filter:blur(4px)}
+.sec{margin:28px 0 12px;font-size:1.35rem;color:var(--y);display:flex;align-items:center;gap:8px}
+.sec::before,.sec::after{content:'';width:22px;height:22px;background:var(--spark) center/contain no-repeat;animation:tw 3s infinite}
+.sec::after{animation-delay:1.2s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.tcard{border:0;text-align:left;font:inherit;cursor:pointer;border-radius:28px;padding:18px 16px 16px;color:var(--ink);position:relative;overflow:hidden;
+ box-shadow:0 6px 0 rgba(139,16,72,.7),0 14px 24px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.3,1.6,.5,1);min-height:150px}
+.tcard::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.55) 0 18%,transparent 19%),radial-gradient(circle,rgba(255,255,255,.28) 2px,transparent 3px) 0 0/16px 16px;opacity:.8}
+.tcard::after{content:'';position:absolute;inset:7px;border:2px dashed rgba(74,11,40,.28);border-radius:22px}
+.tcard>*{position:relative;z-index:1}
+.tcard .em{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#fff;font-size:2rem;margin-bottom:8px;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:bob 3.6s ease-in-out infinite}
+.tcard b{font-size:1.25rem;display:block}.tcard small{opacity:.85}
+.tcard:hover{transform:translateY(-5px) rotate(-1.5deg) scale(1.02)}.tcard:active{transform:translateY(3px) scale(.98)}
+.tcard:nth-child(even):hover{transform:translateY(-5px) rotate(1.5deg) scale(1.02)}
+.card{position:relative;background:var(--cream);color:var(--ink);border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 6px 0 rgba(139,16,72,.55),0 14px 28px rgba(0,0,0,.22)}
+.card::after{content:'';position:absolute;inset:6px;border:2px dashed rgba(255,138,31,.38);border-radius:19px;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.card h3{color:var(--p);margin-bottom:8px;font-size:1.2rem}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .grow{flex:1;min-width:0}
-.ev{display:flex;gap:12px;align-items:center;cursor:pointer}
-.ev .em{font-size:2rem}.ev small{opacity:.75}
-.pill{display:inline-block;background:var(--p);color:#fff;border-radius:99px;padding:3px 11px;font-size:.85rem}
+.ev{display:flex;gap:14px;align-items:center;cursor:pointer;transition:transform .2s}
+.ev:hover{transform:translateY(-3px) rotate(-.5deg)}
+.ev .em{font-size:2.2rem;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--y),var(--o));flex:none}
+.ev small{opacity:.75}
+.pill{display:inline-block;background:var(--p);color:#fff;border-radius:99px;padding:3px 11px;font-size:.85rem;font-weight:600}
 .pill.y{background:var(--y);color:var(--ink)}
-.btn{font:inherit;font-weight:600;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;background:var(--o);color:var(--ink);box-shadow:0 3px 0 var(--p);text-decoration:none;display:inline-block}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--p)}
-.btn.p{background:var(--p);color:#fff;box-shadow:0 3px 0 var(--dd)}
-.btn.y{background:var(--y)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;background:linear-gradient(180deg,#ffc04d,var(--o));color:var(--ink);box-shadow:0 4px 0 var(--p),inset 0 2px 0 rgba(255,255,255,.5);text-decoration:none;display:inline-block;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--p)}
+.btn.p{background:linear-gradient(180deg,#ee4f8f,var(--p));color:#fff;box-shadow:0 4px 0 var(--dd),inset 0 2px 0 rgba(255,255,255,.35)}
+.btn.y{background:linear-gradient(180deg,#fff08a,var(--y))}
 .btn.sm{padding:5px 12px;font-size:.85rem}
 .btn.ghost{background:transparent;color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
 label{display:block;font-size:.85rem;color:var(--p);font-weight:600;margin:10px 0 3px}
 input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #f3c9a0;border-radius:14px;padding:10px 12px;outline:0}
-input:focus,select:focus,textarea:focus{border-color:var(--o)}
+input:focus,select:focus,textarea:focus{border-color:var(--o);box-shadow:0 0 0 4px rgba(255,138,31,.2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:linear-gradient(var(--dd) 70%,transparent)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:linear-gradient(var(--dd) 65%,transparent)}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;font:inherit;border:0;border-radius:99px;padding:8px 14px;background:rgba(255,244,214,.14);color:var(--cream);cursor:pointer;white-space:nowrap}
-.tab.on{background:var(--y);color:var(--ink);font-weight:700}
-.hero{border-radius:26px;padding:20px;background:linear-gradient(135deg,var(--p),var(--o));box-shadow:0 5px 0 rgba(0,0,0,.3);margin-bottom:12px;position:relative;overflow:hidden}
-.hero .big{font-size:3rem;line-height:1}.hero h2{font-size:1.7rem;color:#fff;margin-top:4px}
-.hero .count{position:absolute;right:16px;top:14px;background:var(--y);color:var(--ink);border-radius:18px;padding:6px 12px;font-weight:700;text-align:center;transform:rotate(4deg)}
-.hero .count span{display:block;font-size:1.6rem;line-height:1}
-.item{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:2px dotted #f3c9a0}
+.tab{flex:none;font:inherit;border:0;border-radius:99px;padding:8px 14px;background:rgba(255,244,214,.15);color:var(--cream);cursor:pointer;white-space:nowrap;transition:transform .2s}
+.tab.on{background:linear-gradient(180deg,#fff08a,var(--y));color:var(--ink);font-weight:700;box-shadow:0 3px 0 var(--o);transform:translateY(-2px) rotate(-1deg)}
+.hero{border-radius:30px;padding:20px;margin:6px 0 12px;position:relative;overflow:hidden;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.3),0 14px 28px rgba(0,0,0,.25)}
+.hero::before{content:'';position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 30% 40%,rgba(255,255,255,.22) 0 6deg,transparent 6deg 16deg);animation:spin 90s linear infinite}
+.hero>*{position:relative}
+.hero .big{font-size:3.2rem;line-height:1;display:inline-block;animation:bob 3s ease-in-out infinite}
+.hero h2{font-size:1.9rem;margin-top:4px;text-shadow:2px 2px 0 rgba(255,255,255,.5)}
+.hero .fl{position:absolute;font-size:1.7rem;opacity:.9;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(14deg)}}
+.hero .count{position:absolute;right:14px;top:12px;background:var(--dd);color:var(--y);border-radius:20px;padding:7px 13px;font-weight:700;text-align:center;transform:rotate(5deg);box-shadow:0 4px 0 rgba(0,0,0,.25);z-index:2}
+.hero .count span{display:block;font-size:1.7rem;line-height:1}
+.pulse{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.tile{background:rgba(255,244,214,.14);border-radius:18px;padding:10px 6px;text-align:center;backdrop-filter:blur(4px)}
+.tile b{display:block;font-size:1.5rem;color:var(--y);line-height:1.1}.tile small{font-size:.74rem;opacity:.9}
+.bar{height:12px;background:#f3d9b5;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--o) 0 10px,var(--y) 10px 20px);border-radius:99px;transition:width .4s}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dotted #f3c9a0}
 .item:last-child{border:0}
 .item.done .tx{text-decoration:line-through;opacity:.5}
-.chk{width:26px;height:26px;border-radius:50%;border:3px solid var(--o);background:#fff;flex:none;cursor:pointer;padding:0;font-size:14px;line-height:1;color:var(--ink)}
+.chk{width:28px;height:28px;border-radius:50%;border:3px solid var(--o);background:#fff;flex:none;cursor:pointer;padding:0;font-size:15px;line-height:1;color:var(--p);transition:transform .2s}
+.chk:active{transform:scale(1.3)}
 .item.done .chk{background:var(--y)}
 .x{border:0;background:none;color:#b88;cursor:pointer;font-size:1.1rem}
 .meta{font-size:.82rem;opacity:.75}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font:inherit;font-size:.85rem;border:2px dashed var(--o);background:#fff8e8;color:var(--ink);border-radius:99px;padding:4px 11px;cursor:pointer}
-.chip:hover{background:var(--y)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.86rem;border:2px dashed var(--o);background:#fff8e8;color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.chip:hover{background:var(--y);transform:rotate(-2deg) scale(1.05)}
+.chip.on{background:var(--y);border-style:solid}
 .st{font:inherit;border:0;border-radius:99px;padding:4px 12px;cursor:pointer;font-weight:600}
 .st.going{background:#9be7a8}.st.maybe{background:var(--y)}.st.no{background:#ffb3b3}.st.wait{background:#e6d9c2}
-.tl{position:relative;padding-left:4px}
 .time{background:var(--p);color:#fff;border-radius:12px;padding:3px 9px;font-weight:600;font-size:.85rem;flex:none}
-.mini{font-size:.8rem;display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.mini{font-size:.8rem;display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
 .mini a{color:var(--p);font-weight:600}
 .note{background:#fff8e8;border-left:5px solid var(--o);border-radius:10px;padding:8px 12px;font-size:.88rem;margin:8px 0}
 .empty{text-align:center;opacity:.7;padding:14px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--y);color:var(--ink);padding:10px 20px;border-radius:99px;font-weight:600;z-index:50;box-shadow:0 4px 0 var(--p);animation:pop .3s}
+.sw{display:flex;gap:8px;margin:8px 0}.sw button{flex:1;height:64px;border:3px solid #fff;border-radius:16px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2);font:inherit;font-size:.7rem;color:#fff;text-shadow:0 1px 2px #000}
+.vend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.vend>div{background:#fff8e8;border-radius:16px;padding:10px;text-align:center}
+.vend .e{font-size:1.8rem}.vend b{display:block;font-size:.95rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--y);color:var(--ink);padding:10px 20px;border-radius:99px;font-weight:600;z-index:50;box-shadow:0 4px 0 var(--p);animation:pop .3s;max-width:90vw;text-align:center}
 @keyframes pop{from{transform:translate(-50%,20px);opacity:0}}
-.conf{position:fixed;top:-20px;z-index:60;pointer-events:none;animation:fall linear forwards}
+.conf{position:fixed;top:-30px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
-.invite{text-align:center;padding:26px 18px;border-radius:26px;background:linear-gradient(160deg,var(--y),var(--o) 55%,var(--p));color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.3)}
-.invite h2{font-size:2rem;margin:6px 0}
-.invite .em{font-size:3.4rem}
+.invite{text-align:center;padding:28px 18px;border-radius:30px;position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(160deg,var(--y),var(--o) 55%,var(--p));box-shadow:0 7px 0 rgba(0,0,0,.3)}
+.invite::before{content:'';position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 7deg,transparent 7deg 18deg);animation:spin 80s linear infinite}
+.invite>*{position:relative}
+.invite h2{font-family:'Pacifico',cursive;font-weight:400;font-size:2.3rem;margin:6px 0;color:var(--dd)}
+.invite .em{font-size:3.6rem;display:inline-block;animation:bob 3s infinite}
+canvas{display:block;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 a{color:inherit}
-@media(max-width:480px){.two{grid-template-columns:1fr}.hero .count{position:static;display:inline-block;margin:0 0 10px}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.hero .count{position:static;display:inline-block;margin:0 0 10px}.pulse{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -103,65 +140,100 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))))}catch{return null}};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const money=n=>'$'+(+n).toFixed(2).replace(/\.00$/,'');
 
 /* ---------- event types ---------- */
 const TYPES={
- hangout:{em:'🛋️',name:'Simple Hangout',tag:'Snacks, couch, good company',ph:'Movie night with the crew',travel:false,
+ hangout:{em:'🛋️',name:'Simple Hangout',tag:'Snacks, couch, good company',ph:'Movie night with the crew',travel:false,g:['#FFE066','#FFA94D'],fl:['🍿','🎮','🍕','✨','🧸'],
   acts:['Movie marathon','Board game tournament','Karaoke','Build-your-own pizza','Backyard fire pit','Mario Kart showdown','Puzzle party','Face masks & gossip','Bake-off','Trivia night'],
-  shop:['Popcorn','Snack mix','Drinks','Paper plates & cups','Candles','Pizza dough','String lights','Board games']},
- daytrip:{em:'🚗',name:'Day Trip',tag:'Out and back by bedtime',ph:'Beach day with the girls',travel:true,
+  shop:['Popcorn','Snack mix','Drinks','Paper plates & cups','Candles','Pizza dough','String lights','Board games'],
+  bring:['Chips & dip','Drinks','Dessert','Pizza','Fruit platter','Ice','Veggie tray'],
+  tasks:['Pick a date','Text the group chat','Plan snacks','Make a playlist','Tidy the space'],
+  sched:[['18:00','Guests arrive & snacks'],['19:00','Main activity'],['21:00','Dessert & chill'],['23:00','Goodnights']],
+  themes:[],decor:[],music:['chill hangout vibes','feel good throwback','90s party hits']},
+ daytrip:{em:'🚗',name:'Day Trip',tag:'Out and back by bedtime',ph:'Beach day with the girls',travel:true,g:['#FFD93B','#FF8A1F'],fl:['🌞','🧺','📸','🌊','🚗'],
   acts:['Hike a trail','Farmers market','Thrift stores','Picnic','Scenic drive','Mini golf','Museum','Sunset watching'],
-  shop:['Sunscreen','Snacks','Water bottles','Cooler & ice','Picnic blanket','Phone charger','Camera / film','Tote bag']},
- vacation:{em:'🏝️',name:'Vacation',tag:'Passport optional, joy required',ph:'Summer getaway',travel:true,
+  shop:['Sunscreen','Snacks','Water bottles','Cooler & ice','Picnic blanket','Phone charger','Camera / film','Tote bag'],
+  bring:[],tasks:['Pick the destination','Check the weather','Sort the carpool','Make a packing list','Pick a lunch spot','Gas up / charge up'],
+  sched:[['08:00','Meet up & hit the road'],['10:00','Arrive & explore'],['12:30','Lunch'],['15:00','Adventure round two'],['18:00','Head home']],
+  themes:[],decor:[],music:['road trip singalong','summer drive','beach day playlist']},
+ vacation:{em:'🏝️',name:'Vacation',tag:'Passport optional, joy required',ph:'Summer getaway',travel:true,g:['#FF9A3D','#FF5FA2'],fl:['🌴','✈️','🌺','🕶️','🍹'],
   acts:['Beach day','Sightseeing tour','Local food crawl','Spa day','Snorkeling','Night market','Day hike','Souvenir hunt'],
-  shop:['Passport / ID','Sunscreen','Swimsuits','Travel adapter','Toiletries','Luggage tags','Neck pillow','Chargers']},
- birthday:{em:'🎂',name:'Birthday Party',tag:'Another trip around the sun',ph:"Mia's 25th Birthday Bash",travel:false,
+  shop:['Passport / ID','Sunscreen','Swimsuits','Travel adapter','Toiletries','Luggage tags','Neck pillow','Chargers'],
+  bring:[],tasks:['Pick dates & destination','Book flights','Book hotel / Airbnb','Plan transport','Make an itinerary','Get travel insurance','Check passports','Pack bags','Hold the mail'],
+  sched:[['07:00','Wake up & breakfast'],['09:30','Morning adventure'],['13:00','Lunch & siesta'],['16:00','Afternoon explore'],['19:30','Dinner reservation']],
+  themes:[],decor:[],music:['vacation vibes','tropical summer hits','airport playlist']},
+ birthday:{em:'🎂',name:'Birthday Party',tag:'Another trip around the sun',ph:"Mia's 25th Birthday Bash",travel:false,g:['#FF8FC0','#FFD93B'],fl:['🎈','🎂','🎁','🎉','🪅'],
   acts:['Piñata','Photo booth','Karaoke','Cake cutting','Truth or dare','Dance-off','Gift opening','Candle wishes game','Murder mystery'],
-  shop:['Cake','Candles','Balloons','Banner','Party hats','Confetti poppers','Plates & cups','Party favors','Ice cream','Gift wrap']},
- holiday:{em:'🎄',name:'Holiday Celebration',tag:'Twinkle lights & traditions',ph:'Friendsgiving Feast',travel:false,
+  shop:['Cake','Candles','Balloons','Banner','Party hats','Confetti poppers','Plates & cups','Party favors','Ice cream','Gift wrap'],
+  bring:['Drinks','Appetizers','Dessert','Ice','Party favors','Camera'],
+  tasks:['Pick a date & venue','Send invitations','Order the cake','Buy decorations','Plan the menu','Make a playlist','Buy party favors','Set up the space'],
+  sched:[['18:00','Guests arrive'],['18:45','Food & drinks'],['19:30','Games'],['20:30','Cake & candles 🎂'],['21:00','Gifts'],['21:30','Dance party']],
+  themes:['Pastel dream','Disco fever','Garden party','Neon glow',"Taco 'bout a party",'Y2K','Under the sea','Western hoedown'],
+  decor:['Balloon arch','Streamers','Table confetti','Photo backdrop','Neon sign','Cake stand','Banner','Centerpieces'],music:['birthday party bangers','dance party hits','throwback party']},
+ holiday:{em:'🎄',name:'Holiday Celebration',tag:'Twinkle lights & traditions',ph:'Friendsgiving Feast',travel:false,g:['#FF6FA5','#FF9A3D'],fl:['🎄','⭐','🎁','❄️','🕯️'],
   acts:['Gift exchange','Cookie decorating','Ugly sweater contest','Carols','Holiday movie','Potluck','Ornament swap','Cocoa bar','Countdown / toast'],
-  shop:['Decorations','Wrapping paper','Gift tags','Ingredients','Drinks','Table settings','Candles','Gifts','Holiday cards']},
- custom:{em:'🪄',name:'Custom Gathering',tag:'Your party, your rules',ph:'Whatever we are celebrating',travel:false,
+  shop:['Decorations','Wrapping paper','Gift tags','Ingredients','Drinks','Table settings','Candles','Gifts','Holiday cards'],
+  bring:['Main dish','Side dish','Dessert','Appetizer','Drinks','Rolls / bread'],
+  tasks:['Set date & guest list','Send invites','Plan menu & drinks','Assign potluck dishes','Buy decorations','Plan gift exchange rules','Clean & set up','Make a playlist'],
+  sched:[['16:00','Guests arrive & cocoa'],['17:00','Appetizers'],['18:00','Big dinner'],['19:30','Games & gift swap'],['21:00','Dessert & cozy time']],
+  themes:['Cozy cabin Christmas','Ugly sweater','Friendsgiving','Winter wonderland',"New Year's Eve glam",'Hanukkah lights','Spooky Halloween'],
+  decor:['Twinkle lights','Garland','Wreath','Candles','Table runner','Stockings','Pumpkins / ornaments','Mistletoe'],music:['holiday party','cozy christmas','friendsgiving vibes']},
+ custom:{em:'🪄',name:'Custom Gathering',tag:'Your party, your rules',ph:'Whatever we are celebrating',travel:false,g:['#FFD93B','#FF6FA5'],fl:['🪄','✨','🎊','🌈','🎶'],
   acts:['Icebreaker game','Photo scavenger hunt','Toast / speeches','Dance floor','Craft station','Potluck','Playlist swap','Mocktail bar'],
-  shop:['Decorations','Snacks','Drinks','Plates & cups','Party supplies','Gifts','Candles','Name tags']}
+  shop:['Decorations','Snacks','Drinks','Plates & cups','Party supplies','Gifts','Candles','Name tags'],
+  bring:['Snacks','Drinks','Dessert','Games','Speaker'],
+  tasks:['Set the date','Pick a theme','Send invites','Plan activities','Gather supplies','Make a playlist'],
+  sched:[['18:00','Doors open'],['19:00','Main event'],['20:30','Games & activities'],['22:00','Wrap up']],
+  themes:['Murder mystery','Masquerade','Come as your favorite character','Retro prom','Baby / bridal shower','Graduation','Housewarming','Game show'],
+  decor:['Banner','Table decor','Lights','Balloons','Photo corner','Signage'],music:['party playlist','feel good hits','throwback jams']}
 };
 const TAGS=['Make it sparkle ✨','Fun first, spreadsheets never','Confetti is a personality','Plan it. Party it. Remember it.','Main-character energy only'];
+const PALETTES=[['Sunset Sorbet',['#FF8A1F','#C2185B','#FFD93B','#FFF4D6','#5a0a2e']],['Tropical Punch',['#FF5E5B','#FFD93B','#00BBF9','#00F5D4','#9B5DE5']],['Cotton Candy',['#FFC8DD','#FFAFCC','#BDE0FE','#A2D2FF','#CDB4DB']],['Winter Wonder',['#0B3C5D','#D9E4EC','#C0392B','#F4D35E','#FFFFFF']],['Boho Blush',['#E5989B','#FFB4A2','#B5838D','#6D6875','#FFCDB2']],['Garden Party',['#588157','#A3B18A','#DAD7CD','#FFB703','#E63946']],['Midnight Disco',['#240046','#7B2CBF','#C77DFF','#FF9E00','#FFD60A']],['Retro Diner',['#D62828','#F77F00','#FCBF49','#EAE2B7','#003049']]];
+const VEND=[['🏛️','Venues','event venues'],['🎂','Cakes & bakeries','custom cake bakery'],['🍽️','Caterers','catering'],['🎈','Balloons & decor','balloon decorations'],['🪑','Party rentals','party rentals'],['📸','Photographers','event photographer'],['🎧','DJs & music','party DJ'],['💐','Florists','florist']];
+const VEND_T=[['🎟️','Things to do','things to do'],['🗺️','Tours','guided tours'],['🍽️','Restaurants','best restaurants'],['☕','Coffee spots','coffee shops'],['🚙','Car rentals','car rental'],['🏨','Hotels','hotels'],['🛍️','Shopping','shopping'],['🌅','Scenic spots','scenic viewpoints']];
+const CARDS=[{n:'Sunshine',bg:['#FFE066','#FF8A1F'],ink:'#5a0a2e',acc:'#C2185B'},{n:'Berry Pop',bg:['#C2185B','#4a0726'],ink:'#FFF4D6',acc:'#FFD93B'},{n:'Sunset',bg:['#FF8A1F','#C2185B'],ink:'#ffffff',acc:'#FFD93B'},{n:'Cotton Candy',bg:['#FFC8DD','#FFD93B'],ink:'#8b1048',acc:'#FF8A1F'}];
 
 /* ---------- list definitions ---------- */
 const F=(k,type,label,opts)=>({k,type,label,opts});
 const LISTS={
- plan:{icon:'🗓️',title:'Time blocks',sub:'Block out the day so nothing gets squished.',fields:[F('time','time','Time'),F('t','text','What\'s happening?')],sort:true,check:true},
- rides:{icon:'🚗',title:'Rides & carpools',sub:'Who\'s driving, who\'s riding, and when.',fields:[F('time','time','Pickup'),F('t','text','Driver · pickup → drop-off'),F('seats','text','Seats / riders')]},
- stays:{icon:'🏨',title:'Hotels, Airbnbs & flights',sub:'Paste the booking link or confirmation so it\'s all in one place.',fields:[F('kind','select','Type',['Hotel','Airbnb','Flight','Other']),F('t','text','Name / confirmation #'),F('when','text','Dates / times'),F('link','url','Booking link')]},
- eats:{icon:'🍽️',title:'Restaurant plans',sub:'Where are we eating? (Reservations are a love language.)',fields:[F('t','text','Restaurant'),F('when','text','Day & time'),F('link','url','Reservation link')],check:true},
- outfits:{icon:'👗',title:'Outfit planning',sub:'Who\'s wearing what? Coordinate or clash on purpose.',fields:[F('who','text','Whose outfit?'),F('t','text','Outfit idea / theme')],check:true},
+ tasks:{icon:'✅',title:'To-do list',sub:'Everything that needs doing, and who\'s on it.',fields:[F('t','text','Task'),F('who','text','Who\'s on it?'),F('due','date','Due date')],check:true,chips:'tasks'},
+ plan:{icon:'🗓️',title:'Schedule',sub:'Block out the day so nothing gets squished.',fields:[F('time','time','Time'),F('t','text','What\'s happening?')],sort:true,check:true,chips:'sched'},
+ budget:{icon:'💰',title:'Budget tracker',sub:'Add costs, tick them off when paid. Sparkle responsibly.',fields:[F('t','text','What is it?'),F('cost','number','Cost ($)')],check:true},
+ shop:{icon:'🛒',title:'Shopping list',sub:'Search any item at your favorite stores in one tap.',fields:[F('t','text','Add an item')],check:true,chips:'shop',shop:true},
  acts:{icon:'🎈',title:'Activities',sub:'Tap an idea to add it, or write your own.',fields:[F('t','text','Add an activity')],check:true,chips:'acts'},
- shop:{icon:'🛒',title:'Shopping list',sub:'Search any item at your favorite stores in one tap.',fields:[F('t','text','Add an item')],check:true,chips:'shop',shop:true}
+ bring:{icon:'🍕',title:'Who brings what',sub:'Potluck without the group-chat chaos.',fields:[F('t','text','Dish / item'),F('who','text','Who\'s bringing it?')],check:true,chips:'bring'},
+ music:{icon:'🎶',title:'Music & playlist',sub:'Songs and playlists for the vibe.',fields:[F('t','text','Song or playlist'),F('link','url','Spotify / YouTube link')],check:true},
+ gifts:{icon:'🎁',title:'Gifts & wishlist',sub:'Wishlist ideas, gift swaps, thank-you notes. Tick when bought.',fields:[F('t','text','Gift idea'),F('who','text','For who?'),F('link','url','Link to buy')],check:true,shop:true},
+ outfits:{icon:'👗',title:'Outfit planning',sub:'Who\'s wearing what? Coordinate or clash on purpose.',fields:[F('who','text','Whose outfit?'),F('t','text','Outfit idea / theme')],check:true},
+ eats:{icon:'🍽️',title:'Restaurant plans',sub:'Where are we eating? (Reservations are a love language.)',fields:[F('t','text','Restaurant'),F('when','text','Day & time'),F('link','url','Reservation link')],check:true},
+ rides:{icon:'🚗',title:'Rides & carpools',sub:'Who\'s driving, who\'s riding, and when.',fields:[F('time','time','Pickup'),F('t','text','Driver · pickup → drop-off'),F('seats','text','Seats / riders')]},
+ stays:{icon:'🏨',title:'Hotels, Airbnbs & flights',sub:'Paste the booking link or confirmation so it\'s all in one place.',fields:[F('kind','select','Type',['Hotel','Airbnb','Flight','Other']),F('t','text','Name / confirmation #'),F('when','text','Dates / times'),F('link','url','Booking link')]}
 };
 const tabsFor=e=>{
- const t=TYPES[e.type],base=[['home','✨','Overview'],['guests','💌','Guests']];
- if(t.travel)return base.concat([['plan','🗓️','Time blocks'],['rides','🚗','Rides'],['stays','🏨','Stays & flights'],['eats','🍽️','Eats'],['outfits','👗','Outfits'],['shop','🛒','Shopping'],['acts','🎈','Activities']]);
- const x=base.concat([['acts','🎈','Activities'],['shop','🛒','Shopping']]);
- if(e.type!=='hangout')x.push(['outfits','👗','Outfits']);
- if(e.type==='holiday'||e.type==='custom')x.push(['eats','🍽️','Menu']);
- return x;
+ const T=TYPES[e.type],B=[['home','✨','Overview'],['guests','💌','Guests'],['card','🖼️','Invitation'],['tasks','✅','To-do'],['plan','🗓️','Schedule'],['budget','💰','Budget']];
+ const X=T.travel?[['rides','🚗','Rides'],['stays','🏨','Stays & flights'],['eats','🍽️','Eats'],['outfits','👗','Outfits'],['shop','🛒','Packing'],['acts','🎈','Activities'],['music','🎶','Music'],['find','🔎','Find stuff']]
+ :e.type==='hangout'?[['bring','🍕','Who brings what'],['acts','🎈','Activities'],['shop','🛒','Shopping'],['music','🎶','Music'],['eats','🍽️','Menu'],['find','🔎','Find stuff']]
+ :[['bring','🍕','Who brings what'],['acts','🎈','Activities'],['shop','🛒','Shopping'],['vibe','🎨','Vibe & decor'],['music','🎶','Music'],['gifts','🎁','Gifts'],['outfits','👗','Outfits'],['eats','🍽️','Menu'],['find','🔎','Find stuff']];
+ return B.concat(X);
 };
 
 /* ---------- date helpers ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const startDate=e=>e.date?new Date(e.date+'T'+(e.time||'12:00')):null;
+function fmtTime(t){const[h,m]=t.split(':').map(Number);return((h%12)||12)+':'+pad(m)+(h<12?' am':' pm')}
 function fmtDate(e){
  if(!e.date)return 'Date TBD';
- const d=new Date(e.date+'T12:00'),o={weekday:'short',month:'short',day:'numeric'};
- let s=d.toLocaleDateString(undefined,o);
+ const o={weekday:'short',month:'short',day:'numeric'};
+ let s=new Date(e.date+'T12:00').toLocaleDateString(undefined,o);
  if(e.endDate&&e.endDate!==e.date)s+=' → '+new Date(e.endDate+'T12:00').toLocaleDateString(undefined,o);
- if(e.time){const [h,m]=e.time.split(':').map(Number);s+=' · '+((h%12)||12)+':'+pad(m)+(h<12?' am':' pm')}
+ if(e.time)s+=' · '+fmtTime(e.time);
  return s;
 }
-function daysTo(e){const d=startDate(e);if(!d)return null;const t=new Date();t.setHours(0,0,0,0);const s=new Date(e.date+'T00:00');return Math.round((s-t)/864e5)}
+function daysTo(e){if(!e.date)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(e.date+'T00:00')-t)/864e5)}
 function countdown(e){const n=daysTo(e);if(n===null)return '';return n>0?`<div class="count"><span>${n}</span>day${n>1?'s':''} to go</div>`:n===0?`<div class="count"><span>🎉</span>TODAY!</div>`:''}
 const ymd=s=>s.replace(/-/g,'');
-function stamp(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
+const stamp=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
 function calRange(e){
  if(!e.date)return null;
  if(e.time){const s=new Date(e.date+'T'+e.time);let en=new Date(s.getTime()+2*36e5);if(e.endDate&&e.endDate>e.date)en=new Date(e.endDate+'T23:00');return[stamp(s),stamp(en),false]}
@@ -170,8 +242,7 @@ function calRange(e){
 }
 function gcalUrl(e){
  const r=calRange(e);if(!r)return null;
- const p=new URLSearchParams({action:'TEMPLATE',text:(TYPES[e.type]?.em||'')+' '+e.name,dates:r[0]+'/'+r[1],details:(e.notes||'')+'\n\nPlanned with Shindig ✨',location:e.place||''});
- return 'https://calendar.google.com/calendar/render?'+p;
+ return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:(TYPES[e.type]?.em||'')+' '+e.name,dates:r[0]+'/'+r[1],details:(e.notes||'')+'\n\nPlanned with Shindig ✨',location:e.place||''});
 }
 function downloadIcs(e){
  const r=calRange(e);if(!r)return toast('Add a date first!');
@@ -182,28 +253,43 @@ function downloadIcs(e){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=e.name.replace(/\W+/g,'-')+'.ics';a.click();
 }
 
-/* ---------- fun stuff ---------- */
-function stars(){
- for(let i=0;i<26;i++){const s=document.createElement('span');s.className='star';s.textContent='★';
-  s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${8+Math.random()*20}px;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;document.body.appendChild(s)}
+/* ---------- art & fun ---------- */
+const balloonSVG=(c,w=60)=>`<svg viewBox="0 0 60 100" width="${w}"><path d="M30 2C13 2 4 16 4 30c0 17 14 30 26 34 12-4 26-17 26-34C56 16 47 2 30 2z" fill="${c}"/><ellipse cx="19" cy="22" rx="6" ry="10" fill="#fff" opacity=".35" transform="rotate(-20 19 22)"/><path d="M30 64l-5 8h10z" fill="${c}"/><path d="M30 72c-6 10 6 16 0 26" stroke="#fff" stroke-opacity=".7" fill="none" stroke-width="2"/></svg>`;
+const heroArt=`<svg viewBox="0 0 240 200" aria-hidden="true">
+ <defs><radialGradient id="g1" cx=".3" cy=".3"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#FFD93B"/></radialGradient></defs>
+ <path d="M60 40c0-30 40-30 40 0 0 22-20 50-20 70" stroke="#FFF4D6" stroke-width="2" fill="none" opacity=".7"/>
+ <g><path d="M70 10C48 10 36 28 36 46c0 22 18 38 34 44 16-6 34-22 34-44 0-18-12-36-34-36z" fill="#FF8A1F"/><ellipse cx="56" cy="36" rx="7" ry="12" fill="#fff" opacity=".4" transform="rotate(-20 56 36)"/></g>
+ <g><path d="M130 0c-20 0-32 16-32 32 0 20 16 34 32 40 16-6 32-20 32-40C162 16 150 0 130 0z" fill="#ee4f8f"/><ellipse cx="116" cy="24" rx="6" ry="11" fill="#fff" opacity=".4" transform="rotate(-20 116 24)"/></g>
+ <g><path d="M184 28c-18 0-28 14-28 28 0 18 14 30 28 36 14-6 28-18 28-36 0-14-10-28-28-28z" fill="url(#g1)"/><ellipse cx="172" cy="48" rx="5" ry="10" fill="#fff" opacity=".5" transform="rotate(-20 172 48)"/></g>
+ <path d="M70 90c-8 28 10 38 0 64M130 72c8 34-8 46 2 82M184 92c-10 26 8 40 -2 62" stroke="#FFF4D6" stroke-width="2" fill="none" opacity=".7"/>
+ <rect x="84" y="140" width="76" height="52" rx="8" fill="#C2185B"/><rect x="78" y="128" width="88" height="20" rx="8" fill="#ee4f8f"/>
+ <rect x="114" y="128" width="16" height="64" fill="#FFD93B"/><path d="M122 128c-22-22-34-4-14 0M122 128c22-22 34-4 14 0" fill="none" stroke="#FFD93B" stroke-width="7" stroke-linecap="round"/>
+ <path d="M20 150l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#FFD93B"/><path d="M210 120l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#FF8A1F"/>
+</svg>`;
+function sky(){
+ for(let i=0;i<30;i++){const s=document.createElement('span');s.className='spk';const z=8+Math.random()*22;
+  s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${z}px;height:${z}px;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;document.body.appendChild(s)}
+ const cols=['#FF8A1F','#ee4f8f','#FFD93B','#C2185B','#ff9bc4'];
+ for(let i=0;i<5;i++){const b=document.createElement('div');b.className='bln';b.innerHTML=balloonSVG(cols[i],34+Math.random()*30);
+  b.style.cssText=`left:${5+i*21+Math.random()*8}vw;animation-duration:${38+Math.random()*30}s;animation-delay:-${Math.random()*40}s;--dx:${(Math.random()-.5)*80}px`;document.body.appendChild(b)}
 }
 function confetti(n=60){
- const c=['⭐','🎉','✨','🟠','🌸','🟡'];
+ const c=['⭐','🎉','✨','🟠','🌸','🟡','💖','🎈'];
  for(let i=0;i<n;i++){const s=document.createElement('span');s.className='conf';s.textContent=pick(c);
   s.style.cssText=`left:${Math.random()*100}vw;font-size:${12+Math.random()*18}px;animation-duration:${1.8+Math.random()*2.2}s;animation-delay:${Math.random()*.6}s`;
   document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}
 }
-let tt;function toast(m){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2600)}
+let tt;function toast(m){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);clearTimeout(tt);tt=setTimeout(()=>t.remove(),2800)}
 async function share(title,text,url){
  try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(url||text);toast('Link copied! Paste it anywhere 💌')}catch{prompt('Copy this:',url||text)}
+ try{await navigator.clipboard.writeText(url?text+' '+url:text);toast('Copied! Paste it anywhere 💌')}catch{prompt('Copy this:',url?text+' '+url:text)}
 }
 
-/* ---------- reminders (local notifications while app is open + .ics alarm) ---------- */
+/* ---------- reminders ---------- */
 let timers=[];
 function schedule(){
  timers.forEach(clearTimeout);timers=[];
- const all=S.events.map(e=>({...e,_t:'e'})).concat(S.invites.filter(i=>i.rsvp&&i.rsvp!=='no').map(i=>({...i.ev,remind:i.remind,_t:'i'})));
+ const all=S.events.map(e=>e).concat(S.invites.filter(i=>i.rsvp&&i.rsvp!=='no').map(i=>({...i.ev,remind:i.remind})));
  all.forEach(e=>{
   if(!e.remind)return;const d=startDate(e);if(!d)return;
   const ms=d-Date.now()-e.remind*6e4;
@@ -216,62 +302,105 @@ function schedule(){
 }
 async function askNotify(){try{if(Notification.permission==='default')await Notification.requestPermission()}catch{}}
 
+/* ---------- invitation designer (canvas) ---------- */
+function rng(seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
+function sparkle(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.fill()}
+function wrap(c,text,maxW){const w=text.split(' '),lines=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(c.measureText(t).width>maxW&&l){lines.push(l);l=x}else l=t}if(l)lines.push(l);return lines}
+function drawCard(e){
+ const cv=document.getElementById('cv');if(!cv)return;
+ const c=cv.getContext('2d'),W=1080,H=1350,th=CARDS[e.cardTheme||0],r=rng(e.id),T=TYPES[e.type];
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.save();c.translate(W/2,480);for(let i=0;i<48;i+=2){const a=i*Math.PI/24;c.fillStyle='rgba(255,255,255,.13)';c.beginPath();c.moveTo(0,0);c.arc(0,0,1500,a,a+Math.PI/24);c.closePath();c.fill()}c.restore();
+ for(let i=0;i<46;i++)sparkle(c,r()*W,r()*H,8+r()*22,r()>.5?'#FFD93B':'rgba(255,255,255,.85)');
+ const flags=[th.acc,'#FFD93B','#ff7eb6','#FF8A1F'];
+ c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=4;c.beginPath();for(let x=0;x<=W;x+=10){const y=40+Math.sin(x/W*Math.PI*3)*28;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+ for(let i=0;i<9;i++){const x=70+i*115,y=40+Math.sin(x/W*Math.PI*3)*28;c.fillStyle=flags[i%4];c.beginPath();c.moveTo(x-42,y);c.lineTo(x+42,y+6);c.lineTo(x,y+90);c.fill()}
+ c.strokeStyle=th.ink;c.globalAlpha=.55;c.lineWidth=5;c.setLineDash([20,14]);c.beginPath();c.rect(50,170,W-100,H-220);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+ c.textAlign='center';c.fillStyle=th.ink;
+ c.font="250px 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif";c.fillText(T.em,W/2,470);
+ c.font="600 54px 'Fredoka',sans-serif";c.fillText((e.host?e.host+' invites you to':"You're invited to").toUpperCase().replace(/(.)/g,'$1\u200A'),W/2,610);
+ let size=118;c.font=`${size}px 'Pacifico',cursive`;let lines=wrap(c,e.name,W-200);
+ while(lines.length>3&&size>60){size-=10;c.font=`${size}px 'Pacifico',cursive`;lines=wrap(c,e.name,W-200)}
+ c.fillStyle=th.acc;lines.forEach((l,i)=>{c.lineWidth=10;c.strokeStyle='rgba(255,255,255,.35)';c.strokeText(l,W/2,740+i*size*1.15);c.fillText(l,W/2,740+i*size*1.15)});
+ let y=740+lines.length*size*1.15+30;c.fillStyle=th.ink;
+ c.font="600 62px 'Fredoka',sans-serif";if(e.date){c.fillText(fmtDate(e),W/2,y);y+=84}
+ c.font="500 50px 'Fredoka',sans-serif";if(e.place){wrap(c,'📍 '+e.place,W-200).slice(0,2).forEach(l=>{c.fillText(l,W/2,y);y+=64})}
+ if(e.cardMsg){c.font="italic 500 44px 'Fredoka',sans-serif";wrap(c,e.cardMsg,W-220).slice(0,3).forEach(l=>{c.fillText(l,W/2,y+16);y+=58})}
+ c.font="600 40px 'Fredoka',sans-serif";c.fillStyle=th.ink;c.globalAlpha=.85;c.fillText('RSVP with the Shindig link ★',W/2,H-90);c.globalAlpha=1;
+}
+function paintCard(e){drawCard(e);Promise.all([document.fonts.load("60px Pacifico"),document.fonts.load("600 50px Fredoka")]).then(()=>drawCard(e)).catch(()=>{})}
+function cardBlob(cb){document.getElementById('cv').toBlob(cb,'image/png')}
+
 /* ---------- views ---------- */
 const app=document.getElementById('app');
 const go=h=>{location.hash=h};
 const getE=id=>S.events.find(e=>e.id===id);
+const bunting='<div class="bunting"></div>';
 
 function vHome(){
  const evs=S.events.slice().sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
- return `<div class="logo" data-go="/">Shindig ★</div><div class="tag">${esc(pick(TAGS))}</div>
- <h2 class="sec" style="margin-top:0">What are we celebrating?</h2>
- <div class="grid">${Object.entries(TYPES).map(([k,t])=>`<button class="tcard" data-go="/new/${k}"><span class="em">${t.em}</span><b>${t.name}</b><small>${t.tag}</small></button>`).join('')}</div>
+ return `${bunting}<div class="homehero"><div><div class="logo" data-go="/">Shindig</div><div class="tag">${esc(pick(TAGS))}<br><small style="opacity:.8">Your one-stop shop for any celebration.</small></div></div>${heroArt}</div>
+ <h2 class="sec" style="margin-top:14px">What are we celebrating?</h2>
+ <div class="grid">${Object.entries(TYPES).map(([k,t])=>`<button class="tcard" data-go="/new/${k}" style="background:linear-gradient(140deg,${t.g[0]},${t.g[1]})"><span class="em">${t.em}</span><b>${t.name}</b><small>${t.tag}</small></button>`).join('')}</div>
  ${evs.length?`<h2 class="sec">Your events</h2>`+evs.map(e=>{const g=e.guests||[];return `<div class="card ev" data-go="/e/${e.id}/home"><span class="em">${TYPES[e.type].em}</span><div class="grow"><b>${esc(e.name)}</b><br><small>${esc(fmtDate(e))}${e.place?' · '+esc(e.place):''}</small></div><span class="pill y">${g.filter(x=>x.r==='going').length}/${g.length} 💌</span></div>`}).join(''):''}
- ${S.invites.length?`<h2 class="sec">You're invited 💌</h2>`+S.invites.map(i=>`<div class="card ev" data-go="/invite/${i.code}"><span class="em">${TYPES[i.ev.type]?.em||'🎉'}</span><div class="grow"><b>${esc(i.ev.name)}</b><br><small>${esc(fmtDate(i.ev))} · hosted by ${esc(i.ev.host||'a friend')}</small></div><span class="pill">${{going:'Going ✅',maybe:'Maybe 🤔',no:"Can't ❌"}[i.rsvp]||'RSVP?'}</span></div>`).join(''):''}
+ ${S.invites.length?`<h2 class="sec">You're invited</h2>`+S.invites.map(i=>`<div class="card ev" data-go="/invite/${i.code}"><span class="em">${TYPES[i.ev.type]?.em||'🎉'}</span><div class="grow"><b>${esc(i.ev.name)}</b><br><small>${esc(fmtDate(i.ev))} · hosted by ${esc(i.ev.host||'a friend')}</small></div><span class="pill">${{going:'Going ✅',maybe:'Maybe 🤔',no:"Can't ❌"}[i.rsvp]||'RSVP?'}</span></div>`).join(''):''}
  <h2 class="sec">Got an invite?</h2>
  <form class="card" data-form="paste"><label style="margin-top:0">Paste the invite link a friend sent you</label><div class="row"><input class="grow" name="link" placeholder="https://…#/invite/…"><button class="btn p">Open</button></div></form>
- <div class="note" style="color:var(--ink)">📲 Tip: add Shindig to your home screen (Share → Add to Home Screen) and it works like a real app.</div>`;
+ <div class="note" style="color:var(--ink)">📲 Add Shindig to your home screen (Share → Add to Home Screen) and it works like a real app.</div>`;
 }
 
 function vNew(type){
  const t=TYPES[type];if(!t)return vHome();
- return `<div class="top"><button class="back" data-go="/">← Back</button></div>
- <div class="hero"><div class="big">${t.em}</div><h2>New ${t.name}</h2><div>${t.tag}</div></div>
+ return `${bunting}<div class="top"><button class="back" data-go="/">← Back</button></div>
+ <div class="hero" style="background:linear-gradient(140deg,${t.g[0]},${t.g[1]})">${t.fl.map((f,i)=>`<span class="fl" style="right:${8+i*13}%;top:${10+(i%2)*38}%;animation-delay:${i*.7}s">${f}</span>`).join('')}<div class="big">${t.em}</div><h2>New ${t.name}</h2><div>${t.tag}</div></div>
  <form class="card" data-form="create" data-type="${type}">
   <label style="margin-top:0">What should we call it?</label><input name="name" required placeholder="${esc(t.ph)}">
   <div class="two"><div><label>${t.travel?'Starts':'Date'}</label><input type="date" name="date"></div><div><label>Time</label><input type="time" name="time"></div></div>
-  <div class="two"><div><label>${t.travel?'Ends':'Ends (optional)'}</label><input type="date" name="endDate"></div><div><label>${t.travel?'Destination':'Where?'}</label><input name="place" placeholder="${t.travel?'City, beach, trailhead…':'Address or \'my place\''}"></div></div>
+  <div class="two"><div><label>${t.travel?'Ends':'Ends (optional)'}</label><input type="date" name="endDate"></div><div><label>${t.travel?'Destination':'Where?'}</label><input name="place" placeholder="${t.travel?'City, beach, trailhead…':"Address or 'my place'"}"></div></div>
   <label>Your name (shows on invites)</label><input name="host" value="${esc(S.me)}" placeholder="Host name">
   <label>Notes / vibe</label><textarea name="notes" rows="2" placeholder="Dress code, theme, what to bring…"></textarea>
   <div class="btns"><button class="btn p">Let's plan it! 🎉</button></div>
  </form>`;
 }
 
+function chipList(e,L,items){
+ const T=TYPES[e.type],have=new Set(items.map(i=>i.t));let h='';
+ if(L==='sched')return T.sched.filter(x=>!have.has(x[1])).map(x=>`<button class="chip" data-act="quick" data-list="plan" data-time="${x[0]}" data-t="${esc(x[1])}">+ ${fmtTime(x[0])} ${esc(x[1])}</button>`).join('');
+ const arr=T[L]||[];return arr.filter(x=>!have.has(x)).map(x=>`<button class="chip" data-act="quick" data-list="${LISTKEY[L]||L}" data-t="${esc(x)}">+ ${esc(x)}</button>`).join('');
+}
+const LISTKEY={sched:'plan'};
+
 function listPanel(e,key){
  const L=LISTS[key],T=TYPES[e.type],items=(e.lists[key]=e.lists[key]||[]);
  const label=key==='shop'&&T.travel?'Packing & shopping list':key==='eats'&&!T.travel?'Menu & food plans':L.title;
  let h=`<div class="card"><h3>${L.icon} ${label}</h3><div class="meta" style="margin-bottom:8px">${L.sub}</div>`;
+ if(key==='tasks'){const d=items.filter(i=>i.done).length;h+=`<div class="bar"><i style="width:${items.length?d/items.length*100:0}%"></i></div><div class="meta">${d} of ${items.length} done${items.length&&d===items.length?' — you absolute legend! 🎉':''}</div>`}
+ if(key==='budget'){
+  const tot=items.reduce((a,x)=>a+(+x.cost||0),0),paid=items.filter(x=>x.done).reduce((a,x)=>a+(+x.cost||0),0),goal=+e.budgetGoal||0;
+  const ppl=e.guests.filter(x=>x.r==='going').reduce((a,x)=>a+1+(+x.plus||0),0)+1;
+  h+=`<div class="pulse" style="grid-template-columns:repeat(3,1fr)"><div class="tile" style="background:#fff8e8"><b style="color:var(--p)">${money(tot)}</b><small style="color:var(--ink)">total</small></div><div class="tile" style="background:#fff8e8"><b style="color:var(--p)">${money(paid)}</b><small style="color:var(--ink)">paid</small></div><div class="tile" style="background:#fff8e8"><b style="color:var(--p)">${money(tot/ppl)}</b><small style="color:var(--ink)">per person (${ppl})</small></div></div>
+  <label>Budget goal ($)</label><input type="number" min="0" data-act="goal" value="${goal||''}" placeholder="Optional spending cap">${goal?`<div class="bar"><i style="width:${Math.min(100,tot/goal*100)}%"></i></div><div class="meta">${tot>goal?`Over by ${money(tot-goal)} 😬`:`${money(goal-tot)} left to play with`}</div>`:''}`}
  if(key==='stays'&&e.place){const q=encodeURIComponent(e.place);h+=`<div class="btns" style="margin:0 0 10px"><a class="btn sm y" target="_blank" rel="noopener" href="https://www.airbnb.com/s/${q}/homes">Airbnbs</a><a class="btn sm y" target="_blank" rel="noopener" href="https://www.google.com/travel/hotels?q=${q}">Hotels</a><a class="btn sm y" target="_blank" rel="noopener" href="https://www.google.com/travel/flights?q=Flights%20to%20${q}">Flights</a></div>`}
  if(key==='eats'&&e.place){const q=encodeURIComponent('restaurants near '+e.place);h+=`<div class="btns" style="margin:0 0 10px"><a class="btn sm y" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q}">Find on Maps</a><a class="btn sm y" target="_blank" rel="noopener" href="https://www.opentable.com/s?term=${encodeURIComponent(e.place)}">OpenTable</a></div>`}
  if(key==='rides')h+=`<div class="btns" style="margin:0 0 10px"><a class="btn sm y" target="_blank" rel="noopener" href="https://m.uber.com">Uber</a><a class="btn sm y" target="_blank" rel="noopener" href="https://www.lyft.com">Lyft</a>${e.place?`<a class="btn sm y" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(e.place)}">Directions</a>`:''}</div>`;
- if(L.chips){const have=new Set(items.map(i=>i.t));const ch=T[L.chips].filter(x=>!have.has(x));
-  h+=`<div class="chips" style="margin-bottom:10px">${ch.map(x=>`<button class="chip" data-act="quick" data-list="${key}" data-t="${esc(x)}">+ ${esc(x)}</button>`).join('')}${key==='acts'?`<button class="chip" data-act="surprise" style="border-style:solid">🎲 Surprise me</button>`:''}</div>`}
- const rows=(L.sort?items.map((it,i)=>[it,i]).sort((a,b)=>(a[0].time||'99')<(b[0].time||'99')?-1:1):items.map((it,i)=>[it,i]));
+ if(key==='music')h+=`<div class="chips" style="margin-bottom:10px">${T.music.map(m=>`<a class="chip" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(m)}">🎧 ${esc(m)}</a>`).join('')}<a class="chip" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${encodeURIComponent(e.name+' playlist')}">▶️ YouTube Music</a></div>`;
+ const chipKey=L.chips,chips=chipKey?chipList(e,chipKey,items):'';
+ if(chips||key==='acts')h+=`<div class="chips" style="margin-bottom:10px">${chips}${key==='acts'?`<button class="chip" data-act="surprise" style="border-style:solid">🎲 Surprise me</button>`:''}</div>`;
+ const rows=L.sort?items.map((it,i)=>[it,i]).sort((a,b)=>(a[0].time||'99')<(b[0].time||'99')?-1:1):items.map((it,i)=>[it,i]);
  h+=rows.length?rows.map(([it,i])=>{
-  const q=encodeURIComponent(it.t||'');
-  let sub='';
-  if(key==='shop'&&L.shop)sub=`<div class="mini"><a target="_blank" rel="noopener" href="https://www.amazon.com/s?k=${q}">Amazon</a><a target="_blank" rel="noopener" href="https://www.target.com/s?searchTerm=${q}">Target</a><a target="_blank" rel="noopener" href="https://www.walmart.com/search?q=${q}">Walmart</a><a target="_blank" rel="noopener" href="https://www.etsy.com/search?q=${q}">Etsy</a></div>`;
-  const bits=[it.who,it.seats&&('🪑 '+it.seats),it.kind,it.when].filter(Boolean).map(esc).join(' · ');
+  const q=encodeURIComponent(it.t||'');let sub='';
+  if(L.shop&&!it.link)sub=`<div class="mini"><a target="_blank" rel="noopener" href="https://www.amazon.com/s?k=${q}">Amazon</a><a target="_blank" rel="noopener" href="https://www.target.com/s?searchTerm=${q}">Target</a><a target="_blank" rel="noopener" href="https://www.walmart.com/search?q=${q}">Walmart</a><a target="_blank" rel="noopener" href="https://www.etsy.com/search?q=${q}">Etsy</a></div>`;
+  const bits=[it.who&&(key==='tasks'||key==='bring'?'👤 ':'')+it.who,it.seats&&('🪑 '+it.seats),it.kind,it.when,it.due&&('📆 '+it.due)].filter(Boolean).map(esc).join(' · ');
   if(bits)sub+=`<div class="meta">${bits}</div>`;
   if(it.link)sub+=`<div class="mini"><a target="_blank" rel="noopener" href="${esc(/^https?:/.test(it.link)?it.link:'https://'+it.link)}">🔗 Open link</a></div>`;
-  return `<div class="item ${it.done?'done':''}">${L.check?`<button class="chk" data-act="tog" data-list="${key}" data-i="${i}">${it.done?'★':''}</button>`:''}${it.time?`<span class="time">${esc(it.time)}</span>`:''}<div class="grow tx"><div>${esc(it.t)}</div>${sub}</div><button class="x" data-act="del" data-list="${key}" data-i="${i}" aria-label="Remove">✕</button></div>`}).join(''):`<div class="empty">Nothing here yet — add the first one! ✨</div>`;
- h+=`<form data-form="add" data-list="${key}" style="margin-top:10px">${L.fields.map(f=>`<label>${f.label}</label>`+(f.type==='select'?`<select name="${f.k}">${f.opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${f.k}" type="${f.type}" ${f.k==='t'?'required':''} placeholder="${f.label}">`)).join('')}<div class="btns"><button class="btn p">Add ＋</button>${key==='shop'&&items.length?`<button type="button" class="btn ghost" data-act="sharelist">Share list</button>`:''}</div></form></div>`;
+  return `<div class="item ${it.done?'done':''}">${L.check?`<button class="chk" data-act="tog" data-list="${key}" data-i="${i}" aria-label="Done">${it.done?'★':''}</button>`:''}${it.time?`<span class="time">${esc(fmtTime(it.time))}</span>`:''}<div class="grow tx"><div>${esc(it.t)}</div>${sub}</div>${it.cost?`<b>${money(it.cost)}</b>`:''}<button class="x" data-act="del" data-list="${key}" data-i="${i}" aria-label="Remove">✕</button></div>`}).join(''):`<div class="empty">Nothing here yet — add the first one! ✨</div>`;
+ h+=`<form data-form="add" data-list="${key}" style="margin-top:10px">${L.fields.map(f=>`<label>${f.label}</label>`+(f.type==='select'?`<select name="${f.k}">${f.opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${f.k}" type="${f.type}" ${f.type==='number'?'step="0.01" min="0"':''} ${f.k==='t'?'required':''} placeholder="${f.label}">`)).join('')}<div class="btns"><button class="btn p">Add ＋</button>${items.length&&(key==='shop'||key==='bring'||key==='tasks')?`<button type="button" class="btn ghost" data-act="sharelist" data-list="${key}">Share list</button>`:''}</div></form></div>`;
  return h;
 }
 
 function guestsPanel(e){
  const g=e.guests,c=r=>g.filter(x=>x.r===r).length,link=inviteUrl(e);
- const lab={going:'✅ Going',maybe:'🤔 Maybe',no:'❌ Can\'t',wait:'⏳ Waiting'};
+ const lab={going:'✅ Going',maybe:'🤔 Maybe',no:"❌ Can't",wait:'⏳ Waiting'};
  return `<div class="card"><h3>💌 Invite your people</h3>
   <div class="meta">Friends tap the link, RSVP in Shindig, and the event lands in their calendar. They can add the app to their home screen too.</div>
   <div class="btns"><button class="btn p" data-act="shareinv">Share invite link</button><button class="btn" data-act="copyinv">Copy link</button>
@@ -282,15 +411,65 @@ function guestsPanel(e){
   <form data-form="guest" class="row" style="margin-top:10px"><input class="grow" name="name" placeholder="Add a guest by name" required><button class="btn p">Add</button></form></div>`;
 }
 
+function cardPanel(e){
+ return `<div class="card"><h3>🖼️ Invitation designer</h3><div class="meta" style="margin-bottom:10px">Make a gorgeous invite right here, save it as an image, and send it with your RSVP link.</div>
+ <canvas id="cv" width="1080" height="1350" style="width:100%;max-width:420px;margin:0 auto;border-radius:18px"></canvas>
+ <label>Pick a style</label><div class="chips">${CARDS.map((t,i)=>`<button class="chip ${(e.cardTheme||0)===i?'on':''}" data-act="cardtheme" data-i="${i}">${t.n}</button>`).join('')}</div>
+ <label>Personal message (optional)</label><input data-act="cardmsg" value="${esc(e.cardMsg)}" maxlength="120" placeholder="Dress to impress. Bring your dancing shoes!">
+ <div class="btns"><button class="btn p" data-act="cardsave">Save as image</button><button class="btn" data-act="cardshare">Share invite</button><a class="btn y" target="_blank" rel="noopener" href="https://www.canva.com/search/templates?q=${encodeURIComponent((TYPES[e.type].travel?'trip itinerary':e.type==='custom'||e.type==='hangout'?'party':e.type)+' invitation')}">Canva templates</a></div></div>`;
+}
+
+function vibePanel(e){
+ const T=TYPES[e.type],pi=e.pal??0,pal=PALETTES[pi];
+ return `<div class="card"><h3>🎨 Theme</h3><div class="meta" style="margin-bottom:8px">${e.theme?`Your theme: <b>${esc(e.theme)}</b>`:'Pick a theme or invent your own.'}</div>
+ <div class="chips">${T.themes.map(t=>`<button class="chip ${e.theme===t?'on':''}" data-act="theme" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+ <input style="margin-top:10px" data-act="themetxt" placeholder="Or type your own theme…" value="${T.themes.includes(e.theme)?'':esc(e.theme)}"></div>
+ <div class="card"><h3>🌈 Color palette</h3><div class="meta">${pal[0]} — tap a color to copy it.</div>
+ <div class="sw">${pal[1].map(c=>`<button style="background:${c}" data-act="hex" data-t="${c}">${c}</button>`).join('')}</div>
+ <div class="btns"><button class="btn y" data-act="shuf">🎲 Shuffle palette</button></div></div>
+ <div class="card"><h3>🪩 Decor ideas</h3><div class="meta" style="margin-bottom:8px">Tap to add to your shopping list.</div>
+ <div class="chips">${T.decor.map(d=>`<button class="chip" data-act="decor" data-t="${esc(d)}">+ ${esc(d)}</button>`).join('')}</div></div>`;
+}
+
+function findPanel(e){
+ const T=TYPES[e.type],near=e.place?encodeURIComponent(e.place):'me',list=T.travel?VEND_T:VEND;
+ return `<div class="card"><h3>🔎 Find stuff ${e.place?'near '+esc(e.place):''}</h3><div class="meta" style="margin-bottom:10px">${e.place?'':'Add a location on the Overview tab for better results. '}Search venues, vendors and more.</div>
+ <div class="vend">${list.map(v=>`<div><div class="e">${v[0]}</div><b>${v[1]}</b><div class="mini" style="justify-content:center"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(v[2])}+near+${near}">Maps</a><a target="_blank" rel="noopener" href="https://www.yelp.com/search?find_desc=${encodeURIComponent(v[2])}&find_loc=${near==='me'?'':near}">Yelp</a></div></div>`).join('')}</div>
+ ${e.place?`<div class="btns"><a class="btn sm y" target="_blank" rel="noopener" href="https://www.google.com/search?q=weather+${encodeURIComponent(e.place)}">🌤️ Check the weather</a></div>`:''}</div>`;
+}
+
+function pulse(e){
+ const going=e.guests.filter(x=>x.r==='going').reduce((a,x)=>a+1+(+x.plus||0),0);
+ const tk=e.lists.tasks||[],td=tk.filter(x=>x.done).length,bt=(e.lists.budget||[]).reduce((a,x)=>a+(+x.cost||0),0),n=daysTo(e);
+ return `<div class="pulse"><div class="tile"><b>${n===null?'—':n<0?'✓':n}</b><small>${n!==null&&n<0?'happened!':'days to go'}</small></div><div class="tile"><b>${going}</b><small>guests going</small></div><div class="tile"><b>${td}/${tk.length}</b><small>to-dos done</small></div><div class="tile"><b>${money(bt)}</b><small>budget</small></div></div>`;
+}
+function planText(e){
+ const L=e.lists,out=[`${TYPES[e.type].em} ${e.name}`,fmtDate(e)+(e.place?' · '+e.place:'')];
+ if(e.theme)out.push('Theme: '+e.theme);
+ const sec=(t,a,f)=>{if(a&&a.length)out.push('',t,...a.map(f))};
+ sec('📅 SCHEDULE',(L.plan||[]).slice().sort((a,b)=>(a.time||'99')<(b.time||'99')?-1:1),x=>`${x.time?fmtTime(x.time)+' — ':''}${x.t}`);
+ sec('🚗 RIDES',L.rides,x=>`${x.time||''} ${x.t} ${x.seats?'('+x.seats+')':''}`);
+ sec('🏨 STAYS & FLIGHTS',L.stays,x=>`${x.kind}: ${x.t} ${x.when||''} ${x.link||''}`);
+ sec('🍽️ EATS',L.eats,x=>`${x.t} ${x.when||''}`);
+ sec('✅ TO-DO',(L.tasks||[]).filter(x=>!x.done),x=>`⬜ ${x.t}${x.who?' ('+x.who+')':''}`);
+ sec('🍕 BRINGING',L.bring,x=>`${x.t}${x.who?' — '+x.who:''}`);
+ sec('🛒 SHOPPING',(L.shop||[]).filter(x=>!x.done),x=>'⬜ '+x.t);
+ sec('👗 OUTFITS',L.outfits,x=>`${x.who||''}: ${x.t}`);
+ out.push('','Planned with Shindig ✨');return out.join('\n');
+}
+
 function homePanel(e){
- const t=TYPES[e.type],gu=gcalUrl(e);
- const canva='https://www.canva.com/search/templates?q='+encodeURIComponent((e.type==='daytrip'||e.type==='vacation'?'trip itinerary':e.type==='custom'||e.type==='hangout'?'party':e.type)+' invitation');
- return `<div class="card"><h3>📅 Calendar & reminders</h3>
+ const gu=gcalUrl(e);
+ return `${pulse(e)}
+ <div class="card"><h3>📅 Calendar & reminders</h3>
   <div class="btns" style="margin-top:0">${gu?`<a class="btn y" target="_blank" rel="noopener" href="${esc(gu)}">Add to Google Calendar</a><button class="btn" data-act="ics">Apple / Outlook (.ics)</button>`:`<span class="meta">Set a date below to add this to your calendar.</span>`}</div>
   <label>Remind me</label><select data-act="remind"><option value="0">No reminder</option>${[[60,'1 hour before'],[180,'3 hours before'],[1440,'1 day before'],[10080,'1 week before']].map(([v,l])=>`<option value="${v}" ${+e.remind===v?'selected':''}>${l}</option>`).join('')}</select>
   <div class="meta" style="margin-top:6px">Popup reminders fire while Shindig is open; the calendar file carries a 1-hour alert for when it isn't.</div></div>
- <div class="card"><h3>🎨 Invitation</h3><div class="meta">Design something gorgeous in Canva, then share your Shindig RSVP link alongside it.</div>
-  <div class="btns"><a class="btn y" target="_blank" rel="noopener" href="${canva}">Open Canva templates</a><button class="btn p" data-act="shareinv">Share RSVP link</button></div></div>
+ <div class="card"><h3>🧰 Everything in one place</h3><div class="meta" style="margin-bottom:8px">Jump to any part of the plan.</div>
+  <div class="chips">${tabsFor(e).slice(1).map(t=>`<button class="chip" data-go="/e/${e.id}/${t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div>
+  <div class="btns"><button class="btn p" data-act="shareplan">Share the whole plan</button><button class="btn y" data-act="shareinv">Share RSVP link</button></div></div>
+ <div class="card"><h3>📸 Photos & memories</h3><div class="meta">Paste a shared Google Photos / iCloud album so everyone can drop their pics.</div>
+  <input data-act="album" value="${esc(e.album)}" placeholder="https://photos.app.goo.gl/…" style="margin-top:6px">${e.album?`<div class="btns"><a class="btn sm y" target="_blank" rel="noopener" href="${esc(/^https?:/.test(e.album)?e.album:'https://'+e.album)}">Open album</a></div>`:''}</div>
  <div class="card"><h3>✏️ Details</h3>
   <form data-form="edit"><label style="margin-top:0">Name</label><input name="name" value="${esc(e.name)}" required>
   <div class="two"><div><label>Date</label><input type="date" name="date" value="${esc(e.date)}"></div><div><label>Time</label><input type="time" name="time" value="${esc(e.time)}"></div></div>
@@ -301,11 +480,11 @@ function homePanel(e){
 
 function vEvent(id,tab){
  const e=getE(id);if(!e)return vHome();
- const tabs=tabsFor(e);tab=tabs.some(t=>t[0]===tab)?tab:'home';
- return `<div class="top"><button class="back" data-go="/">← All events</button></div>
- <div class="hero">${countdown(e)}<div class="big">${TYPES[e.type].em}</div><h2>${esc(e.name)}</h2><div>${esc(fmtDate(e))}${e.place?' · 📍'+esc(e.place):''}</div></div>
+ const tabs=tabsFor(e),T=TYPES[e.type];tab=tabs.some(t=>t[0]===tab)?tab:'home';
+ return `${bunting}<div class="top"><button class="back" data-go="/">← All events</button></div>
+ <div class="hero" style="background:linear-gradient(140deg,${T.g[0]},${T.g[1]})">${countdown(e)}${T.fl.map((f,i)=>`<span class="fl" style="right:${6+i*14}%;bottom:${8+(i%3)*18}%;animation-delay:${i*.6}s">${f}</span>`).join('')}<div class="big">${T.em}</div><h2>${esc(e.name)}</h2><div style="font-weight:500">${esc(fmtDate(e))}${e.place?' · 📍'+esc(e.place):''}</div></div>
  <div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===tab?'on':''}" data-go="/e/${id}/${t[0]}">${t[1]} ${t[2]}</button>`).join('')}</div>
- ${tab==='home'?homePanel(e):tab==='guests'?guestsPanel(e):listPanel(e,tab)}`;
+ ${tab==='home'?homePanel(e):tab==='guests'?guestsPanel(e):tab==='card'?cardPanel(e):tab==='vibe'?vibePanel(e):tab==='find'?findPanel(e):listPanel(e,tab)}`;
 }
 
 function inviteUrl(e){return location.href.split('#')[0]+'#/invite/'+b64e({id:e.id,n:e.name,d:e.date,t:e.time,x:e.endDate,p:e.place,y:e.type,h:e.host,o:e.notes})}
@@ -314,10 +493,9 @@ function vInvite(code){
  const o=b64d(code);if(!o)return `<div class="top"><button class="back" data-go="/">← Home</button></div><div class="card">That invite link looks scrambled. Ask your friend to send it again.</div>`;
  if(getE(o.id))return vEvent(o.id,'guests');
  const ev={id:o.id,name:o.n,date:o.d,time:o.t,endDate:o.x,place:o.p,type:TYPES[o.y]?o.y:'custom',host:o.h,notes:o.o};
- let inv=S.invites.find(i=>i.ev.id===ev.id);
- const gu=gcalUrl(ev);
- return `<div class="top"><button class="back" data-go="/">← Home</button></div>
- <div class="invite"><div class="em">${TYPES[ev.type].em}</div><div>${esc(ev.host||'A friend')} invited you to</div><h2>${esc(ev.name)}</h2>
+ const inv=S.invites.find(i=>i.ev.id===ev.id),gu=gcalUrl(ev);
+ return `${bunting}<div class="top"><button class="back" data-go="/">← Home</button></div>
+ <div class="invite"><div class="em">${TYPES[ev.type].em}</div><div style="font-weight:500">${esc(ev.host||'A friend')} invited you to</div><h2>${esc(ev.name)}</h2>
  <div><b>${esc(fmtDate(ev))}</b>${ev.place?'<br>📍 '+esc(ev.place):''}</div>${ev.notes?`<p>${esc(ev.notes)}</p>`:''}</div>
  <div class="card"><h3>Can you make it?</h3>
   <form data-form="rsvp" data-code="${esc(code)}"><label style="margin-top:0">Your name</label><input name="name" required value="${esc(inv?.name||S.me)}" placeholder="So the host knows it's you">
@@ -340,64 +518,80 @@ function vReply(code){
 
 /* ---------- router ---------- */
 function render(){
- const [,a,b,c]=location.hash.slice(1).split('/');
- const y=scrollY;
+ const [,a,b,c]=location.hash.slice(1).split('/');const y=scrollY;
  app.innerHTML=a==='new'?vNew(b):a==='e'?vEvent(b,c):a==='invite'?vInvite(b):a==='reply'?vReply(b):vHome();
  if(!a||a==='new'||a==='invite')scrollTo(0,0);else scrollTo(0,y);
+ if(a==='e'&&c==='card'&&getE(b))paintCard(getE(b));
 }
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 
 /* ---------- events ---------- */
 function curE(){const[,a,b]=location.hash.slice(1).split('/');return a==='e'?getE(b):null}
+const addTo=(e,k,it)=>{(e.lists[k]=e.lists[k]||[]).push(it)};
 document.addEventListener('click',ev=>{
  const el=ev.target.closest('[data-go],[data-act]');if(!el)return;
  if(el.dataset.go){go(el.dataset.go);return}
  const act=el.dataset.act,e=curE(),list=el.dataset.list,i=+el.dataset.i;
- if(act==='quick'){e.lists[list].push({t:el.dataset.t});save();render()}
- else if(act==='surprise'){const have=new Set((e.lists.acts||[]).map(x=>x.t));const p=TYPES[e.type].acts.filter(x=>!have.has(x));if(!p.length)return toast('You already have every idea! 🌟');const t=pick(p);e.lists.acts.push({t});save();render();toast('🎲 '+t);confetti(14)}
- else if(act==='tog'){e.lists[list][i].done=!e.lists[list][i].done;save();render()}
+ if(['remind','goal','album','cardmsg','themetxt','invremind'].includes(act))return;
+ if(act==='quick'){const it={t:el.dataset.t};if(el.dataset.time)it.time=el.dataset.time;addTo(e,list,it);save();render()}
+ else if(act==='surprise'){const have=new Set((e.lists.acts||[]).map(x=>x.t));const p=TYPES[e.type].acts.filter(x=>!have.has(x));if(!p.length)return toast('You already have every idea! 🌟');const t=pick(p);addTo(e,'acts',{t});save();render();toast('🎲 '+t);confetti(14)}
+ else if(act==='tog'){const it=e.lists[list][i];it.done=!it.done;save();render();if(it.done&&list==='tasks')confetti(10)}
  else if(act==='del'){e.lists[list].splice(i,1);save();render()}
- else if(act==='sharelist'){share(e.name+' shopping list',e.lists.shop.map(x=>(x.done?'✅ ':'⬜ ')+x.t).join('\n'))}
+ else if(act==='sharelist'){share(e.name+' — '+LISTS[list].title,e.lists[list].map(x=>(x.done?'✅ ':'⬜ ')+x.t+(x.who?' — '+x.who:'')).join('\n'))}
  else if(act==='gcycle'){const g=e.guests[i],o=['wait','going','maybe','no'];g.r=o[(o.indexOf(g.r)+1)%4];save();render()}
  else if(act==='gdel'){e.guests.splice(i,1);save();render()}
  else if(act==='shareinv')share("You're invited: "+e.name,`${e.host||'Your friend'} invited you to ${e.name} 🎉 RSVP here:`,inviteUrl(e));
+ else if(act==='shareplan')share(e.name,planText(e));
  else if(act==='copyinv'){navigator.clipboard?.writeText(inviteUrl(e)).then(()=>toast('Link copied! 💌'),()=>prompt('Copy:',inviteUrl(e)))}
  else if(act==='ics')downloadIcs(e);
+ else if(act==='theme'){e.theme=e.theme===el.dataset.t?'':el.dataset.t;save();render()}
+ else if(act==='shuf'){e.pal=Math.floor(Math.random()*PALETTES.length);save();render();confetti(10)}
+ else if(act==='hex'){navigator.clipboard?.writeText(el.dataset.t).then(()=>toast('Copied '+el.dataset.t+' 🎨'),()=>{})}
+ else if(act==='decor'){addTo(e,'shop',{t:el.dataset.t});save();toast('Added to shopping 🛒')}
+ else if(act==='cardtheme'){e.cardTheme=i;save();render()}
+ else if(act==='cardsave')cardBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=e.name.replace(/\W+/g,'-')+'-invite.png';a.click()});
+ else if(act==='cardshare')cardBlob(async b=>{const f=new File([b],'invite.png',{type:'image/png'});
+  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:e.name,text:'RSVP here: '+inviteUrl(e)});return}}catch(x){if(x.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='invite.png';a.click();toast('Saved! Send it with your RSVP link 💌')});
  else if(act==='delev'){if(confirm('Delete "'+e.name+'" for good?')){S.events=S.events.filter(x=>x!==e);save();schedule();go('/')}}
  else if(act==='sendrsvp'){
   const inv=S.invites.find(x=>x.code===el.dataset.code);
-  const url=location.href.split('#')[0]+'#/reply/'+b64e({id:inv.ev.id,name:inv.name,r:inv.rsvp,plus:inv.plus});
-  share('My RSVP for '+inv.ev.name,`${inv.name}: ${{going:"I'm in! 🎉",maybe:'Maybe 🤔',no:"Can't make it 💔"}[inv.rsvp]} Tap to record my RSVP:`,url);
+  share('My RSVP for '+inv.ev.name,`${inv.name}: ${{going:"I'm in! 🎉",maybe:'Maybe 🤔',no:"Can't make it 💔"}[inv.rsvp]} Tap to record my RSVP:`,location.href.split('#')[0]+'#/reply/'+b64e({id:inv.ev.id,name:inv.name,r:inv.rsvp,plus:inv.plus}));
  }
  else if(act==='icsinv'){const inv=S.invites.find(x=>x.code===el.dataset.code);if(inv)downloadIcs(inv.ev)}
 });
 document.addEventListener('change',ev=>{
- const el=ev.target;
- if(el.dataset.act==='remind'){const e=curE();e.remind=+el.value;save();schedule();if(e.remind){askNotify();toast('Reminder set ⏰')}}
- if(el.dataset.act==='invremind'){const inv=S.invites.find(x=>x.code===el.dataset.code);inv.remind=+el.value;save();schedule();if(inv.remind){askNotify();toast('Reminder set ⏰')}}
+ const el=ev.target,a=el.dataset.act,e=curE();
+ if(a==='remind'){e.remind=+el.value;save();schedule();if(e.remind){askNotify();toast('Reminder set ⏰')}}
+ else if(a==='invremind'){const inv=S.invites.find(x=>x.code===el.dataset.code);inv.remind=+el.value;save();schedule();if(inv.remind){askNotify();toast('Reminder set ⏰')}}
+ else if(a==='goal'){e.budgetGoal=+el.value||0;save();render()}
+ else if(a==='album'){e.album=el.value.trim();save();render()}
+ else if(a==='themetxt'){e.theme=el.value.trim();save();render()}
 });
+document.addEventListener('input',ev=>{const el=ev.target;if(el.dataset.act==='cardmsg'){const e=curE();e.cardMsg=el.value;save();drawCard(e)}});
 document.addEventListener('submit',ev=>{
  const f=ev.target;if(!f.dataset.form)return;ev.preventDefault();
  const d=Object.fromEntries(new FormData(f)),e=curE();
  switch(f.dataset.form){
   case 'create':{
+   const T=TYPES[f.dataset.type];
    const ne={id:uid(),type:f.dataset.type,name:d.name.trim(),date:d.date,time:d.time,endDate:d.endDate,place:d.place.trim(),host:d.host.trim(),notes:d.notes.trim(),remind:0,guests:[],lists:{}};
    S.me=ne.host||S.me;S.events.push(ne);save();confetti();go(`/e/${ne.id}/home`);break}
   case 'edit':Object.assign(e,{name:d.name.trim(),date:d.date,time:d.time,endDate:d.endDate,place:d.place.trim(),notes:d.notes.trim()});save();schedule();render();toast('Saved ✨');break;
   case 'guest':e.guests.push({name:d.name.trim(),r:'wait',plus:0});save();render();break;
-  case 'add':{const it={};for(const k in d)if(d[k])it[k]=d[k].trim();const L=e.lists[f.dataset.list]=e.lists[f.dataset.list]||[];L.push(it);save();render();confetti(8);break}
-  case 'paste':{const m=(d.link||'').match(/#\/invite\/([\w-]+)/)||(d.link||'').match(/^([\w-]{20,})$/);if(m)go('/invite/'+m[1]);else toast('Hmm, that link doesn\'t look right');break}
+  case 'add':{const it={};for(const k in d)if(d[k])it[k]=d[k].trim();addTo(e,f.dataset.list,it);save();render();confetti(8);break}
+  case 'paste':{const m=(d.link||'').match(/#\/invite\/([\w-]+)/)||(d.link||'').match(/^([\w-]{20,})$/);if(m)go('/invite/'+m[1]);else toast("Hmm, that link doesn't look right");break}
   case 'rsvp':{
    const code=f.dataset.code,o=b64d(code),r=ev.submitter?.value||'going';
    const ev2={id:o.id,name:o.n,date:o.d,time:o.t,endDate:o.x,place:o.p,type:TYPES[o.y]?o.y:'custom',host:o.h,notes:o.o};
    let inv=S.invites.find(i=>i.ev.id===o.id);
    if(!inv){inv={code,ev:ev2,remind:0};S.invites.push(inv)}
    Object.assign(inv,{name:d.name.trim(),plus:+d.plus,rsvp:r});S.me=inv.name;save();schedule();render();
-   if(r==='going')confetti();toast(r==='no'?'Sorry you can\'t make it 💔':'RSVP saved! Now send it to your host 💌');break}
+   if(r==='going')confetti();toast(r==='no'?"Sorry you can't make it 💔":'RSVP saved! Now send it to your host 💌');break}
  }
 });
 
-stars();schedule();render();
+sky();schedule();render();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
