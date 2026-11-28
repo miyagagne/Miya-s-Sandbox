@@ -1,0 +1,9 @@
+{
+  "name": "college-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-stop organizer for college applications",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
