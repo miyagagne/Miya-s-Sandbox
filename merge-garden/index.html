@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Merge Garden</title>
+<title>Starlink</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -45,7 +45,7 @@ button:disabled{opacity:.45;filter:saturate(.5)}
 .scene .it.new{animation:born .7s cubic-bezier(.2,1.6,.4,1)}
 .scene .empty{font-size:14px;color:var(--muted);font-weight:500}
 #pip{position:absolute;right:8px;top:6px;font-size:34px;cursor:pointer;animation:floaty 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px #fff8)}
-#say{position:absolute;right:50px;top:40px;max-width:150px;background:#fff;color:#4a2a8c;font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:12px 12px 4px 12px;opacity:0;transform:translateY(4px) scale(.9);transition:.25s;pointer-events:none}
+#say{position:absolute;right:50px;top:40px;max-width:128px;z-index:2;background:#fff;color:#4a2a8c;font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:12px 12px 4px 12px;opacity:0;transform:translateY(4px) scale(.9);transition:.25s;pointer-events:none}
 #say.on{opacity:1;transform:none}
 .bar{height:11px;background:rgba(0,0,0,.28);border-radius:99px;overflow:hidden;margin:6px 0 8px}
 .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold),var(--pink));background-size:200% 100%;animation:shine 3s linear infinite;transition:width .5s cubic-bezier(.3,1.4,.5,1);border-radius:99px;box-shadow:0 0 10px var(--mint)}
@@ -78,6 +78,11 @@ button:disabled{opacity:.45;filter:saturate(.5)}
 .orb::before{content:'';position:absolute;left:18%;top:12%;width:30%;height:18%;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-30deg);filter:blur(1px)}
 .orb.born{animation:born .55s cubic-bezier(.2,1.7,.4,1),bob 3.2s ease-in-out .55s infinite}
 .orb.ghostly{opacity:.5;animation:none;filter:saturate(.8)}
+.orb.starorb{background:none;box-shadow:none;text-shadow:none;filter:drop-shadow(0 0 calc(5px*var(--s,1)) hsl(var(--h) 100% 72%)) drop-shadow(0 0 calc(13px*var(--s,1)) hsl(var(--h) 100% 62% / .8))}
+.orb.starorb::before{display:none}
+.orb.starorb.ghostly{filter:drop-shadow(0 0 6px hsl(var(--h) 100% 72%))}
+.orb.starorb i{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#fff 0%,#fff 12%,hsl(var(--h) 100% 84%) 38%,hsl(var(--h) 95% 64%) 100%);animation:spinstar 18s linear infinite}
+@keyframes spinstar{to{transform:rotate(360deg)}}
 @keyframes bob{50%{transform:translateY(-3px) scale(1.03)}}
 @keyframes born{0%{transform:scale(.2);filter:brightness(2.2)}60%{transform:scale(1.3)}100%{transform:scale(1);filter:none}}
 @keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
@@ -107,7 +112,7 @@ h2,h3{margin:4px 0}h3{color:var(--pink);font-size:15px;letter-spacing:.5px}
 <canvas id="fx"></canvas>
 <div id="app">
   <div class="top">
-    <div class="logo">✨ Merge Garden</div>
+    <div class="logo">✨ Starlink</div>
     <div class="pill" id="coinPill">🪙 <span id="coins">0</span></div>
     <div class="pill" id="gemPill">💎 <span id="gems">0</span></div>
   </div>
@@ -134,7 +139,7 @@ h2,h3{margin:4px 0}h3{color:var(--pink);font-size:15px;letter-spacing:.5px}
     <button class="gold" id="shopBtn">🛍️ Shop</button>
     <button class="ghost icon" id="soundBtn" style="flex:0 0 auto">🔊</button>
   </div>
-  <div class="hint">Drag the next orb onto the garden, or just tap a spot. Match 3+ touching to merge ✨<br>Prototype: purchases are simulated.</div>
+  <div class="hint">Drag the next star into the sky, or just tap a spot. Link 3+ touching stars to merge them into a brighter one ✨<br>Prototype: purchases are simulated.</div>
 </div>
 
 <div class="modal" id="over"><div class="sheet center" id="overBody"></div></div>
@@ -148,33 +153,36 @@ h2,h3{margin:4px 0}h3{color:var(--pink);font-size:15px;letter-spacing:.5px}
 const N=5, MAXL=8;
 const HUES=[135,160,325,48,100,22,200,275];
 const SKINS={
-  garden:{name:'Garden',icon:'🌻',set:['🌱','🌿','🌷','🌻','🌳','🏡','⛲','🏰'],price:0},
-  sweets:{name:'Sweets',icon:'🍰',set:['🍬','🍭','🧁','🍩','🍰','🎂','🍨','🏪'],price:200,board:'linear-gradient(160deg,rgba(255,150,210,.35),rgba(255,255,255,.06))'},
-  pets:{name:'Pets',icon:'🐱',set:['🐣','🐥','🐹','🐰','🐱','🐶','🦊','🦁'],price:200,board:'linear-gradient(160deg,rgba(120,200,255,.32),rgba(255,255,255,.06))'},
-  space:{name:'Space (premium)',icon:'🚀',set:['⭐','🌙','🪐','☄️','🛰️','🚀','🌍','🌌'],gems:120,board:'linear-gradient(160deg,rgba(30,20,90,.9),rgba(90,40,160,.5))'},
+  stars:{name:'Stardust',icon:'⭐',star:true,price:0},
+  cosmos:{name:'Cosmos',icon:'🪐',set:['⭐','🌙','☄️','🪐','🛰️','🚀','🌍','🌌'],price:200,board:'linear-gradient(160deg,rgba(30,20,90,.9),rgba(90,40,160,.5))'},
+  sweets:{name:'Candy Stars',icon:'🍭',set:['🍬','🍭','🧁','🍩','🍰','🎂','🍨','🏪'],price:200,board:'linear-gradient(160deg,rgba(255,150,210,.35),rgba(255,255,255,.06))'},
+  garden:{name:'Moon Garden (premium)',icon:'🌻',set:['🌱','🌿','🌷','🌻','🌳','🏡','⛲','🏰'],gems:120,board:'linear-gradient(160deg,rgba(120,255,200,.25),rgba(255,255,255,.06))'},
 };
 const ROOMS=[
-  {name:'Sunny Porch',steps:['🪴','🪑','🌸','🏮','🦋'],cost:[50,120,250,400,700]},
-  {name:'Cozy Kitchen',steps:['🍳','☕','🥐','🕯️','🐈'],cost:[600,900,1300,1800,2600]},
-  {name:'Dream Library',steps:['📚','🛋️','🪔','🖼️','🦉'],cost:[2500,3500,5000,7000,10000]},
+  {name:'Little Dipper',steps:['🌙','⭐','🌠','🔭','🦉'],cost:[50,120,250,400,700]},
+  {name:'Aurora Sky',steps:['🌌','🦋','🪁','🏮','🕊️'],cost:[600,900,1300,1800,2600]},
+  {name:'Moon Lagoon',steps:['🪐','🐋','🧜‍♀️','🐚','🌊'],cost:[2500,3500,5000,7000,10000]},
 ];
 const SHOP=[
-  {id:'starter',name:'Starter Pack',desc:'500 🪙 + 50 💎 + 3 undos + Space skin',price:'$1.99',tag:'ONE TIME',once:true,give:{coins:500,gems:50,undo:3,skin:'space'}},
+  {id:'starter',name:'Starter Pack',desc:'500 🪙 + 50 💎 + 3 undos + Moon Garden look',price:'$1.99',tag:'ONE TIME',once:true,give:{coins:500,gems:50,undo:3,skin:'garden'}},
   {id:'noads',name:'Remove Ads',desc:'No more interstitials. Forever.',price:'$3.99',once:true,give:{noads:1}},
   {id:'gems1',name:'Handful of Gems',desc:'80 💎',price:'$0.99',give:{gems:80}},
   {id:'gems2',name:'Bag of Gems',desc:'450 💎 (+bonus)',price:'$4.99',tag:'BEST VALUE',give:{gems:450}},
-  {id:'pass',name:'Garden Pass',desc:'+25% coins on every merge & 1 free Continue per game',price:'$4.99/mo',once:true,give:{pass:1}},
+  {id:'pass',name:'Star Pass',desc:'+25% coins on every merge & 1 free Continue per game',price:'$4.99/mo',once:true,give:{pass:1}},
 ];
-const QUIPS=['Ooh, sparkly!','Match three, make magic!','The garden loves you 💕','Try a chain reaction!','Fireflies are watching…','Tiny wishes grow big!','You\'re doing great!'];
+const QUIPS=['Ooh, shiny!','Link three, make a brighter star!','Make a wish! 🌠','Try a chain reaction!','Stars love company 💕','Tiny lights grow big!','You\'re doing great!'];
+// star shape: more points + bigger as the tier climbs
+const STAR_PTS=[4,5,5,6,6,7,8,8];
+function starPoly(v){const n=STAR_PTS[v-1],inner=n===4?.36:n>=7?.52:.46,o=[];for(let k=0;k<n*2;k++){const a=(-90+k*180/n)*Math.PI/180,r=k%2?inner*50:50;o.push((50+Math.cos(a)*r).toFixed(1)+'% '+(50+Math.sin(a)*r).toFixed(1)+'%')}return 'polygon('+o.join(',')+')'}
 
 // ===== State =====
-const SAVE='mergeGarden1';
-let S=Object.assign({coins:0,gems:30,best:0,undo:1,noads:0,pass:0,skin:'garden',owned:['garden'],bought:[],room:0,step:0,games:0,muted:0},load());
+const SAVE='starlink1';
+let S=Object.assign({coins:0,gems:30,best:0,undo:1,noads:0,pass:0,skin:'stars',owned:['stars'],bought:[],room:0,step:0,games:0,muted:0},load());
 function load(){try{return JSON.parse(localStorage.getItem(SAVE))||{}}catch(e){return{}}}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 let board,score,next,hist,usedContinue,swapUsed,shownSteps=-1;
 const $=id=>document.getElementById(id);
-const set=()=>SKINS[S.skin].set;
+const set=()=>SKINS[S.skin].set||[];
 
 // ===== Audio (soft pentatonic chimes) =====
 let AC=null;
@@ -245,7 +253,10 @@ function buildBoard(){
     b.appendChild(el);cells.push({el,orb:el.children[0],ghost:el.children[1],v:0});
   }
 }
-function styleOrb(o,v,i){o.textContent=set()[v-1];o.style.setProperty('--h',HUES[v-1]);o.style.setProperty('--s',1+v*.12);o.style.setProperty('--d',((i||0)%7)*.5)}
+function styleOrb(o,v,i){
+  if(SKINS[S.skin].star){o.classList.add('starorb');o.innerHTML=`<i style="clip-path:${starPoly(v)}"></i>`;o.style.inset=(15-v*1.4).toFixed(1)+'%'}
+  else{o.classList.remove('starorb');o.textContent=set()[v-1];o.style.inset=''}
+  o.style.setProperty('--h',HUES[v-1]);o.style.setProperty('--s',1+v*.2);o.style.setProperty('--d',((i||0)%7)*.5)}
 function paintCell(i){
   const c=cells[i],v=board[i];
   if(!v){c.orb.hidden=true;c.v=0;c.el.classList.add('empty');return}
@@ -286,14 +297,14 @@ function place(i){
       s.from.forEach(f=>trail(centerOf(cells[f]?cells[f].el:cells[i].el),to,HUES[s.level-2]));
       setTimeout(()=>{burst(to.x,to.y,HUES[s.level-1],16+k*8,170+k*40);sfx.merge(k,s.level)},260);
     },k*380));
-    const words=['','Nice!','Sparkling!','Magical!','ENCHANTING!'];
+    const words=['','Nice!','Twinkle!','Shimmering!','STELLAR!'];
     floatText(here.x,here.y-30,'+'+coinGain+' 🪙',48,22);
     if(chain>1)setTimeout(()=>floatText(here.x,here.y-62,words[Math.min(chain,4)],320+chain*10,24+chain*3),300);
     if(chain>=3){$('board').classList.remove('shake');void $('board').offsetWidth;$('board').classList.add('shake')}
     $('coinPill').classList.remove('bump');void $('coinPill').offsetWidth;$('coinPill').classList.add('bump');
     if(navigator.vibrate)try{navigator.vibrate(chain>1?[15,40,25]:15)}catch(e){}
     say(chain>1?['Whoa, a chain!','So magical!','Wheee!'][Math.random()*3|0]:'Lovely!');
-    if(board[i]>=MAXL){setTimeout(()=>{for(let k=0;k<6;k++)setTimeout(()=>burst(Math.random()*W,H*.2+Math.random()*H*.4,Math.random()*360,20,220),k*140);floatText(W/2,H*.3,'🌈 MAX BLOOM! 🌈',50,30)},600)}
+    if(board[i]>=MAXL){setTimeout(()=>{for(let k=0;k<6;k++)setTimeout(()=>burst(Math.random()*W,H*.2+Math.random()*H*.4,Math.random()*360,20,220),k*140);floatText(W/2,H*.3,'🌟 SUPERNOVA! 🌟',50,30)},600)}
   }
   if(board.every(Boolean))setTimeout(gameOver,steps.length?steps.length*380+500:350);
 }
@@ -302,7 +313,7 @@ function gameOver(){
   S.games++;save();sfx.over();say('Aww… let\'s try again!',3000);
   const showAd=!S.noads&&S.games%3===0;
   const free=S.pass&&!usedContinue;
-  $('overBody').innerHTML=`<div style="font-size:48px">🌧️</div><h2>Garden's full!</h2><div>Score <b>${score}</b> · Best <b>${S.best}</b></div>
+  $('overBody').innerHTML=`<div style="font-size:48px">☁️</div><h2>The sky is full!</h2><div>Score <b>${score}</b> · Best <b>${S.best}</b></div>
   <button class="alt" id="cont">${free?'✨ Continue (Pass: free)':'✨ Continue — clear 8 tiles · 20 💎'}</button>
   ${free?'':'<button class="ghost" id="contAd">📺 Watch ad to continue</button>'}
   <button class="gold" id="goShop">🛍️ Shop</button>
@@ -332,7 +343,7 @@ function render(){
   $('roomName').textContent=room.name;$('roomPct').textContent=`${S.step}/${room.steps.length}`;
   const sc=$('scene');
   if(shownSteps!==S.step||!sc.firstChild){
-    sc.innerHTML=S.step?room.steps.slice(0,S.step).map((e,k)=>`<span class="it${k===S.step-1&&shownSteps>=0&&S.step>shownSteps?' new':''}" style="animation-delay:${k*.3}s">${e}</span>`).join(''):'<span class="empty">An empty room… decorate it with your coins!</span>';
+    sc.innerHTML=S.step?room.steps.slice(0,S.step).map((e,k)=>`<span class="it${k===S.step-1&&shownSteps>=0&&S.step>shownSteps?' new':''}" style="animation-delay:${k*.3}s">${e}</span>`).join(''):'<span class="empty">A dark corner of the sky… light it up with your coins!</span>';
     shownSteps=S.step;
   }
   $('roomBar').style.width=(S.step/room.steps.length*100)+'%';
@@ -432,7 +443,7 @@ $('buildBtn').onclick=()=>{
   if(!spend('coins',cost))return;
   S.step++;S.gems+=5;
   const c=centerOf($('scene'));burst(c.x,c.y,50,24,170);sfx.build();say('It\'s beautiful! 💖');
-  if(S.step>=room.steps.length){S.room++;S.step=0;S.gems+=25;toast('Room finished! +25 💎');for(let k=0;k<5;k++)setTimeout(()=>burst(Math.random()*W,H*.15+Math.random()*H*.3,Math.random()*360,18,200),k*160)}
+  if(S.step>=room.steps.length){S.room++;S.step=0;S.gems+=25;toast('Constellation complete! +25 💎');for(let k=0;k<5;k++)setTimeout(()=>burst(Math.random()*W,H*.15+Math.random()*H*.3,Math.random()*360,18,200),k*160)}
   save();render();
 };
 $('undoBtn').onclick=()=>{
@@ -445,7 +456,7 @@ $('swapBtn').onclick=()=>{
   swapUsed=true;let n;do{n=rollNext()}while(n===next&&Math.random()<.7);next=n;render();sfx.coin();
 };
 buildBoard();newGame();
-setTimeout(()=>say('Hi! I\'m Pip. Match 3 to make magic ✨',3500),600);
+setTimeout(()=>say('Hi, I\'m Pip! Link 3 stars ✨',3000),600);
 </script>
 </body>
 </html>
