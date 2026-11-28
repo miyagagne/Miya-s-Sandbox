@@ -49,7 +49,7 @@ const blankState = () => ({ v: 1, profile: {}, apps: [], essays: [], events: [],
 let S = blankState();
 let SESSION = safeJSON(lsGet('ca:session'), null); // {guest:true} | {token,user}
 let CONFIG = { googleClientId: '', ai: false };
-const stateKey = () => 'ca:state:' + (SESSION && SESSION.user ? SESSION.user.sub : 'guest');
+const stateKey = () => 'ca:state:' + (SESSION && SESSION.user ? SESSION.user.sub : SESSION && SESSION.demo ? 'demo' : 'guest');
 let syncT;
 function save() {
   S.savedAt = Date.now();
@@ -257,8 +257,9 @@ function signInView() {
     <ul><li>Add every college, program &amp; plan (ED / EA / RD)</li><li>Deadlines, calendar and a progress overview</li><li>Ask questions about any school</li><li>Essay workspace with topic ideas from <em>your</em> story</li></ul>
     <div id="gbtn" style="display:flex;justify-content:center;min-height:44px"></div>
     ${CONFIG.googleClientId ? '' : `<div class="banner info small" style="text-align:left"><span>ℹ️</span><span>Google sign-in isn't set up on this server yet (set <code>GOOGLE_CLIENT_ID</code>). You can keep going as a guest — data stays on this device.</span></div>`}
-    <button class="btn" style="width:100%;justify-content:center;margin-top:6px" data-a="guest">Continue as guest</button>
-    <p class="tiny muted" style="margin-top:14px">Guest data is saved in this browser only.</p>
+    <button class="btn primary" style="width:100%;justify-content:center;margin-top:6px" data-a="demo">Explore with sample data</button>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:8px" data-a="guest">Start fresh as a guest</button>
+    <p class="tiny muted" style="margin-top:14px">Guest and sample data are saved in this browser only.</p>
   </div></div>`;
 }
 
@@ -730,6 +731,7 @@ const ACTIONS = {
   ics: () => { const b = new Blob([buildICS()], { type: 'text/calendar' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'college-deadlines.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Calendar file downloaded — open it to add reminders'); },
   'copy-summary': () => { const t = summaryText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Summary copied — paste it into a message'), () => openModal(`<h2>Progress summary</h2><textarea style="min-height:220px" readonly>${esc(t)}</textarea><div style="margin-top:12px"><button class="btn" data-a="close">Close</button></div>`)); },
   scrim: (el, e) => { if (e.target === el) closeModal(); },
+  demo: () => { SESSION = { guest: true, demo: true }; lsSet('ca:session', JSON.stringify(SESSION)); seedDemo(); location.hash = '#/dashboard'; render(); },
   guest: () => { SESSION = { guest: true }; lsSet('ca:session', JSON.stringify(SESSION)); loadLocal(); location.hash = '#/dashboard'; render(); },
   signout: () => signOut(),
   open: (el) => go('college/' + el.dataset.id),
@@ -817,6 +819,34 @@ document.addEventListener('submit', (e) => {
   else if (k === 'chat') { const q = fd.get('q').trim(); if (q) { f.reset(); ask(f.dataset.key, q); } }
   else if (k === 'event-add') { S.events.push({ id: uid(), title: fd.get('title').trim(), date: fd.get('date') }); save(); closeModal(); render(); }
 });
+
+/* ---------- sample data ---------- */
+function seedDemo() {
+  S = blankState();
+  S.profile = { name: 'Sample Student', school: 'Lincoln High School', gradYear: '2027', gpa: '3.9', gpaScale: '4.0', sat: '1500', majors: 'Computer Science, Economics', home: 'Massachusetts',
+    activities: 'Robotics team captain\nCoaching youth soccer\nWeekend shifts at my grandmother\'s bakery', challenge: 'Moving to a new school sophomore year', proud: 'Leading the robotics team after a failed regional competition', values: 'Curiosity, and showing up for people' };
+  const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return toISO(d); };
+  const mk = (id, major, plan, status, extra) => {
+    const a = makeApp(byId(id), { major, plan }); a.status = status; Object.assign(a, extra || {});
+    if (DONE_STATUSES.includes(status)) a.tasks.forEach((t) => { t.done = true; });
+    else if (status === 'In progress') a.tasks.slice(0, 4).forEach((t) => { t.done = true; });
+    S.apps.push(a); return a;
+  };
+  mk('stanford', 'Computer Science', 'REA', 'Submitted', { priority: 'High', essay: 'Final' });
+  mk('mit', 'Computer Science', 'EA', 'Submitted', { priority: 'High', essay: 'Final' });
+  mk('columbia', 'Economics', 'ED', 'Submitted', { priority: 'High', essay: 'Edited' });
+  const ucla = mk('ucla', 'Computer Science', 'RD', 'In progress', { priority: 'High', essay: 'Drafting' });
+  ucla.tasks.find((t) => /Request teacher/.test(t.t)).due = inDays(1);
+  const nyu = mk('nyu', 'Economics', 'ED2', 'In progress', { priority: 'Medium', essay: 'Drafting' });
+  nyu.tasks.find((t) => /Financial aid/.test(t.t)).due = inDays(9);
+  mk('umich', 'Computer Science', 'EA', 'Accepted', { priority: 'Done', essay: 'Final' });
+  mk('bu', 'Economics', 'RD', 'Not started', { priority: 'Medium' });
+  mk('uiuc', 'Computer Science', 'RD', 'Not started', { priority: 'Low' });
+  S.essays.push({ id: uid(), kind: 'common', title: 'The bakery and the robot', prompt: COMMON_APP_PROMPTS[5], text: 'Sample draft. Replace this with your own writing.', status: 'Drafting', limit: 650, appId: '', updated: Date.now() });
+  S.events.push({ id: uid(), title: 'Counselor meeting (sample)', date: inDays(3) });
+  S.aid.fafsa = true;
+  save();
+}
 
 /* ---------- boot ---------- */
 (async function boot() {

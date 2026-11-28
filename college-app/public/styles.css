@@ -10,6 +10,11 @@
   --brand:#e0607b; --brand-soft:#3a1f28; --brand-ink:#1b0e12;
   --green:#5cc592; --green-soft:#183326; --blue:#7aa8ee; --blue-soft:#1c2a42; --amber:#e6b24d; --amber-soft:#3b2d12;
   --red:#ee8080; --red-soft:#40201f; --gray-soft:#2f282c; --purple:#b996ec; --purple-soft:#2c2140; --orange:#f0985b; --orange-soft:#3d2615; --shadow:0 1px 2px rgba(0,0,0,.4);}}
+:root[data-theme=dark]{
+  --bg:#171315; --surface:#211b1e; --surface2:#2a2327; --line:#3a3135; --text:#f1eaed; --muted:#a79a9f;
+  --brand:#e0607b; --brand-soft:#3a1f28; --brand-ink:#1b0e12;
+  --green:#5cc592; --green-soft:#183326; --blue:#7aa8ee; --blue-soft:#1c2a42; --amber:#e6b24d; --amber-soft:#3b2d12;
+  --red:#ee8080; --red-soft:#40201f; --gray-soft:#2f282c; --purple:#b996ec; --purple-soft:#2c2140; --orange:#f0985b; --orange-soft:#3d2615; --shadow:0 1px 2px rgba(0,0,0,.4);}
 *{box-sizing:border-box} html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{line-height:1.2;margin:0} h1{font-size:26px;letter-spacing:-.02em} h2{font-size:18px} h3{font-size:15px}
