@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7c4dff">
+<title>Stat Quest · BUAD 312</title>
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#2b2140;--mute:#7a6f92;--line:#eadff5;--pri:#7c4dff;--pri2:#ff6fb5;--ok:#1fb37a;--bad:#ef5b6b;--gold:#ffb703;--code:#241b3a}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1330;--card:#271d45;--ink:#f3eeff;--mute:#a99cc9;--line:#3a2e60;--code:#120c24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif;background-image:radial-gradient(circle at 10% 0,#ffe3f1 0,transparent 30%),radial-gradient(circle at 95% 10%,#e2d9ff 0,transparent 28%)}
+@media(prefers-color-scheme:dark){body{background-image:none}}
+header{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;border-radius:0 0 22px 22px;box-shadow:0 6px 18px #7c4dff44}
+.pet{font-size:42px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+header h1{margin:0;font-size:19px;line-height:1.1}
+header small{opacity:.9}
+.xp{flex:1}
+.bar{height:12px;background:#ffffff40;border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffe066,#ffb703);border-radius:8px;transition:width .5s}
+.pills{display:flex;gap:6px;font-size:13px;margin-top:4px}
+.pills span{background:#ffffff30;border-radius:12px;padding:1px 8px}
+nav{display:flex;gap:6px;padding:12px;overflow-x:auto;max-width:720px;margin:0 auto}
+nav button{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:20px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:4px 14px 80px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 3px 0 var(--line)}
+h2{margin:0 0 8px;font-size:18px}
+textarea,input,select{width:100%;font:inherit;padding:11px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 12px;font:inherit;cursor:pointer}
+.chip.on{background:var(--pri2);border-color:var(--pri2);color:#fff;font-weight:700}
+.go{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #5a35c9}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #5a35c9}
+.ghost{background:none;border:2px solid var(--pri);color:var(--pri);border-radius:12px;padding:6px 12px;font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--pri)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,var(--card))}
+pre{background:var(--code);color:#e9e2ff;padding:12px;border-radius:12px;overflow:auto;font:13px/1.45 ui-monospace,Menlo,monospace;margin:8px 0}
+.tag{display:inline-block;font-size:12px;background:var(--line);border-radius:10px;padding:1px 9px;margin-right:4px;color:var(--mute)}
+.warn{border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card));padding:8px 12px;border-radius:10px;margin:8px 0}
+.mute{color:var(--mute);font-size:14px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{text-align:center;padding:12px;border-radius:16px;border:2px dashed var(--line);opacity:.45;filter:grayscale(1)}
+.badge.got{opacity:1;filter:none;border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.badge b{display:block;font-size:30px}
+.pop{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:var(--gold);color:#2b2140;padding:10px 18px;border-radius:20px;font-weight:700;z-index:9;animation:pop 2.4s forwards;box-shadow:0 8px 22px #0004;text-align:center}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px)}}
+.conf{position:fixed;top:-20px;font-size:24px;z-index:8;animation:fall 1.8s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+details{margin:6px 0}summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="pet" id="pet">🥚</div>
+  <div class="xp">
+    <h1>Stat Quest <small>· BUAD 312</small></h1>
+    <div class="bar"><i id="xpbar" style="width:0"></i></div>
+    <div class="pills"><span id="lvl">Lv 1</span><span id="xp">0 XP</span><span id="streak">🔥 0</span></div>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="view"></main>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const PETS=["🥚","🐣","🐥","🦉","🦊","🦄","🐉"];
+const PETNAMES=["Mystery Egg","Hatchling","Chick","Wise Owl","Clever Fox","Unicorn","Data Dragon"];
+const BADGES=[
+ ["first","🌱","First Steps","Answer your first question"],
+ ["ask5","🔎","Curious Cat","Ask 5 questions"],
+ ["str5","🔥","On Fire","5 correct in a row"],
+ ["str10","🌋","Unstoppable","10 correct in a row"],
+ ["r5","🧙","R Wizard","Open 5 R scripts"],
+ ["c20","🎯","Sharpshooter","20 correct answers"],
+ ["sec","👑","Section Master","10 correct in one section"],
+ ["lv4","🦉","Wise Owl","Reach level 4"],
+ ["lv7","🐉","Data Dragon","Reach level 7"],
+ ["note","📜","Cheat Sheet Scholar","Read 5 cheat-sheet notes"]
+];
+let S=JSON.parse(localStorage.getItem("buad312")||"null")||{xp:0,streak:0,best:0,correct:0,wrong:0,asked:0,rScripts:0,notes:0,secCorrect:{},badges:{},key:"",weak:{}};
+const save=()=>localStorage.setItem("buad312",JSON.stringify(S));
+const level=()=>Math.min(7,1+Math.floor(S.xp/100));
+function hud(){
+  const l=level();$("#pet").textContent=PETS[l-1];$("#lvl").textContent="Lv "+l+" · "+PETNAMES[l-1];
+  $("#xp").textContent=S.xp+" XP";$("#streak").textContent="🔥 "+S.streak;
+  $("#xpbar").style.width=(l>=7?100:S.xp%100)+"%";
+}
+function toast(t){const d=document.createElement("div");d.className="pop";d.innerHTML=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}
+function confetti(){const e=["🎉","✨","⭐","🍀","🎈","📈"];for(let i=0;i<22;i++){const c=document.createElement("div");c.className="conf";c.textContent=e[i%e.length];c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+function give(id){if(S.badges[id])return;S.badges[id]=1;const b=BADGES.find(x=>x[0]===id);toast(b[1]+" Badge unlocked: <b>"+b[2]+"</b>");confetti()}
+function checkBadges(){
+  if(S.correct+S.wrong>=1)give("first");if(S.asked>=5)give("ask5");if(S.streak>=5)give("str5");if(S.streak>=10)give("str10");
+  if(S.rScripts>=5)give("r5");if(S.correct>=20)give("c20");if(Object.values(S.secCorrect).some(v=>v>=10))give("sec");
+  if(level()>=4)give("lv4");if(level()>=7)give("lv7");if(S.notes>=5)give("note");
+}
+function award(ok,sec,id){
+  const before=level();
+  if(ok){S.streak++;S.best=Math.max(S.best,S.streak);S.correct++;S.secCorrect[sec]=(S.secCorrect[sec]||0)+1;
+    const gain=10+Math.min(S.streak,10)*2;S.xp+=gain;toast("✅ +"+gain+" XP");confetti();if(id!=null&&S.weak[id])delete S.weak[id]}
+  else{S.streak=0;S.wrong++;S.xp+=2;if(id!=null)S.weak[id]=1;toast("💪 +2 XP for trying")}
+  if(level()>before){toast("🎊 Level up! You hatched a <b>"+PETNAMES[level()-1]+"</b>")}
+  checkBadges();save();hud();
+}
+
+// ---------- search ----------
+const STOP=new Set("the a an of to in for and or is are what how do does i me my on with by it this that be as at from can you code write r give".split(" "));
+const tok=s=>s.toLowerCase().replace(/[^a-z0-9²\s]/g," ").split(/\s+/).filter(w=>w&&!STOP.has(w));
+const stem=w=>w.replace(/(ing|ed|es|s)$/,"");
+const INDEX=BANK.map((e,i)=>({i,q:new Set(tok(e[1]).map(stem)),k:new Set(tok(e[2]).map(stem)),b:new Set(tok(e[3]+" "+e[5]+" "+e[6]).map(stem))}));
+function search(query){
+  const qs=tok(query).map(stem);if(!qs.length)return[];
+  return INDEX.map(x=>{let s=0;for(const w of qs){if(x.k.has(w))s+=3;if(x.q.has(w))s+=2;if(x.b.has(w))s+=.7}return{i:x.i,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,5);
+}
+// ---------- MCQ builder ----------
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const short=(t,n=190)=>{t=t.replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1).replace(/\s\S*$/,"")+"…":t};
+function makeMCQ(i){
+  const e=BANK[i];const kinds=["do","watch"];if(e[5])kinds.push("write");
+  const kind=kinds[Math.random()*kinds.length|0];
+  const idx={do:3,watch:6,write:5}[kind];
+  const stem={do:"What's the right approach?",watch:"Which trap or watch-out belongs to this question?",write:"Which written answer fits best?"}[kind];
+  const pool=BANK.map((x,j)=>j).filter(j=>j!==i&&BANK[j][idx]&&BANK[j][idx]!==e[idx]);
+  const same=shuf(pool.filter(j=>BANK[j][0]===e[0])),rest=shuf(pool.filter(j=>BANK[j][0]!==e[0]));
+  const wrong=[...same,...rest].slice(0,3).map(j=>short(BANK[j][idx]));
+  const opts=shuf([short(e[idx]),...wrong]);
+  return{i,sec:e[0],q:e[1],stem,opts,ans:opts.indexOf(short(e[idx])),why:e};
+}
+function whyHtml(e){return `<div class="warn"><b>Do:</b> ${esc(e[3])}</div>`+(e[4]?`<pre>${esc(e[4])}</pre>`:"")+(e[5]?`<p><b>Write:</b> ${esc(e[5])}</p>`:"")+`<p class="mute"><b>⚠ Watch out:</b> ${esc(e[6])}</p>`}
+function mcqHtml(m,onPick){
+  const id="m"+Math.random().toString(36).slice(2);
+  setTimeout(()=>{document.querySelectorAll("#"+id+" .opt").forEach((b,k)=>b.onclick=()=>{
+    const box=$("#"+id);if(box.dataset.done)return;box.dataset.done=1;
+    const ok=k===m.ans;b.classList.add(ok?"right":"wrong");box.querySelectorAll(".opt")[m.ans].classList.add("right");
+    box.querySelector(".why").innerHTML=whyHtml(m.why);award(ok,m.sec,m.i);if(onPick)onPick(ok);
+  })},0);
+  return `<div id="${id}"><span class="tag">${SECTIONS[m.sec]}</span><h2>${esc(m.q)}</h2><p class="mute">${m.stem}</p>${m.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<div class="why"></div></div>`;
+}
+// ---------- views ----------
+const TABS=[["ask","💬 Ask"],["quiz","🎮 Quiz"],["notes","📜 Cheat Sheet"],["trophy","🏆 Trophies"],["set","⚙️ Settings"]];
+let tab="ask",fmt="auto",lastAnswer=null;
+function nav(){$("#nav").innerHTML=TABS.map(t=>`<button class="${t[0]===tab?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("");$("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()})}
+function render(){nav();({ask:vAsk,quiz:vQuiz,notes:vNotes,trophy:vTrophy,set:vSet})[tab]();hud()}
+function autoFmt(q){q=q.toLowerCase();if(/\b(code|script|r\b|write the|how do i|function|ggplot|lm\(|library)/.test(q))return"r";if(/\b(which|true|multiple|choice|mcq|quiz me|test me)\b/.test(q))return"mc";return"open"}
+
+function vAsk(){
+  $("#view").innerHTML=`<div class="card"><h2>Ask me anything about BUAD 312 🧐</h2>
+  <textarea id="q" placeholder="e.g. how do I bootstrap a confidence interval? / what does a p-value mean? / interpret a dummy coefficient"></textarea>
+  <div class="chips" id="fm">${[["auto","✨ Surprise me"],["mc","🔘 Multiple choice"],["r","🧪 R script"],["open","✍️ Open answer"]].map(f=>`<button class="chip ${fmt===f[0]?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>
+  <button class="go" id="go">Ask! 🚀</button> ${S.key?`<button class="ghost" id="ai">🤖 Ask Claude instead</button>`:""}</div><div id="out"></div>`;
+  $("#fm").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{fmt=c.dataset.f;vAsk();if(lastAnswer)$("#q").value=lastAnswer.q;if(lastAnswer)answer(lastAnswer.q)});
+  $("#go").onclick=()=>answer($("#q").value);
+  if($("#ai"))$("#ai").onclick=()=>askClaude($("#q").value);
+  $("#q").onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))answer($("#q").value)};
+}
+function answer(q){
+  q=q.trim();if(!q)return;lastAnswer={q};S.asked++;
+  const hits=search(q),out=$("#out");const f=fmt==="auto"?autoFmt(q):fmt;
+  if(!hits.length||hits[0].s<2){save();checkBadges();hud();out.innerHTML=`<div class="card"><h2>🤔 Hmm, that's not in my notes</h2><p>I couldn't match that to your BUAD 312 materials. Try different keywords (e.g. <i>bootstrap, p-value, interaction, residual, facet, confound</i>)${S.key?", or tap <b>Ask Claude instead</b>":", or add a Claude API key in ⚙️ Settings so I can answer anything"}.</p></div>`;return}
+  const e=BANK[hits[0].i];let body="";
+  if(f==="mc"){const m=makeMCQ(hits[0].i);body=`<p class="mute">Pick the best answer to earn XP 🎯</p>`+mcqHtml(m,()=>{})}
+  else if(f==="r"){
+    if(e[4]){S.rScripts++;body=`<span class="tag">${SECTIONS[e[0]]}</span><h2>🧪 R script</h2><p class="mute">${esc(e[1])}</p><pre id="rc">${esc(e[4])}</pre><button class="ghost" onclick="navigator.clipboard.writeText($('#rc').textContent);toast('📋 Copied!')">Copy code</button><p><b>How it works:</b> ${esc(e[3])}</p><p class="mute">⚠ ${esc(e[6])}</p>`}
+    else body=`<span class="tag">${SECTIONS[e[0]]}</span><h2>No code for this one</h2><p>This question is a written-answer type, so here's the open answer:</p>`+whyHtml(e);
+    S.xp+=3;
+  }else{S.xp+=3;body=`<span class="tag">${SECTIONS[e[0]]}</span><h2>✍️ ${esc(e[1])}</h2>`+whyHtml(e)}
+  const rel=hits.slice(1).map(h=>`<button class="chip" data-r="${h.i}">${esc(short(BANK[h.i][1],70))}</button>`).join("");
+  out.innerHTML=`<div class="card">${body}</div>`+(rel?`<div class="card"><b>Related quests</b><div class="chips">${rel}</div></div>`:"");
+  out.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{$("#q").value=BANK[b.dataset.r][1];answer(BANK[b.dataset.r][1])});
+  checkBadges();save();hud();
+}
+async function askClaude(q){
+  q=q.trim();if(!q)return;const out=$("#out");out.innerHTML=`<div class="card">🤖 Thinking…</div>`;
+  const f=fmt==="auto"?autoFmt(q):fmt;
+  const fmtTxt={mc:"Answer as ONE multiple-choice question with 4 options (A-D), then reveal the correct letter and a short explanation.",r:"Answer with a tidy R script (tidyverse/infer/ggplot2 style used in the course) in a code block plus a 2-line explanation.",open:"Answer in 2-5 plain sentences, using the course's interpretation-sentence style."}[f];
+  const ctx=BANK.map(e=>`Q:${e[1]}\nDo:${e[3]}\n${e[4]}\nWrite:${e[5]}\nWatch:${e[6]}`).join("\n\n")+"\n\n"+NOTES.map(n=>n[0]+": "+n[1]).join("\n");
+  try{
+    const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":S.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:1200,system:"You are a friendly study buddy for USC BUAD 312 (Data Science & Statistics for Business, R, tidyverse, infer, ggplot2, regression, bootstrap, hypothesis tests). Ground answers in the student's notes below; if the question goes beyond them, say so briefly and answer from general statistics. "+fmtTxt+"\n\nNOTES:\n"+ctx,messages:[{role:"user",content:q}]})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);
+    const t=j.content.map(c=>c.text||"").join("");S.asked++;S.xp+=5;save();checkBadges();hud();
+    out.innerHTML=`<div class="card"><span class="tag">🤖 Claude</span>`+esc(t).replace(/```(?:r|R)?\n?([\s\S]*?)```/g,"<pre>$1</pre>").replace(/\n/g,"<br>").replace(/<pre>([\s\S]*?)<\/pre>/g,m=>m.replace(/<br>/g,"\n"))+`</div>`;
+  }catch(err){out.innerHTML=`<div class="card"><h2>😵 Claude couldn't answer</h2><p class="mute">${esc(err.message)}</p></div>`}
+}
+
+let qSec="all",qCur=null;
+function vQuiz(){
+  $("#view").innerHTML=`<div class="card"><h2>Quest mode 🎮</h2><div class="chips" id="sc">${[["all","🌈 All"],["weak","🩹 My weak spots ("+Object.keys(S.weak).length+")"],...Object.entries(SECTIONS).map(([k,v])=>[k,v])].map(s=>`<button class="chip ${qSec===s[0]?"on":""}" data-s="${s[0]}">${s[1]}</button>`).join("")}</div></div><div class="card" id="qcard"></div>`;
+  $("#sc").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{qSec=c.dataset.s;vQuiz()});
+  nextQ();
+}
+function nextQ(){
+  let ids=BANK.map((e,i)=>i);
+  if(qSec==="weak")ids=ids.filter(i=>S.weak[i]);else if(qSec!=="all")ids=ids.filter(i=>BANK[i][0]===qSec);
+  const c=$("#qcard");if(!ids.length){c.innerHTML=`<h2>🎉 No weak spots!</h2><p>Nothing missed yet. Try another section.</p>`;return}
+  const i=ids[Math.random()*ids.length|0];
+  c.innerHTML=mcqHtml(makeMCQ(i),()=>{c.insertAdjacentHTML("beforeend",`<button class="go" id="nx" style="margin-top:10px">Next quest ➜</button>`);$("#nx").onclick=nextQ;hud()});
+}
+function vNotes(){
+  $("#view").innerHTML=`<div class="card"><h2>Cheat sheet 📜</h2><p class="mute">Tap to open a section (earns badge progress). Or search the answer bank:</p><input id="ns" placeholder="Ctrl-F style search, e.g. interaction"></div><div id="nl"></div>`;
+  const list=(f)=>{f=f.toLowerCase();$("#nl").innerHTML=(f?"":NOTES.map((n,k)=>`<div class="card"><details data-n="${k}"><summary>${n[0]}</summary><p>${esc(n[1])}</p></details></div>`).join(""))+BANK.map((e,i)=>({e,i})).filter(x=>!f||(x.e[1]+x.e[2]+x.e[3]+x.e[5]+x.e[6]).toLowerCase().includes(f)).map(x=>`<div class="card"><details><summary>${esc(x.e[1])}</summary>${whyHtml(x.e)}</details></div>`).join("");
+    $("#nl").querySelectorAll("[data-n]").forEach(d=>d.ontoggle=()=>{if(d.open&&!d.dataset.c){d.dataset.c=1;S.notes++;S.xp+=2;save();checkBadges();hud()}})};
+  $("#ns").oninput=e=>list(e.target.value);list("");
+}
+function vTrophy(){
+  const t=S.correct+S.wrong;
+  $("#view").innerHTML=`<div class="card"><h2>Your stats 📊</h2><p>Pet: <b>${PETS[level()-1]} ${PETNAMES[level()-1]}</b> · ${S.xp} XP<br>Questions asked: ${S.asked} · Quiz accuracy: ${t?Math.round(100*S.correct/t):0}% (${S.correct}/${t})<br>Streak: ${S.streak} · Best streak: ${S.best}</p></div>
+  <div class="card"><h2>Badges</h2><div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b[0]]?"got":""}"><b>${b[1]}</b>${b[2]}<div class="mute">${b[3]}</div></div>`).join("")}</div></div>`;
+}
+function vSet(){
+  $("#view").innerHTML=`<div class="card"><h2>Claude API key (optional) 🤖</h2><p class="mute">Without a key, answers come from your imported BUAD 312 cheat sheet and answer bank (${BANK.length} questions). With a key, tap “Ask Claude instead” for any question, grounded in those notes. The key stays in this browser only.</p><input id="k" type="password" placeholder="sk-ant-…" value="${esc(S.key)}"><br><br><button class="go" id="sk">Save key</button></div>
+  <div class="card"><h2>Add more course material 📥</h2><p class="mute">The bank lives in <code>buad312/data.js</code>. Send me more Brightspace PDFs (slides, quizzes, R scripts) and I'll add them in the same format.</p></div>
+  <div class="card"><h2>Reset progress</h2><button class="ghost" id="rs">Reset XP & badges</button></div>`;
+  $("#sk").onclick=()=>{S.key=$("#k").value.trim();save();toast("🔑 Saved")};
+  $("#rs").onclick=()=>{if(confirm("Reset everything?")){const k=S.key;S={xp:0,streak:0,best:0,correct:0,wrong:0,asked:0,rScripts:0,notes:0,secCorrect:{},badges:{},key:k,weak:{}};save();render()}};
+}
+render();
+</script>
+</body>
+</html>
