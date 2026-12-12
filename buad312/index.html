@@ -61,6 +61,7 @@ code{background:#f1f3f4;padding:1px 5px;border-radius:3px;font:10pt "Roboto Mono
 @keyframes snack{0%{opacity:0;transform:translateY(12px)}10%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
 details{margin:4px 0;border-bottom:1px solid #f1f3f4;padding:4px 0}summary{cursor:pointer;font:500 11pt Arial}
 footer{display:none}
+#pet,.pills,.pop{display:none!important}
 </style>
 </head>
 <body>
@@ -158,19 +159,16 @@ function mcqHtml(m,onPick){
   return `<div id="${id}"><span class="tag">${SECTIONS[m.sec]}</span><h2>${esc(m.q)}</h2><p class="mute">${m.stem}</p>${m.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<div class="why"></div></div>`;
 }
 // ---------- views ----------
-const TABS=[["ask","Ask"],["quiz","Quiz"],["notes","Cheat sheet"],["trophy","Trophies"],["set","Settings"]];
+const TABS=[["ask","Ask"],["notes","Cheat sheet"],["set","Settings"]];
 let tab="ask",fmt="auto",lastAnswer=null;
 function nav(){$("#nav").innerHTML=TABS.map(t=>`<button class="${t[0]===tab?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("");$("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()})}
 function render(){nav();({ask:vAsk,quiz:vQuiz,notes:vNotes,trophy:vTrophy,set:vSet})[tab]();hud()}
 function autoFmt(q){q=q.toLowerCase();if(/\b(code|script|r\b|write the|how do i|function|ggplot|lm\(|library)/.test(q))return"r";if(/\b(which|true|multiple|choice|mcq|quiz me|test me)\b/.test(q))return"mc";return"open"}
 
 function vAsk(){
-  $("#view").innerHTML=`<div class="card"><h2>Ask me anything about BUAD 312 🧐</h2>
-  <textarea id="q" placeholder="e.g. how do I bootstrap a confidence interval? / what does a p-value mean? / interpret a dummy coefficient"></textarea>
-  <div class="chips" id="fm">${[["auto","✨ Surprise me"],["mc","🔘 Multiple choice"],["r","🧪 R script"],["open","✍️ Open answer"]].map(f=>`<button class="chip ${fmt===f[0]?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>
-  ${S.key?`<button class="go" id="ai">Ask Claude</button> <button class="ghost" id="go">Search my notes</button> <button class="ghost" id="nc">New chat</button>`:`<button class="go" id="go">Search my notes</button>`}</div><div id="out"></div>`;
-  $("#fm").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{fmt=c.dataset.f;vAsk()});
-  $("#go").onclick=()=>answer($("#q").value);
+  $("#view").innerHTML=`<div class="card"><h2>BUAD 312 Study Guide</h2>
+  <textarea id="q" placeholder=""></textarea>
+  ${S.key?`<button class="go" id="ai">Ask</button> <button class="ghost" id="nc">New chat</button>`:`<p class="mute">Add your API key in Settings to chat. Until then, press Enter to look up your notes.</p>`}</div><div id="out"></div>`;
   if($("#ai"))$("#ai").onclick=()=>askClaude($("#q").value);
   if($("#nc"))$("#nc").onclick=()=>{chat=[];renderChat()};
   $("#q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();S.key?askClaude($("#q").value):answer($("#q").value)}};
