@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  *{box-sizing:border-box}
+  body{font:13px/1.45 system-ui,sans-serif;margin:0;display:flex;flex-direction:column;height:100vh;color:#222}
+  #log{flex:1;overflow:auto;padding:10px}
+  .msg{margin:0 0 10px;padding:8px 10px;border-radius:10px;white-space:pre-wrap;word-wrap:break-word}
+  .user{background:#e8f0fe;margin-left:24px}
+  .assistant{background:#f5f1ea;margin-right:12px}
+  .err{background:#fce8e6;color:#a50e0e}
+  .actions{margin-top:6px;display:flex;gap:6px}
+  button{font:inherit;border:1px solid #ccc;background:#fff;border-radius:6px;padding:3px 8px;cursor:pointer}
+  button:hover{background:#f0f0f0}
+  #bar{padding:8px;border-top:1px solid #ddd}
+  #scope{width:100%;margin-bottom:6px;padding:4px}
+  #row{display:flex;gap:6px}
+  textarea{flex:1;resize:none;font:inherit;padding:6px;border:1px solid #ccc;border-radius:6px}
+  #send{background:#c15f3c;color:#fff;border:0;padding:0 14px}
+  #send:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<div id="log"><div class="msg assistant">Hi! Pick what I can see below, then ask me anything — summarize, rewrite, brainstorm, fix tone.</div></div>
+<div id="bar">
+  <select id="scope">
+    <option value="selection">Context: my selected text</option>
+    <option value="document">Context: whole document</option>
+    <option value="none">Context: none</option>
+  </select>
+  <div id="row">
+    <textarea id="input" rows="2" placeholder="Ask Claude… (Enter to send)"></textarea>
+    <button id="send">Send</button>
+  </div>
+</div>
+<script>
+var history = [];
+var log = document.getElementById('log'), input = document.getElementById('input'), send = document.getElementById('send');
+
+function add(cls, text){
+  var d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+function addActions(div, text){
+  var a = document.createElement('div'); a.className = 'actions';
+  [['Insert at cursor','insertAtCursor'],['Replace selection','replaceSelection']].forEach(function(p){
+    var b = document.createElement('button'); b.textContent = p[0];
+    b.onclick = function(){ google.script.run.withFailureHandler(function(e){add('err',e.message)})[p[1]](text); };
+    a.appendChild(b);
+  });
+  var c = document.createElement('button'); c.textContent = 'Copy';
+  c.onclick = function(){ navigator.clipboard && navigator.clipboard.writeText(text); };
+  a.appendChild(c);
+  div.appendChild(a);
+}
+function go(){
+  var q = input.value.trim(); if(!q || send.disabled) return;
+  input.value = ''; add('user', q); history.push({role:'user', content:q});
+  send.disabled = true;
+  var wait = add('assistant', '…');
+  google.script.run
+    .withSuccessHandler(function(reply){
+      wait.textContent = reply; history.push({role:'assistant', content:reply});
+      addActions(wait, reply); send.disabled = false;
+    })
+    .withFailureHandler(function(e){
+      wait.className = 'msg err'; wait.textContent = e.message; history.pop(); send.disabled = false;
+    })
+    .chat(history, document.getElementById('scope').value);
+}
+send.onclick = go;
+input.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); go(); }});
+</script>
+</body>
+</html>
