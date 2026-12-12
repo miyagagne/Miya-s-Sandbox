@@ -3,74 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7c4dff">
+<meta name="theme-color" content="#f9fbfd">
 <title>Stat Quest · BUAD 312</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=swap">
 <style>
-:root{--bg:#fff7ec;--card:#fff;--ink:#2b2140;--mute:#7a6f92;--line:#eadff5;--pri:#7c4dff;--pri2:#ff6fb5;--ok:#1fb37a;--bad:#ef5b6b;--gold:#ffb703;--code:#241b3a}
-@media(prefers-color-scheme:dark){:root{--bg:#1a1330;--card:#271d45;--ink:#f3eeff;--mute:#a99cc9;--line:#3a2e60;--code:#120c24}}
+:root{--bg:#f9fbfd;--tool:#edf2fa;--ink:#1f1f1f;--mute:#5f6368;--line:#dadce0;--blue:#1a73e8;--sel:#d3e3fd}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif;background-image:radial-gradient(circle at 10% 0,#ffe3f1 0,transparent 30%),radial-gradient(circle at 95% 10%,#e2d9ff 0,transparent 28%)}
-@media(prefers-color-scheme:dark){body{background-image:none}}
-header{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;border-radius:0 0 22px 22px;box-shadow:0 6px 18px #7c4dff44}
-.pet{font-size:42px;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
-header h1{margin:0;font-size:19px;line-height:1.1}
-header small{opacity:.9}
-.xp{flex:1}
-.bar{height:12px;background:#ffffff40;border-radius:8px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffe066,#ffb703);border-radius:8px;transition:width .5s}
-.pills{display:flex;gap:6px;font-size:13px;margin-top:4px}
-.pills span{background:#ffffff30;border-radius:12px;padding:1px 8px}
-nav{display:flex;gap:6px;padding:12px;overflow-x:auto;max-width:720px;margin:0 auto}
-nav button{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:20px;font:inherit;cursor:pointer;white-space:nowrap}
-nav button.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
-main{max-width:720px;margin:0 auto;padding:4px 14px 80px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 3px 0 var(--line)}
-h2{margin:0 0 8px;font-size:18px}
-textarea,input,select{width:100%;font:inherit;padding:11px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-textarea{min-height:76px;resize:vertical}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 12px;font:inherit;cursor:pointer}
-.chip.on{background:var(--pri2);border-color:var(--pri2);color:#fff;font-weight:700}
-.go{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #5a35c9}
-.go:active{transform:translateY(3px);box-shadow:0 1px 0 #5a35c9}
-.ghost{background:none;border:2px solid var(--pri);color:var(--pri);border-radius:12px;padding:6px 12px;font:inherit;cursor:pointer}
-.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.opt:hover{border-color:var(--pri)}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
-.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,var(--card))}
-pre{background:var(--code);color:#e9e2ff;padding:12px;border-radius:12px;overflow:auto;font:13px/1.45 ui-monospace,Menlo,monospace;margin:8px 0}
-.tag{display:inline-block;font-size:12px;background:var(--line);border-radius:10px;padding:1px 9px;margin-right:4px;color:var(--mute)}
-.warn{border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card));padding:8px 12px;border-radius:10px;margin:8px 0}
-.mute{color:var(--mute);font-size:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:11pt/1.5 Arial,Helvetica,sans-serif;min-height:100vh}
+#sky,.spark,.conf{display:none!important}
+header{position:sticky;top:0;z-index:20;background:var(--bg)}
+.top{display:flex;align-items:center;gap:10px;padding:8px 16px 0}
+.doc{flex:none;width:28px;height:38px}.tt{flex:1;min-width:0}
+.title{font:400 18px/24px Roboto,Arial,sans-serif;padding:0 6px;border-radius:4px;display:inline-block}
+.menu{display:flex;gap:2px;overflow-x:auto;white-space:nowrap}
+.menu button{font:400 13px/1 Roboto,Arial,sans-serif;color:var(--ink);background:none;border:0;border-radius:4px;padding:6px 8px;cursor:pointer;height:28px}
+.menu button:hover{background:#e8eaed}.menu button.on{background:var(--sel);font-weight:500}
+#pet{flex:none;width:36px;height:36px;border-radius:50%;background:#fff3c4;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+#pet svg{width:118%;height:auto;margin-bottom:-3px}
+#pet.hop{animation:hopd .5s}@keyframes hopd{40%{transform:scale(1.18)}}
+.tool{margin:6px 12px 8px;background:var(--tool);border-radius:24px;padding:4px 12px;display:flex;align-items:center;gap:4px;overflow-x:auto;white-space:nowrap;min-height:40px;font:400 13px Roboto,Arial,sans-serif;color:#444746}
+.tool .ic{width:28px;height:28px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.tool .sep{width:1px;height:20px;background:#c4c7c5;margin:0 6px;flex:none}.tool .dd{padding:4px 8px;flex:none}.tool .sp{flex:1}
+.pills{display:flex;gap:10px;align-items:center;flex:none}
+.pills span{font:500 12px Roboto,Arial,sans-serif;background:#fff;border:1px solid var(--line);border-radius:12px;padding:2px 10px}
+.trough{width:70px;height:6px;background:#c7d7f2;border-radius:3px;overflow:hidden;flex:none}.trough i{display:block;height:100%;background:var(--blue);transition:width .5s}
+main{max-width:816px;margin:14px auto 60px;background:#fff;box-shadow:0 0 0 1px #c7c7c7,0 1px 3px 1px rgba(60,64,67,.15);padding:48px 64px 64px;min-height:70vh}
+@media(max-width:860px){main{margin:8px 8px 40px;padding:24px 20px 40px}}
+.card{margin:0 0 30px}.card+.card{border-top:1px solid var(--line);padding-top:22px}
+h2{font:400 16pt/1.3 Arial,sans-serif;color:#000;margin:0 0 8px}
+p{margin:6px 0}.mute{color:var(--mute);font-size:10pt}
+textarea,input,select{width:100%;font:11pt Arial,sans-serif;padding:10px 12px;border:1px solid #747775;border-radius:4px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}textarea:focus,input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{font:500 13px Roboto,Arial,sans-serif;color:#444746;background:#fff;border:1px solid #747775;border-radius:8px;padding:6px 14px;cursor:pointer}
+.chip:hover{background:#f0f4f9}.chip.on{background:var(--sel);border-color:var(--sel);color:#001d35}
+.go{font:500 14px Roboto,Arial,sans-serif;color:#fff;background:var(--blue);border:0;border-radius:20px;height:40px;padding:0 24px;cursor:pointer}
+.go:hover{background:#1b66c9}.go:disabled{opacity:.6}
+.ghost{font:500 14px Roboto,Arial,sans-serif;color:var(--blue);background:#fff;border:1px solid #747775;border-radius:20px;height:36px;padding:0 18px;cursor:pointer}
+.ghost:hover{background:#f0f4f9}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--ink);font:11pt Arial,sans-serif;cursor:pointer}
+.opt:hover{background:#f0f4f9;border-color:#747775}
+.opt.right{background:#ceead6;border-color:#81c995;color:#0d652d}.opt.wrong{background:#fad2cf;border-color:#f28b82;color:#a50e0e}
+pre{background:#f8f9fa;padding:12px 16px;border-radius:4px;border:1px solid var(--line);overflow:auto;font:10pt/1.5 "Roboto Mono",Consolas,monospace;margin:10px 0}
+code{background:#f1f3f4;padding:1px 5px;border-radius:3px;font:10pt "Roboto Mono",Consolas,monospace}pre code{background:none;padding:0}
+.tag{display:inline-block;font:500 11px Roboto,Arial,sans-serif;background:#e8f0fe;color:#1967d2;border-radius:10px;padding:2px 10px;margin-bottom:6px}
+.warn{background:#fff8c5;border-left:4px solid #f9ab00;padding:8px 12px;margin:10px 0}
+.msg{margin:14px 0}.msg.u{background:#f1f3f4;border-radius:8px;padding:8px 14px;margin-left:auto;max-width:85%;width:fit-content}
+.msg.a{border-left:3px solid var(--blue);padding-left:14px}.msg .who{font:500 11px Roboto,Arial,sans-serif;color:var(--mute);margin-bottom:2px}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.badge{text-align:center;padding:12px;border-radius:16px;border:2px dashed var(--line);opacity:.45;filter:grayscale(1)}
-.badge.got{opacity:1;filter:none;border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}
-.badge b{display:block;font-size:30px}
-.pop{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:var(--gold);color:#2b2140;padding:10px 18px;border-radius:20px;font-weight:700;z-index:9;animation:pop 2.4s forwards;box-shadow:0 8px 22px #0004;text-align:center}
-@keyframes pop{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}12%{opacity:1;transform:translate(-50%,0) scale(1.08)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px)}}
-.conf{position:fixed;top:-20px;font-size:24px;z-index:8;animation:fall 1.8s linear forwards;pointer-events:none}
-@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
-details{margin:6px 0}summary{cursor:pointer;font-weight:700}
+.badge{text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:8px;opacity:.5;filter:grayscale(1);font:500 14px Roboto,Arial,sans-serif}
+.badge b{display:block;font-size:30px;font-weight:400}.badge .mute{font:400 12px Roboto,Arial,sans-serif;line-height:1.3}
+.badge.got{opacity:1;filter:none;background:#fef7e0;border-color:#fdd663}
+.pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px}
+.pc{text-align:center;font:500 13px Roboto,Arial,sans-serif;padding:4px;border-radius:8px}.pc svg{width:100%;height:auto;display:block}
+.pc.lock svg{filter:brightness(0) opacity(.2)}.pc.cur{background:var(--sel)}
+.pop{position:fixed;left:16px;bottom:20px;z-index:50;background:#2b2b2b;color:#fff;font:400 14px Roboto,Arial,sans-serif;padding:12px 20px;border-radius:4px;box-shadow:0 3px 5px -1px #0003,0 6px 10px #00000024;animation:snack 2.6s forwards;max-width:90vw}
+@keyframes snack{0%{opacity:0;transform:translateY(12px)}10%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
+details{margin:4px 0;border-bottom:1px solid #f1f3f4;padding:4px 0}summary{cursor:pointer;font:500 11pt Arial}
+footer{display:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="petdefs"></svg>
 <header>
-  <div class="pet" id="pet">🥚</div>
-  <div class="xp">
-    <h1>Stat Quest <small>· BUAD 312</small></h1>
-    <div class="bar"><i id="xpbar" style="width:0"></i></div>
-    <div class="pills"><span id="lvl">Lv 1</span><span id="xp">0 XP</span><span id="streak">🔥 0</span></div>
-  </div>
+ <div class="top">
+  <svg class="doc" viewBox="0 0 28 38"><path d="M2 0h16l10 10v26a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#4285f4"/><path d="M18 0l10 10H20a2 2 0 0 1-2-2z" fill="#a1c2fa"/><path d="M6 18h16v2H6zm0 5h16v2H6zm0 5h10v2H6z" fill="#fff"/></svg>
+  <div class="tt"><div class="title">BUAD 312 Study Guide</div><div class="menu" id="nav"></div></div>
+  <div id="pet"></div>
+ </div>
+ <div class="tool">
+  <span class="ic">↶</span><span class="ic">↷</span><span class="ic">⎙</span><span class="dd">100%</span><span class="sep"></span>
+  <span class="dd">Normal text</span><span class="sep"></span><span class="dd">Arial</span><span class="sep"></span>
+  <span class="ic"><b>B</b></span><span class="ic"><i>I</i></span><span class="ic"><u>U</u></span>
+  <span class="sp"></span>
+  <div class="pills"><span id="lvl">Lv 1</span><span id="xp">0 XP</span><span id="streak">🔥 0</span><div class="trough"><i id="xpbar" style="width:0"></i></div></div>
+ </div>
 </header>
-<nav id="nav"></nav>
 <main id="view"></main>
 <script src="data.js"></script>
+<script src="pets.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const PETS=["🥚","🐣","🐥","🦉","🦊","🦄","🐉"];
-const PETNAMES=["Mystery Egg","Hatchling","Chick","Wise Owl","Clever Fox","Unicorn","Data Dragon"];
+$("#petdefs").innerHTML=PETDEFS;
+const PETNAMES=PETS.map(p=>p.name+" the "+p.breed);
 const BADGES=[
  ["first","🌱","First Steps","Answer your first question"],
  ["ask5","🔎","Curious Cat","Ask 5 questions"],
@@ -87,12 +103,12 @@ let S=JSON.parse(localStorage.getItem("buad312")||"null")||{xp:0,streak:0,best:0
 const save=()=>localStorage.setItem("buad312",JSON.stringify(S));
 const level=()=>Math.min(7,1+Math.floor(S.xp/100));
 function hud(){
-  const l=level();$("#pet").textContent=PETS[l-1];$("#lvl").textContent="Lv "+l+" · "+PETNAMES[l-1];
+  const l=level();if($("#pet").dataset.l!=l){$("#pet").innerHTML=PETS[l-1].svg;$("#pet").dataset.l=l}$("#lvl").textContent="Lv "+l+" · "+PETS[l-1].name;
   $("#xp").textContent=S.xp+" XP";$("#streak").textContent="🔥 "+S.streak;
   $("#xpbar").style.width=(l>=7?100:S.xp%100)+"%";
 }
 function toast(t){const d=document.createElement("div");d.className="pop";d.innerHTML=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}
-function confetti(){const e=["🎉","✨","⭐","🍀","🎈","📈"];for(let i=0;i<22;i++){const c=document.createElement("div");c.className="conf";c.textContent=e[i%e.length];c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+function confetti(){return;const e=[];for(let i=0;i<22;i++){const c=document.createElement("div");c.className="conf";c.textContent=e[i%e.length];c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
 function give(id){if(S.badges[id])return;S.badges[id]=1;const b=BADGES.find(x=>x[0]===id);toast(b[1]+" Badge unlocked: <b>"+b[2]+"</b>");confetti()}
 function checkBadges(){
   if(S.correct+S.wrong>=1)give("first");if(S.asked>=5)give("ask5");if(S.streak>=5)give("str5");if(S.streak>=10)give("str10");
@@ -142,7 +158,7 @@ function mcqHtml(m,onPick){
   return `<div id="${id}"><span class="tag">${SECTIONS[m.sec]}</span><h2>${esc(m.q)}</h2><p class="mute">${m.stem}</p>${m.opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<div class="why"></div></div>`;
 }
 // ---------- views ----------
-const TABS=[["ask","💬 Ask"],["quiz","🎮 Quiz"],["notes","📜 Cheat Sheet"],["trophy","🏆 Trophies"],["set","⚙️ Settings"]];
+const TABS=[["ask","Ask"],["quiz","Quiz"],["notes","Cheat sheet"],["trophy","Trophies"],["set","Settings"]];
 let tab="ask",fmt="auto",lastAnswer=null;
 function nav(){$("#nav").innerHTML=TABS.map(t=>`<button class="${t[0]===tab?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("");$("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()})}
 function render(){nav();({ask:vAsk,quiz:vQuiz,notes:vNotes,trophy:vTrophy,set:vSet})[tab]();hud()}
@@ -152,11 +168,13 @@ function vAsk(){
   $("#view").innerHTML=`<div class="card"><h2>Ask me anything about BUAD 312 🧐</h2>
   <textarea id="q" placeholder="e.g. how do I bootstrap a confidence interval? / what does a p-value mean? / interpret a dummy coefficient"></textarea>
   <div class="chips" id="fm">${[["auto","✨ Surprise me"],["mc","🔘 Multiple choice"],["r","🧪 R script"],["open","✍️ Open answer"]].map(f=>`<button class="chip ${fmt===f[0]?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>
-  <button class="go" id="go">Ask! 🚀</button> ${S.key?`<button class="ghost" id="ai">🤖 Ask Claude instead</button>`:""}</div><div id="out"></div>`;
-  $("#fm").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{fmt=c.dataset.f;vAsk();if(lastAnswer)$("#q").value=lastAnswer.q;if(lastAnswer)answer(lastAnswer.q)});
+  ${S.key?`<button class="go" id="ai">Ask Claude</button> <button class="ghost" id="go">Search my notes</button> <button class="ghost" id="nc">New chat</button>`:`<button class="go" id="go">Search my notes</button>`}</div><div id="out"></div>`;
+  $("#fm").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{fmt=c.dataset.f;vAsk()});
   $("#go").onclick=()=>answer($("#q").value);
   if($("#ai"))$("#ai").onclick=()=>askClaude($("#q").value);
-  $("#q").onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))answer($("#q").value)};
+  if($("#nc"))$("#nc").onclick=()=>{chat=[];renderChat()};
+  $("#q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();S.key?askClaude($("#q").value):answer($("#q").value)}};
+  if(chat.length)renderChat();
 }
 function answer(q){
   q=q.trim();if(!q)return;lastAnswer={q};S.asked++;
@@ -174,18 +192,24 @@ function answer(q){
   out.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{$("#q").value=BANK[b.dataset.r][1];answer(BANK[b.dataset.r][1])});
   checkBadges();save();hud();
 }
+let chat=[];
+const md=t=>esc(t).replace(/```(?:\w+)?\n?([\s\S]*?)```/g,(m,c)=>"<pre><code>"+c.replace(/\n$/,"")+"</code></pre>").replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").split(/(<pre>[\s\S]*?<\/pre>)/).map(p=>p.startsWith("<pre>")?p:p.replace(/\n/g,"<br>")).join("");
+function renderChat(busy){
+  const out=$("#out");if(!out)return;
+  out.innerHTML=chat.map(m=>m.role==="user"?`<div class="msg u">${esc(m.content)}</div>`:`<div class="msg a"><div class="who">Claude</div>${md(m.content)}</div>`).join("")+(busy?`<div class="msg a mute">Thinking…</div>`:"");
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
 async function askClaude(q){
-  q=q.trim();if(!q)return;const out=$("#out");out.innerHTML=`<div class="card">🤖 Thinking…</div>`;
-  const f=fmt==="auto"?autoFmt(q):fmt;
-  const fmtTxt={mc:"Answer as ONE multiple-choice question with 4 options (A-D), then reveal the correct letter and a short explanation.",r:"Answer with a tidy R script (tidyverse/infer/ggplot2 style used in the course) in a code block plus a 2-line explanation.",open:"Answer in 2-5 plain sentences, using the course's interpretation-sentence style."}[f];
+  q=q.trim();if(!q||!S.key)return;
+  const f=fmt==="auto"?"":{mc:" (Answer as a multiple-choice question with options A-D, then reveal the answer with a short explanation.)",r:" (Answer with a tidy R script in the course's tidyverse/infer/ggplot2 style plus a short explanation.)",open:" (Answer in a few plain sentences using the course's interpretation-sentence style.)"}[fmt];
+  chat.push({role:"user",content:q+f});$("#q").value="";renderChat(true);
   const ctx=BANK.map(e=>`Q:${e[1]}\nDo:${e[3]}\n${e[4]}\nWrite:${e[5]}\nWatch:${e[6]}`).join("\n\n")+"\n\n"+NOTES.map(n=>n[0]+": "+n[1]).join("\n");
   try{
     const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":S.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-      body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:1200,system:"You are a friendly study buddy for USC BUAD 312 (Data Science & Statistics for Business, R, tidyverse, infer, ggplot2, regression, bootstrap, hypothesis tests). Ground answers in the student's notes below; if the question goes beyond them, say so briefly and answer from general statistics. "+fmtTxt+"\n\nNOTES:\n"+ctx,messages:[{role:"user",content:q}]})});
+      body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:1500,system:"You are Claude, acting as a friendly study assistant for USC BUAD 312 (Data Science & Statistics for Business: R, tidyverse, infer, ggplot2, regression, bootstrap, hypothesis tests). Have a natural back-and-forth conversation. Ground answers in the student's notes below; if a question goes beyond them, say so briefly and answer from general statistics. Be concise and use code blocks for R.\n\nNOTES:\n"+ctx,messages:chat})});
     const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);
-    const t=j.content.map(c=>c.text||"").join("");S.asked++;S.xp+=5;save();checkBadges();hud();
-    out.innerHTML=`<div class="card"><span class="tag">🤖 Claude</span>`+esc(t).replace(/```(?:r|R)?\n?([\s\S]*?)```/g,"<pre>$1</pre>").replace(/\n/g,"<br>").replace(/<pre>([\s\S]*?)<\/pre>/g,m=>m.replace(/<br>/g,"\n"))+`</div>`;
-  }catch(err){out.innerHTML=`<div class="card"><h2>😵 Claude couldn't answer</h2><p class="mute">${esc(err.message)}</p></div>`}
+    chat.push({role:"assistant",content:j.content.map(c=>c.text||"").join("")});S.asked++;S.xp+=5;save();checkBadges();hud();renderChat();
+  }catch(err){chat.pop();renderChat();$("#q").value=q;$("#out").insertAdjacentHTML("beforeend",`<div class="warn">Claude couldn't answer: ${esc(err.message)}</div>`)}
 }
 
 let qSec="all",qCur=null;
@@ -209,11 +233,12 @@ function vNotes(){
 }
 function vTrophy(){
   const t=S.correct+S.wrong;
-  $("#view").innerHTML=`<div class="card"><h2>Your stats 📊</h2><p>Pet: <b>${PETS[level()-1]} ${PETNAMES[level()-1]}</b> · ${S.xp} XP<br>Questions asked: ${S.asked} · Quiz accuracy: ${t?Math.round(100*S.correct/t):0}% (${S.correct}/${t})<br>Streak: ${S.streak} · Best streak: ${S.best}</p></div>
+  $("#view").innerHTML=`<div class="card"><h2>Your stats 📊</h2><p>Buddy: <b>${PETNAMES[level()-1]}</b> · ${S.xp} XP<br>Questions asked: ${S.asked} · Quiz accuracy: ${t?Math.round(100*S.correct/t):0}% (${S.correct}/${t})<br>Streak: ${S.streak} · Best streak: ${S.best}</p></div>
+  <div class="card"><h2>Pet pack</h2><p class="mute">Level up to unlock a new study buddy.</p><div class="pets">${PETS.map((p,k)=>`<div class="pc ${k>=level()?"lock":""} ${k===level()-1?"cur":""}">${p.svg}${k<level()?p.name:"???"}</div>`).join("")}</div></div>
   <div class="card"><h2>Badges</h2><div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b[0]]?"got":""}"><b>${b[1]}</b>${b[2]}<div class="mute">${b[3]}</div></div>`).join("")}</div></div>`;
 }
 function vSet(){
-  $("#view").innerHTML=`<div class="card"><h2>Claude API key (optional) 🤖</h2><p class="mute">Without a key, answers come from your imported BUAD 312 cheat sheet and answer bank (${BANK.length} questions). With a key, tap “Ask Claude instead” for any question, grounded in those notes. The key stays in this browser only.</p><input id="k" type="password" placeholder="sk-ant-…" value="${esc(S.key)}"><br><br><button class="go" id="sk">Save key</button></div>
+  $("#view").innerHTML=`<div class="card"><h2>Claude API key (optional) 🤖</h2><p class="mute">Without a key, Ask searches your imported cheat sheet and answer bank (${BANK.length} questions). With a key, Ask becomes a Claude chat that remembers the conversation and uses those notes as context. The key stays in this browser only. Chat works when you open this file directly, not inside the published artifact.</p><input id="k" type="password" placeholder="sk-ant-…" value="${esc(S.key)}"><br><br><button class="go" id="sk">Save key</button></div>
   <div class="card"><h2>Add more course material 📥</h2><p class="mute">The bank lives in <code>buad312/data.js</code>. Send me more Brightspace PDFs (slides, quizzes, R scripts) and I'll add them in the same format.</p></div>
   <div class="card"><h2>Reset progress</h2><button class="ghost" id="rs">Reset XP & badges</button></div>`;
   $("#sk").onclick=()=>{S.key=$("#k").value.trim();save();toast("🔑 Saved")};
