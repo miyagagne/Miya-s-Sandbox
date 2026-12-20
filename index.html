@@ -64,6 +64,14 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.4vw,3.1re
 
 /* Hero */
 .hero{padding:150px 0 56px}
+.hero{position:relative}
+.lanterns{position:absolute;right:4%;top:360px;width:min(340px,32%);height:250px}
+.lantern{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--head);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;animation:bob 5s ease-in-out infinite;transition:transform .25s}
+.lantern i{display:block;width:44px;height:58px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 42%,#fff 0,var(--c) 42%,rgba(0,0,0,0) 72%);box-shadow:0 0 28px var(--c),0 0 70px var(--c);position:relative}
+.lantern i::before{content:"";position:absolute;left:50%;bottom:100%;height:60px;border-left:1px solid rgba(255,255,255,.3)}
+.lantern:hover{transform:scale(1.18)}
+.lantern:hover i{box-shadow:0 0 40px var(--c),0 0 110px var(--c)}
+@keyframes bob{50%{translate:0 -10px}}
 .where{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:rgba(9,17,36,.5)}
 .where b{color:var(--gold);font-weight:600}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,10.5vw,7.6rem);line-height:.98;margin:22px 0 14px;background:linear-gradient(180deg,#fff 10%,#bff8e6 45%,#f5b7ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(126,242,201,.55)) drop-shadow(0 0 60px rgba(154,134,255,.4))}
@@ -204,6 +212,8 @@ footer span{color:var(--fairy)}
 
 @media (max-width:860px){
   .journey{grid-template-columns:1fr}
+  .lanterns{position:static;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:26px;margin:0 18px 10px;justify-content:center}
+  .lantern{position:relative;left:auto!important;top:auto!important}
   .story,.vale,.build{grid-template-columns:1fr}
   .dust span.lbl{display:none}
   .hint{display:none}
@@ -221,6 +231,7 @@ footer span{color:var(--fairy)}
   .tilt{transition:none}
   .bar i::after{animation:none}
   .caret{animation:none}
+  .lantern{animation:none}
 }
 </style>
 </head>
@@ -242,7 +253,7 @@ footer span{color:var(--fairy)}
   <div class="xp" aria-hidden="true"><i id="xp"></i></div>
 </header>
 
-<div class="hint" id="hint">Move to guide the fairy. Click a firefly to catch it.</div>
+<div class="hint" id="hint">Click a lantern to explore. Click a firefly to catch it.</div>
 <div class="toast" id="toast" role="status" aria-live="polite">
   <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#ff9be6"/></linearGradient></defs><path fill="url(#tg)" d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1z"/></svg>
   <div><b id="t-title">Achievement</b><span id="t-text"></span></div>
@@ -252,11 +263,17 @@ footer span{color:var(--fairy)}
 <div class="view" id="v-home" data-view="home">
   <!-- HERO -->
   <section class="hero" id="clearing">
+  <nav class="lanterns" aria-label="Explore the forest">
+    <a class="lantern" href="#projects" style="--c:#ff9be6;left:4%;top:6%;animation-delay:-1s"><i></i>Projects</a>
+    <a class="lantern" href="#resume" style="--c:#ffd98a;left:52%;top:0;animation-delay:-3s"><i></i>Resume</a>
+    <a class="lantern" href="#building" style="--c:#7ef2c9;left:22%;top:50%;animation-delay:-2s"><i></i>Why AI</a>
+    <a class="lantern" href="#contact" style="--c:#9a86ff;left:66%;top:54%;animation-delay:-4s"><i></i>Contact</a>
+  </nav>
     <div class="wrap">
       <div class="where">Blackstone, MA <b>→</b> Los Angeles, CA</div>
       <h1>Miya Gagne</h1>
-      <div class="role" aria-live="off">Part-time stargazer, full-time <em id="role">exoplanet researcher</em><span class="caret"></span></div>
-      <p class="lede">I left a small Massachusetts town for USC with a telescope-sized curiosity and a habit of starting things. Right now I'm most excited about AI for video games and creativity: worlds that respond to you, characters that surprise you, tools that make more people makers. This forest is my small attempt at one.</p>
+      <div class="role" aria-live="off">Creative thinker, <em id="role">NASA-funded researcher</em><span class="caret"></span></div>
+      <p class="lede">I left a small Massachusetts town for USC with boundless curiosity and a habit of starting things. Right now I'm most excited about AI for video games and creativity: worlds that respond to you, characters that surprise you, tools that make more people makers. This forest is my small attempt at one.</p>
       <div class="btns">
         <a class="btn gold" href="#resume">View my resume</a>
         <a class="btn" href="#projects">See my projects</a>
@@ -280,7 +297,7 @@ footer span{color:var(--fairy)}
       <div class="story">
         <div class="panel tilt">
           <p>Hi, I'm Miya. I grew up in Blackstone, Massachusetts, a town small enough that you can actually meet the people making the decisions, and I took that as an invitation. I ran for student council and ended up as its president. I founded my school's mock trial team. I spent my summers in a state representative's office and eventually became its director of research.</p>
-          <p>At night, my attention goes a lot farther away. Through a NASA-funded research team at Bridgewater State University, I pointed a Schmidt Cassegrain telescope at distant stars, measured tiny dips in their light, and hunted for signs of exoplanets. I liked it so much that I started Space Crew EDU, a program that teaches elementary-aged kids astrophysics with hands-on activities, because I think curiosity is easiest to catch when you're small.</p>
+          <p>Research is where my creative side and my analytical side meet. Through a NASA-funded research team at Bridgewater State University, I worked on exoplanet research, and it taught me to ask unusual questions, find patterns in messy data and keep going until the picture comes into focus. I liked it so much that I started Space Crew EDU to share that curiosity with elementary-aged kids through hands-on activities, because I think imagination is easiest to catch when you're small.</p>
           <p>Then I packed up and moved across the country to Los Angeles to study Artificial Intelligence for Business at USC. Now I help students find their next step at the Career Center, shape projects as a board member at Spark SC, and make content with the creators of USC REACH. Same energy, new forest.</p>
           <p>AI has been part of my toolkit since high school. I used it to make my teams faster and better across student council, mock trial, statewide student leadership and research, and the more I saw what it could do, the more I wanted to understand it properly. That's why I chose Artificial Intelligence for Business at USC. AI can do amazing creative things, and it can do real good for people. I want to build with it for both.</p>
           <p>What pulls me most is where AI meets play. Video games are where people practice imagination at scale, and AI is changing how those worlds get built and explored. I want to work on AI for games, and on AI that helps people be more creative rather than less.</p>
@@ -296,25 +313,22 @@ footer span{color:var(--fairy)}
               <circle cx="50" cy="50" r="46" fill="url(#sg)" stroke="#ffd98a" stroke-width="2"/>
               <circle cx="50" cy="50" r="38" fill="none" stroke="#7ef2c9" stroke-width="1" stroke-dasharray="2 5"/>
               <path d="M62 24a28 28 0 1 0 14 40A23 23 0 0 1 62 24z" fill="#ffe9ae"/>
-              <path d="M33 70l26-30 5 4-24 29z" fill="#9a86ff"/>
-              <rect x="56" y="34" width="14" height="7" rx="2" transform="rotate(40 63 37)" fill="#ff9be6"/>
               <path d="M24 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/>
               <path d="M76 70l1.5 4.5 4.5 1.5-4.5 1.5L76 82l-1.5-4.5L70 76l4.5-1.5z" fill="#7ef2c9"/>
             </svg>
             <div><small>Quick facts</small><h3>Miya Gagne</h3></div>
           </div>
           <dl class="facts">
-            <div><dt>Class</dt><dd>Astro-researcher / Builder</dd></div>
+            <div><dt>Class</dt><dd>Researcher / Builder</dd></div>
             <div><dt>Origin</dt><dd>Blackstone, MA</dd></div>
             <div><dt>Based in</dt><dd>Los Angeles, CA</dd></div>
             <div><dt>Guilds</dt><dd>Spark SC, USC REACH</dd></div>
-            <div><dt>Companion</dt><dd>One telescope</dd></div>
             <div><dt>Languages</dt><dd>English, Spanish</dd></div>
           </dl>
           <div class="bars">
             <div class="bar">Curiosity<i style="--v:98%"></i></div>
             <div class="bar">Leadership<i style="--v:94%"></i></div>
-            <div class="bar">Stargazing<i style="--v:92%"></i></div>
+            <div class="bar">Creativity<i style="--v:96%"></i></div>
             <div class="bar">Bilingual<i style="--v:84%"></i></div>
             <div class="bar">Code<i style="--v:76%"></i></div>
           </div>
@@ -342,7 +356,7 @@ footer span{color:var(--fairy)}
         <div class="panel tilt">
           <h3>Why creativity and games</h3>
           <p>I believe the most interesting products sit where technology and imagination meet. Games are the clearest example: living worlds, characters that adapt, and tools that let anyone design something they once needed a whole studio to make.</p>
-          <p>My background feeds it. Research taught me to find patterns in messy data. Teaching kids astrophysics taught me how to make a hard idea feel like an adventure. Leading student groups taught me how to get a team excited about the same thing. I want to bring all three to the games and creative-tech world.</p>
+          <p>My background feeds it. Research taught me to find patterns in messy data. Teaching kids science taught me how to make a hard idea feel like an adventure. Leading student groups taught me how to get a team excited about the same thing. I want to bring all three to the games and creative-tech world.</p>
           <i class="glare"></i>
         </div>
         <div class="panel tilt spark">
@@ -362,8 +376,8 @@ footer span{color:var(--fairy)}
     <div class="wrap">
       <div class="sec-head"><div class="realm">Work</div><h2>Projects</h2><p class="sub">Things I started, built or led.</p></div>
       <div class="projects">
-        <article class="panel tilt proj"><small>Research</small><h3>Exoplanet transit research</h3><div class="org">Bridgewater State University, NASA Space Grant</div><p>Collected photometric data with a Schmidt Cassegrain telescope and used differential photometry to study exoplanet transits, with Python and C++ code for telescope calibration. Won Best Presentation at the BSU STARS Research Symposium.</p><i class="glare"></i></article>
-        <article class="panel tilt proj"><small>Education</small><h3>Space Crew EDU</h3><div class="org">Founder and lead educator</div><p>A hands-on astrophysics curriculum for elementary-aged learners, taught in person through activities that spark early STEM curiosity.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Research</small><h3>Exoplanet research</h3><div class="org">Bridgewater State University, NASA Space Grant</div><p>Collected and analyzed data to study exoplanet transits, wrote Python and C++ code to keep the research running smoothly, and presented the findings. Won Best Presentation at the BSU STARS Research Symposium.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Education</small><h3>Space Crew EDU</h3><div class="org">Founder and lead educator</div><p>A hands-on science program I created for elementary-aged learners, taught in person through activities that spark creativity and curiosity.</p><i class="glare"></i></article>
         <article class="panel tilt proj"><small>Leadership</small><h3>Blackstone-Millville Mock Trial Team</h3><div class="org">Founder and president</div><p>Started the school's team from scratch and led case strategy, logistics and meeting plans for 30+ members.</p><i class="glare"></i></article>
         <article class="panel tilt proj"><small>Leadership</small><h3>Statewide student leadership conferences</h3><div class="org">Massachusetts Association of Student Councils</div><p>Helped plan programming and logistics for leadership conferences serving 200+ schools, and ran regional events for 40+ schools.</p><i class="glare"></i></article>
         <article class="panel tilt proj"><small>Entrepreneurship</small><h3>Spark SC innovation projects</h3><div class="org">Board member, USC</div><p>Coordinating semester-long, student-led innovation projects and connecting teams with builders, startups and founders across Los Angeles. Ongoing.</p><i class="glare"></i></article>
@@ -420,10 +434,10 @@ footer span{color:var(--fairy)}
         <h2>Skills</h2>
       </div>
       <div class="consts">
-        <div class="panel const tilt"><h3>Astrophysics</h3>
-          <ul class="stars"><li>Exoplanet transit research</li><li>Differential photometry</li><li>Dark and flat field calibration</li><li>MaximDL and Aladin Lite</li><li>Schmidt Cassegrain telescope operation</li></ul><i class="glare"></i></div>
+        <div class="panel const tilt"><h3>Research</h3>
+          <ul class="stars"><li>Exoplanet research</li><li>Data analysis and interpretation</li><li>Calibrating data for accuracy</li><li>Presenting findings</li><li>Asking creative questions</li></ul><i class="glare"></i></div>
         <div class="panel const tilt"><h3>Code and AI</h3>
-          <ul class="stars"><li>Python</li><li>C++ for telescope calibration</li><li>Data analysis and interpretation</li><li>AI for games and creative tools (exploring)</li><li>Google AI Professional Certificate</li><li>Google AI Essentials</li></ul><i class="glare"></i></div>
+          <ul class="stars"><li>Python</li><li>C++ for research calibration</li><li>Data analysis and interpretation</li><li>AI for games and creative tools (exploring)</li><li>Google AI Professional Certificate</li><li>Google AI Essentials</li></ul><i class="glare"></i></div>
         <div class="panel const tilt"><h3>Leadership and Law</h3>
           <ul class="stars"><li>Legislative research and testimony</li><li>Event programming and logistics</li><li>Mock trial case strategy</li><li>Budgeting and treasury</li><li>Community advocacy</li></ul><i class="glare"></i></div>
         <div class="panel const tilt"><h3>People and Communication</h3>
@@ -481,7 +495,7 @@ footer span{color:var(--fairy)}
 const INTERVIEW_URL = "https://www.valleybreeze.com/news/pedorella-and-gagne-both-graduate-as-valedictorians-at-bmr/article_483d205c-c9b6-4dbb-9585-2f2876f8ffe2.html"; // Paste the valedictorian interview link here and the button appears.
 
 const CATS = {
-  cosmos:{name:"Space and Research",blurb:"NASA-funded research, telescopes and teaching tiny astronomers.",icon:'<circle cx="32" cy="32" r="9" fill="currentColor"/><ellipse cx="32" cy="32" rx="26" ry="9" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-24 32 32)"/><circle cx="52" cy="20" r="2.5" fill="currentColor"/><circle cx="12" cy="48" r="2" fill="currentColor"/>'},
+  cosmos:{name:"Research and Education",blurb:"NASA-funded research and teaching kids to love science.",icon:'<circle cx="32" cy="32" r="9" fill="currentColor"/><ellipse cx="32" cy="32" rx="26" ry="9" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-24 32 32)"/><circle cx="52" cy="20" r="2.5" fill="currentColor"/><circle cx="12" cy="48" r="2" fill="currentColor"/>'},
   council:{name:"Leadership and Government",blurb:"Legislation, student government and giving people a voice.",icon:'<path d="M32 8l22 10H10z" fill="currentColor"/><rect x="14" y="22" width="6" height="26" fill="currentColor"/><rect x="29" y="22" width="6" height="26" fill="currentColor"/><rect x="44" y="22" width="6" height="26" fill="currentColor"/><rect x="8" y="50" width="48" height="6" rx="2" fill="currentColor"/>'},
   makers:{name:"Entrepreneurship and Creativity",blurb:"Startups, creators, brands and building something new at USC.",icon:'<path d="M34 6L14 36h14l-4 22 26-34H35z" fill="currentColor"/>'},
   village:{name:"Community and Service",blurb:"Showing up for neighbors, guests and students, one task at a time.",icon:'<path d="M32 10L8 32h8v22h32V32h8z" fill="currentColor"/><rect x="27" y="38" width="10" height="16" rx="5" fill="#070b1a"/>'}
@@ -491,10 +505,10 @@ const QUESTS = [
   {c:"makers",role:"Board Member",org:"Spark SC, USC",when:"Sep 2026 to now",reward:"Active",b:["Collaborate with fellow student board members to coordinate semester-long, student-led innovation projects at USC's oldest entrepreneurial organization.","Help shape the organization's strategy through programming coordination and brand outreach, connecting with builders, startups and founders across the Los Angeles metropolitan area."]},
   {c:"makers",role:"Member",org:"USC REACH",when:"Sep 2026 to now",reward:"Active",b:["Collaborate with a community of student content creators on USC's campus through content ideation and curation.","Attend and publicize branded events and collaborations, strengthening USC's ties to brands and businesses through social media."]},
   {c:"village",role:"Student Engagement Intern",org:"USC Career Center",when:"Aug to Oct 2026",b:["Delivered high-quality service to students and alumni, answering career questions and connecting them with resources including VMock, GoinGlobal and Firsthand.","Supported Career Center operations by overseeing front desk communications and planning and running campus career events."]},
-  {c:"cosmos",role:"Experimental Astrophysics Research Team Member",org:"Bridgewater State University",when:"Oct 2024 to May 2026",reward:"NASA Space Grant",b:["Operated a Schmidt Cassegrain telescope using MaximDL and Aladin Lite to calibrate and analyze astrophysical data.","Performed dark and flat field calibrations across light conditions and exposure times to improve image accuracy.","Interpreted astronomical datasets by evaluating observational trends to draw reliable scientific conclusions."]},
-  {c:"cosmos",role:"Astrophysics and Exoplanet Researcher",org:"Bridgewater State University",when:"Oct 2024 to May 2026",reward:"NASA Massachusetts Space Grant",b:["Conducted exoplanet transit and stellar research, collecting photometric data to perform differential photometry.","Analyzed transit findings by evaluating metrics against established scientific data to estimate the probability of life beyond Earth.","Developed and interpreted Python and C++ code for telescope maintenance and calibration to keep research efficient."]},
+  {c:"cosmos",role:"Experimental Astrophysics Research Team Member",org:"Bridgewater State University",when:"Oct 2024 to May 2026",reward:"NASA Space Grant",b:["Worked on a NASA-funded research team, calibrating and analyzing data to improve accuracy.","Interpreted datasets by evaluating trends to draw reliable conclusions."]},
+  {c:"cosmos",role:"Astrophysics and Exoplanet Researcher",org:"Bridgewater State University",when:"Oct 2024 to May 2026",reward:"NASA Massachusetts Space Grant",b:["Conducted exoplanet research by collecting data and performing differential photometry.","Analyzed findings against established scientific data to draw conclusions.","Developed and interpreted Python and C++ code to keep research efficient."]},
   {c:"council",role:"Intern, then Director of Research",org:"Rep. Michael Soter, Massachusetts House",when:"Jun 2024 to Jun 2026",b:["Delegated intern research responsibilities to carry out the legislative research needed to develop legislation and testimony.","Engaged in community advocacy events across the district, protecting constituent trust and connection to government.","Investigated constituent inquiries to help them with well-informed solutions on legal and congressional matters."]},
-  {c:"cosmos",role:"Founder and Lead Educator",org:"Space Crew EDU",when:"Jun 2024 to Aug 2025",b:["Developed an engaging, informative curriculum that introduced astrophysics concepts to elementary-aged learners.","Designed and led in-person sessions with hands-on activities and explanations that spark early STEM curiosity."]},
+  {c:"cosmos",role:"Founder and Lead Educator",org:"Space Crew EDU",when:"Jun 2024 to Aug 2025",b:["Developed an engaging curriculum that introduced science concepts to elementary-aged learners.","Designed and led in-person sessions with hands-on activities that foster early STEM curiosity."]},
   {c:"council",role:"Secretary (2025 to 2026)",org:"Massachusetts Association of Student Councils",when:"Aug 2022 to May 2026",b:["Strengthened civic engagement among Massachusetts students by developing service initiatives.","Facilitated statewide leadership conferences serving 200+ schools through programming and logistics.","Recorded notes, minutes and attendance at executive board meetings and helped run statewide communications across social media and other channels."]},
   {c:"council",role:"Secretary (2024 to 2025)",org:"Central District, Mmass. Association of Student Councils",when:"Aug 2022 to May 2026",b:["Planned and ran regional conferences and events serving 40+ schools, coordinating programming, logistics and communications.","Kept communications current with accurate notes, minutes and attendance, supporting continuity and visibility for the organization."]},
   {c:"council",role:"Student Council Treasurer, then President",org:"Blackstone-Millville Regional High School",when:"Aug 2022 to May 2026",b:["Treasurer (2023 to 2024): ran council budgeting and finances, and organized school-wide events including spirit weeks, sports tournaments, pep rallies and dances.","President (2024 to 2026): led a coalition of 50+ students, ran fundraisers, polling and the Book of Excellence, and served as Student Liaison to the School Committee."]},
@@ -554,7 +568,7 @@ $("#copy").addEventListener("click", async e => {
 
 /* Typing roles */
 (function typer(){
-  const roles = ["exoplanet researcher","student council president","mock trial founder","teacher of tiny astronomers","AI for Business student","AI and video games explorer"];
+  const roles = ["NASA-funded researcher","student council president","mock trial founder","curriculum designer","AI for Business student","AI and video games explorer"];
   const el = $("#role"); if (reduce) return;
   let i = 0, n = roles[0].length, dir = -1, wait = 90;
   (function tick(){
