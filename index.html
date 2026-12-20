@@ -223,15 +223,11 @@ footer span{color:var(--fairy)}
 <canvas id="world" aria-hidden="true"></canvas>
 
 <header class="hud">
-  <a class="mark" href="#clearing" aria-label="Miya Gagne, back to the top">MG</a>
+  <a class="mark" href="#home" aria-label="Miya Gagne, back to the top">MG</a>
   <nav class="nav" id="nav" aria-label="Sections">
-    <a href="#story" data-i="0">About</a>
-    <a href="#building" data-i="1">Why AI</a>
-    <a href="#paths" data-i="2">What I do</a>
-    <a href="#quests" data-i="3">Experience</a>
-    <a href="#skills" data-i="4">Skills</a>
-    <a href="#trophies" data-i="5">Honors</a>
-    <a href="#campfire" data-i="6">Contact</a>
+    <a href="#home" data-view="home">Home</a>
+    <a href="#resume" data-view="resume">Resume</a>
+    <a href="#contact" data-view="contact">Contact</a>
   </nav>
   <div class="dust" title="Catch fireflies to collect stardust">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg>
@@ -247,6 +243,7 @@ footer span{color:var(--fairy)}
 </div>
 
 <main>
+<div class="view" id="v-home" data-view="home">
   <!-- HERO -->
   <section class="hero" id="clearing">
     <div class="wrap">
@@ -255,8 +252,8 @@ footer span{color:var(--fairy)}
       <div class="role" aria-live="off">Part-time stargazer, full-time <em id="role">exoplanet researcher</em><span class="caret"></span></div>
       <p class="lede">I left a small Massachusetts town for USC with a telescope-sized curiosity and a habit of starting things. Right now I'm most excited about AI for video games and creativity: worlds that respond to you, characters that surprise you, tools that make more people makers. This forest is my small attempt at one.</p>
       <div class="btns">
-        <a class="btn gold" href="#story">About me</a>
-        <a class="btn" href="#campfire">Get in touch</a>
+        <a class="btn gold" href="#resume">View my resume</a>
+        <a class="btn" href="#contact">Get in touch</a>
       </div>
       <div class="chips">
         <div class="panel chip tilt"><b>4.00</b><span>unweighted GPA, valedictorian of the Class of 2026<i class="glare"></i></span></div>
@@ -319,26 +316,6 @@ footer span{color:var(--fairy)}
           <i class="glare"></i>
         </aside>
       </div>
-
-      <div class="panel vale tilt">
-        <div>
-          <h3>Valedictorian, Class of 2026</h3>
-          <p style="margin:0;color:var(--ink-dim)">Top of my class at Blackstone-Millville Regional High School while taking college courses on the side at Bridgewater State University.</p>
-          <p id="interview-line" style="margin:12px 0 0" hidden><a id="interview-link" href="#" target="_blank" rel="noopener" class="btn" style="padding:11px 20px;font-size:.74rem">Read the Valley Breeze feature</a></p>
-        </div>
-        <div class="nums">
-          <div><b>4.00</b><span>unweighted GPA</span></div>
-          <div><b>113.22</b><span>weighted GPA out of 100</span></div>
-          <div><b>14</b><span>college courses, 30 credits</span></div>
-        </div>
-        <i class="glare"></i>
-      </div>
-
-      <div class="edu">
-        <div class="panel"><small>2026 to 2030</small><h3>University of Southern California</h3><p>B.S. in Artificial Intelligence for Business, a program with roughly a 3% acceptance rate. My home base now: Career Center intern, Spark SC board member and USC REACH creator. Los Angeles, CA.</p></div>
-        <div class="panel"><small>Class of 2026</small><h3>Blackstone-Millville Regional High School</h3><p>Valedictorian. 4.00 unweighted. Blackstone, MA.</p></div>
-        <div class="panel"><small>Dual enrollment</small><h3>Bridgewater State University</h3><p>14 courses, 30 credit hours, 4.00 unweighted. Also my research home. Bridgewater, MA.</p></div>
-      </div>
     </div>
   </section>
 
@@ -372,16 +349,31 @@ footer span{color:var(--fairy)}
       </div>
     </div>
   </section>
+</div>
 
-  <!-- PATHS -->
-  <section id="paths">
+<div class="view" id="v-resume" data-view="resume" hidden>
+  <section id="education">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="realm">What I do</div>
-        <h2>Four areas of my work</h2>
-        <p class="sub">Everything I do falls into four areas. Pick one to filter my experience.</p>
+      <div class="sec-head"><div class="realm">Resume</div><h2>Education</h2></div>
+      <div class="panel vale tilt">
+        <div>
+          <h3>Valedictorian, Class of 2026</h3>
+          <p style="margin:0;color:var(--ink-dim)">Top of my class at Blackstone-Millville Regional High School while taking college courses on the side at Bridgewater State University.</p>
+          <p id="interview-line" style="margin:12px 0 0" hidden><a id="interview-link" href="#" target="_blank" rel="noopener" class="btn" style="padding:11px 20px;font-size:.74rem">Read the Valley Breeze feature</a></p>
+        </div>
+        <div class="nums">
+          <div><b>4.00</b><span>unweighted GPA</span></div>
+          <div><b>113.22</b><span>weighted GPA out of 100</span></div>
+          <div><b>14</b><span>college courses, 30 credits</span></div>
+        </div>
+        <i class="glare"></i>
       </div>
-      <div class="paths" id="paths-grid"></div>
+
+      <div class="edu">
+        <div class="panel"><small>2026 to 2030</small><h3>University of Southern California</h3><p>B.S. in Artificial Intelligence for Business, a program with roughly a 3% acceptance rate. My home base now: Career Center intern, Spark SC board member and USC REACH creator. Los Angeles, CA.</p></div>
+        <div class="panel"><small>Class of 2026</small><h3>Blackstone-Millville Regional High School</h3><p>Valedictorian. 4.00 unweighted. Blackstone, MA.</p></div>
+        <div class="panel"><small>Dual enrollment</small><h3>Bridgewater State University</h3><p>14 courses, 30 credit hours, 4.00 unweighted. Also my research home. Bridgewater, MA.</p></div>
+      </div>
     </div>
   </section>
 
@@ -437,7 +429,9 @@ footer span{color:var(--fairy)}
       </div>
     </div>
   </section>
+</div>
 
+<div class="view" id="v-contact" data-view="contact" hidden>
   <!-- CONTACT -->
   <section id="campfire">
     <div class="wrap">
@@ -455,6 +449,7 @@ footer span{color:var(--fairy)}
       </div>
     </div>
   </section>
+</div>
 </main>
 
 <footer>Made with a little stardust by <span>Miya Gagne</span>. Mind the mushrooms.</footer>
@@ -503,17 +498,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Render content ---------- */
 (function render(){
-  const counts = {};
-  QUESTS.forEach(q => counts[q.c] = (counts[q.c] || 0) + 1);
-
-  $("#paths-grid").innerHTML = Object.entries(CATS).map(([k, v]) => `
-    <button class="panel path tilt" data-c="${k}" type="button">
-      <svg class="ico" viewBox="0 0 64 64" style="color:var(--c);filter:drop-shadow(0 0 10px var(--c))" aria-hidden="true">${v.icon}</svg>
-      <h3>${v.name}</h3><p>${v.blurb}</p>
-      <span class="go">${counts[k]} roles · View</span><i class="glare"></i>
-    </button>`).join("");
-
-  $("#filters").innerHTML = `<button type="button" data-f="all" aria-pressed="true">All paths</button>` +
+  $("#filters").innerHTML = `<button type="button" data-f="all" aria-pressed="true">All</button>` +
     Object.entries(CATS).map(([k, v]) => `<button type="button" data-f="${k}" aria-pressed="false">${v.name}</button>`).join("");
 
   $("#log").innerHTML = QUESTS.map(q => `
@@ -538,11 +523,6 @@ function setFilter(f){
   $$(".quest").forEach(q => q.hidden = !(f === "all" || q.dataset.c === f));
 }
 $("#filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setFilter(b.dataset.f); });
-$("#paths-grid").addEventListener("click", e => {
-  const b = e.target.closest(".path"); if (!b) return;
-  setFilter(b.dataset.c); $("#quests").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
-});
-
 /* Copy email */
 $("#copy").addEventListener("click", async e => {
   try { await navigator.clipboard.writeText("mgagne@usc.edu"); e.target.textContent = "Copied"; }
@@ -580,7 +560,6 @@ if (!reduce && matchMedia("(hover:hover)").matches) {
 }
 
 /* ---------- HUD: progress, active realm, achievements ---------- */
-const sections = ["story","building","paths","quests","skills","trophies","campfire"].map(id => $("#" + id));
 const visited = new Set();
 let dust = 0, shown = new Set(), toastTimer;
 function toast(title, text){
@@ -589,15 +568,24 @@ function toast(title, text){
   toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
 }
 function award(key, title, text){ if (shown.has(key)) return; shown.add(key); toast(title, text); }
-const io = new IntersectionObserver(es => es.forEach(en => {
-  if (!en.isIntersecting) return;
-  const i = sections.indexOf(en.target);
-  $$("#nav a").forEach(a => a.classList.toggle("on", +a.dataset.i === i));
-  const on = $("#nav a.on"); if (on) on.scrollIntoView({block:"nearest", inline:"center"});
-  visited.add(i);
-  if (visited.size === sections.length) award("map", "Cartographer", "You have walked every realm of the grove.");
-}), {rootMargin: "-45% 0px -50% 0px"});
-sections.forEach(s => io.observe(s));
+const VIEWS = ["home", "resume", "contact"];
+function showView(v, target){
+  if (!VIEWS.includes(v)) v = "home";
+  $$(".view").forEach(el => el.hidden = el.dataset.view !== v);
+  $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.view === v));
+  visited.add(v);
+  if (visited.size === VIEWS.length) award("map", "Cartographer", "You have explored every part of the grove.");
+  const el = target && document.getElementById(target);
+  if (el) el.scrollIntoView(); else scrollTo(0, 0);
+  scrollP = progress(); if (reduce) paint(0);
+}
+function route(){
+  const id = location.hash.slice(1);
+  if (!id || VIEWS.includes(id)) return showView(id || "home");
+  const el = document.getElementById(id), view = el && el.closest(".view");
+  showView(view ? view.dataset.view : "home", id);
+}
+addEventListener("hashchange", route);
 function progress(){
   const max = document.documentElement.scrollHeight - innerHeight;
   const p = max > 0 ? Math.min(1, scrollY / max) : 0;
@@ -828,7 +816,7 @@ function paint(dt){
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .8); vg.addColorStop(0, "rgba(3,6,16,0)"); vg.addColorStop(1, "rgba(3,6,16,.6)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 }
 
-build(); scrollP = progress(); paint(0);
+build(); route(); scrollP = progress(); paint(0);
 if (!reduce) { let last = performance.now(); (function loop(n){ const dt = Math.min(.05, (n - last) / 1000); last = n; paint(dt); requestAnimationFrame(loop); })(last); }
 setTimeout(() => { const h = $("#hint"); h.style.transition = "opacity 1s"; h.style.opacity = 0; }, 14000);
 </script>
