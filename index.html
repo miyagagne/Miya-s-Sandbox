@@ -227,6 +227,8 @@ body.is-home .hud{background:linear-gradient(180deg,rgba(5,8,22,.7),rgba(5,8,22,
 .bank{position:absolute;left:0;right:0;bottom:calc(var(--riv) - 20px);width:100%;height:64px}
 .wv{animation:flow 14s linear infinite}.w2{animation-duration:20s;animation-direction:reverse}.w3{animation-duration:28s}
 @keyframes flow{to{transform:translateX(-360px)}}
+.glit{animation:glit 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes glit{from{opacity:.6;transform:scaleX(.85)}to{opacity:1;transform:scaleX(1.1)}}
 .moonref{animation:mref 5s ease-in-out infinite alternate;transform-origin:1280px 78px}
 @keyframes mref{from{transform:scaleX(.8);opacity:.7}to{transform:scaleX(1.12);opacity:1}}
 .pads>g{animation:padbob 6s ease-in-out infinite alternate}.pads>g:nth-child(2n){animation-duration:8s}
@@ -467,12 +469,13 @@ button.soc{font:inherit;text-align:left;cursor:pointer;width:100%}
   <nav class="objects" id="scene" aria-label="Explore the forest">
     <svg class="river" viewBox="0 0 1600 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
-        <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fbd" stop-opacity=".92"/><stop offset=".5" stop-color="#17527c"/><stop offset="1" stop-color="#0a2540"/></linearGradient>
+        <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a78b4" stop-opacity=".95"/><stop offset=".45" stop-color="#1b3f78"/><stop offset="1" stop-color="#0a1b3d"/></linearGradient>
         <radialGradient id="mr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4fbff" stop-opacity=".85"/><stop offset=".5" stop-color="#bfe6ff" stop-opacity=".25"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></radialGradient>
         <radialGradient id="lp" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#58d59a"/><stop offset="1" stop-color="#14664f"/></radialGradient>
       </defs>
       <path d="M0 30 C200 8 380 46 620 26 S1040 4 1280 30 S1500 18 1600 26 V160 H0Z" fill="url(#rv)"/>
-      <ellipse class="moonref" cx="1280" cy="78" rx="90" ry="26" fill="url(#mr)"/>
+      <ellipse class="moonref" cx="1280" cy="70" rx="90" ry="24" fill="url(#mr)"/>
+      <g class="glit" fill="#fff"><ellipse cx="1280" cy="52" rx="60" ry="2.2" opacity="0.7"/><ellipse cx="1294" cy="66" rx="48" ry="2.2" opacity="0.6"/><ellipse cx="1270" cy="80" rx="56" ry="2.2" opacity="0.5"/><ellipse cx="1288" cy="94" rx="38" ry="2.2" opacity="0.45"/><ellipse cx="1274" cy="108" rx="44" ry="2.2" opacity="0.35"/><ellipse cx="1284" cy="122" rx="30" ry="2.2" opacity="0.3"/><ellipse cx="1276" cy="136" rx="34" ry="2.2" opacity="0.25"/></g>
       <g class="wv w1" fill="none" stroke="#d3f6ff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"><path d="M0 60 q30 -7 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/></g>
       <g class="wv w2" fill="none" stroke="#d3f6ff" stroke-opacity=".32" stroke-width="2" stroke-linecap="round"><path d="M0 96 q40 -9 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/></g>
       <g class="wv w3" fill="none" stroke="#d3f6ff" stroke-opacity=".22" stroke-width="2.5" stroke-linecap="round"><path d="M0 130 q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0"/></g>
@@ -1126,8 +1129,8 @@ function buildSky(){
   for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,255,${.25 + r() * .6})`; const s = r() * 1.4 + .3; g.fillRect(r() * W, r() * H * .8, s, s); }
   stars = Array.from({length: 46}, () => ({x: r() * W, y: r() * H * .6, s: 6 + r() * 14, p: r() * 6, c: PAL[(r() * 5) | 0]}));
   // moon
-  const mxp = W * .8, myp = Math.min(H * .2, 190), mr = Math.max(34, Math.min(W, H) * .075);
-  lite(g, glow("200,230,255"), mxp, myp, mr * 9, .55);
+  const mxp = W * .8, myp = Math.min(H * .24, 210), mr = Math.max(40, Math.min(W, H) * .095);
+  lite(g, glow("190,220,255"), mxp, myp, mr * 12, .65); lite(g, glow("255,240,255"), mxp, myp, mr * 4.6, .8);
   g.fillStyle = "#f4f9ff"; g.beginPath(); g.arc(mxp, myp, mr, 0, 7); g.fill();
   g.fillStyle = "rgba(150,170,210,.35)"; [[-.3,-.2,.22],[.25,.1,.3],[-.1,.4,.16],[.38,-.35,.12]].forEach(([a, b, c]) => { g.beginPath(); g.arc(mxp + a * mr, myp + b * mr, c * mr, 0, 7); g.fill(); });
 }
@@ -1142,10 +1145,10 @@ function mushroom(g, x, y, sz, hue, r){
 }
 
 const LAY = [
-  {base:[28,74,92], rim:[120,230,215], n:15, w:[16,30], k:.25},
-  {base:[20,56,74], rim:[120,230,215], n:11, w:[30,56], k:.5},
-  {base:[13,36,56], rim:[130,235,220], n:8, w:[60,110], k:.75},
-  {base:[7,17,31], rim:[150,250,230], n:6, w:[100,190], k:1}
+  {base:[28,74,92], rim:[120,230,215], n:12, w:[16,30], k:.25},
+  {base:[20,56,74], rim:[120,230,215], n:8, w:[30,56], k:.5},
+  {base:[13,36,56], rim:[130,235,220], n:6, w:[60,110], k:.75},
+  {base:[7,17,31], rim:[150,250,230], n:4, w:[100,190], k:1}
 ];
 function buildLayer(i){
   const L = LAY[i], lw = Math.ceil(W * 1.2), lh = Math.ceil(H * 1.5), s = i < 2 ? 1 : Math.min(DPR, 1.5);
@@ -1155,6 +1158,7 @@ function buildLayer(i){
   for (let j = 0; j < L.n; j++) {
     const cx = (j + .5) / L.n * lw + (r() - .5) * lw / L.n * .8, w = (L.w[0] + r() * (L.w[1] - L.w[0])) * kk, ph = r() * 6, wob = 8 + r() * 18 * (i + 1) / 2;
     trunks.push({cx, w});
+    if (i < 3 && Math.abs(cx / lw - .75) < .1) continue;   // leave the sky open around the moon
     const Lp = [], Rp = [];
     for (let a = 0; a <= 28; a++) {
       const t = a / 28, y = lh + 30 - (lh + 60) * t, x = cx + Math.sin(t * 3 + ph) * wob, hw = w / 2 * (1 - .3 * t) + Math.pow(1 - t, 7) * w * .9;
@@ -1167,12 +1171,17 @@ function buildLayer(i){
     g.fillStyle = lg; g.fill();
     if (i > 1) { g.strokeStyle = `rgba(${L.rim},.3)`; g.lineWidth = 2; g.beginPath(); Rp.forEach((p, k) => k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
       g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 1.5; for (let b = 0; b < 5; b++) { const bx = cx + (r() - .5) * w * .7; g.beginPath(); g.moveTo(bx, lh); g.bezierCurveTo(bx + 10, lh * .7, bx - 10, lh * .3, bx + 4, r() * lh * .2); g.stroke(); } }
-    g.strokeStyle = bs; g.lineCap = "round";
-    for (let b = 0; b < 2 + i; b++) { const y = lh * (.08 + r() * .5), dir = r() < .5 ? -1 : 1, len = (80 + r() * 140) * kk * (i + 1) / 2; g.lineWidth = Math.max(4, w * .2); g.beginPath(); g.moveTo(cx, y); g.quadraticCurveTo(cx + dir * len * .5, y - 30, cx + dir * len, y - len * .45); g.stroke(); }
+    g.fillStyle = bs;
+    for (let b = 0; b < 1 + (i > 1 ? 1 : 0); b++) {
+      const y = lh * (.06 + r() * .3), dir = r() < .5 ? -1 : 1, len = (70 + r() * 90) * kk * (i + 2) / 3, bw = Math.max(3, w * .08);
+      const tx = cx + dir * len, ty = y - len * .6, qx = cx + dir * len * .35, qy = y - len * .12;
+      g.beginPath(); g.moveTo(cx, y - bw); g.quadraticCurveTo(qx, qy - bw * .5, tx, ty); g.quadraticCurveTo(qx, qy + bw * .5, cx, y + bw); g.closePath(); g.fill();
+    }
   }
   // canopy
   for (let x = -40; x < lw + 40; x += 38 * kk * (1 + (3 - i) * .15)) {
     const rr = (46 + r() * 70) * kk * (1 + i * .3), y = r() * H * (.06 + i * .02);
+    if (Math.abs(x / lw - .75) < .14) continue;
     g.fillStyle = bs; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill();
     g.fillStyle = `rgba(${L.rim},${.05 + i * .02})`; g.beginPath(); g.arc(x + rr * .15, y - rr * .2, rr * .75, 0, 7); g.fill();
   }
@@ -1263,13 +1272,23 @@ function paint(dt){
     if (i < 3) { const gr = ctx.createLinearGradient(0, H * .3, 0, H); gr.addColorStop(0, `rgba(${fogCol[i]},0)`); gr.addColorStop(1, `rgba(${fogCol[i]},${.08 + i * .05})`); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); }
     if (i === 1) { // god rays
       ctx.globalCompositeOperation = "lighter";
-      for (let k = 0; k < 6; k++) { const bx = W * (.28 + k * .12) + Math.sin(t * .2 + k) * 24, wd = 50 + k * 18, gr = ctx.createLinearGradient(bx, 0, bx - 260, H);
-        gr.addColorStop(0, "rgba(190,245,255,.09)"); gr.addColorStop(1, "rgba(190,245,255,0)"); ctx.fillStyle = gr;
+      for (let k = 0; k < 6; k++) { const bx = W * (.6 + k * .06) + Math.sin(t * .2 + k) * 24, wd = 50 + k * 18, gr = ctx.createLinearGradient(bx, 0, bx - 260, H);
+        gr.addColorStop(0, "rgba(200,235,255,.14)"); gr.addColorStop(1, "rgba(190,245,255,0)"); ctx.fillStyle = gr;
         ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx + wd, 0); ctx.lineTo(bx + wd - 340, H); ctx.lineTo(bx - 260 - wd * .2, H); ctx.closePath(); ctx.fill(); }
       ctx.globalCompositeOperation = "source-over";
     }
   });
 
+  // garland of fairy lights
+  if (document.body.classList.contains("is-home")) {
+    const gx0 = W * .42, gx1 = W + 30, gy = H * .075, sag = H * .1;
+    ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = "rgba(150,230,215,.3)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(gx0, gy); ctx.quadraticCurveTo((gx0 + gx1) / 2, gy + sag * 2, gx1, gy + H * .01); ctx.stroke();
+    ctx.globalCompositeOperation = "lighter";
+    const n = Math.floor((gx1 - gx0) / 34);
+    for (let k = 1; k < n; k++) { const u = k / n, x = gx0 + (gx1 - gx0) * u, y = gy + H * .01 * u + sag * 4 * u * (1 - u);
+      lite(ctx, glow(PAL[k % 5]), x, y + 6, 22, .55 + .45 * Math.sin(t * 2 + k)); }
+  }
   // life: spores + fireflies
   ctx.globalCompositeOperation = "lighter";
   spores.forEach(s => { if (!reduce) { s.y -= s.v; s.x += Math.sin(t + s.ph) * .3; if (s.y < -5) { s.y = H + 5; s.x = Math.random() * W; } } ctx.fillStyle = `rgba(200,255,235,${.2 + .3 * Math.abs(Math.sin(t * 1.4 + s.ph))})`; ctx.fillRect(s.x, s.y, s.s, s.s); });
