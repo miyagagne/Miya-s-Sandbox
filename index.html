@@ -111,6 +111,11 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,10.5vw,7.6rem
 .build small{font-family:var(--head);letter-spacing:.16em;font-size:.7rem;text-transform:uppercase;color:var(--fairy)}
 .build p:last-of-type{margin-bottom:0}
 .spark{border-color:rgba(255,155,230,.35)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.proj small{font-family:var(--head);letter-spacing:.16em;font-size:.7rem;text-transform:uppercase;color:var(--fairy)}
+.proj h3{font-family:var(--display);font-size:1.25rem;margin:6px 0 4px}
+.proj .org{color:var(--gold);font-style:italic;font-size:1.08rem;margin-bottom:10px}
+.proj p{margin:0;font-size:1.1rem;line-height:1.45;color:var(--ink-dim)}
 .vale{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:24px;align-items:center}
 .vale h3{font-family:var(--display);font-size:1.6rem;margin-bottom:8px}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
@@ -226,6 +231,7 @@ footer span{color:var(--fairy)}
   <a class="mark" href="#home" aria-label="Miya Gagne, back to the top">MG</a>
   <nav class="nav" id="nav" aria-label="Sections">
     <a href="#home" data-view="home">Home</a>
+    <a href="#projects" data-view="projects">Projects</a>
     <a href="#resume" data-view="resume">Resume</a>
     <a href="#contact" data-view="contact">Contact</a>
   </nav>
@@ -253,7 +259,7 @@ footer span{color:var(--fairy)}
       <p class="lede">I left a small Massachusetts town for USC with a telescope-sized curiosity and a habit of starting things. Right now I'm most excited about AI for video games and creativity: worlds that respond to you, characters that surprise you, tools that make more people makers. This forest is my small attempt at one.</p>
       <div class="btns">
         <a class="btn gold" href="#resume">View my resume</a>
-        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn" href="#projects">See my projects</a>
       </div>
       <div class="chips">
         <div class="panel chip tilt"><b>4.00</b><span>unweighted GPA, valedictorian of the Class of 2026<i class="glare"></i></span></div>
@@ -346,6 +352,22 @@ footer span{color:var(--fairy)}
           <p>I help shape the organization's strategy through programming coordination and brand outreach, which means connecting with builders, startups and founders across Los Angeles. It's a front-row seat to how new products get started, and exactly the kind of room I want to be in as I build toward creative AI.</p>
           <i class="glare"></i>
         </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-projects" data-view="projects" hidden>
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><div class="realm">Work</div><h2>Projects</h2><p class="sub">Things I started, built or led.</p></div>
+      <div class="projects">
+        <article class="panel tilt proj"><small>Research</small><h3>Exoplanet transit research</h3><div class="org">Bridgewater State University, NASA Space Grant</div><p>Collected photometric data with a Schmidt Cassegrain telescope and used differential photometry to study exoplanet transits, with Python and C++ code for telescope calibration. Won Best Presentation at the BSU STARS Research Symposium.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Education</small><h3>Space Crew EDU</h3><div class="org">Founder and lead educator</div><p>A hands-on astrophysics curriculum for elementary-aged learners, taught in person through activities that spark early STEM curiosity.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Leadership</small><h3>Blackstone-Millville Mock Trial Team</h3><div class="org">Founder and president</div><p>Started the school's team from scratch and led case strategy, logistics and meeting plans for 30+ members.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Leadership</small><h3>Statewide student leadership conferences</h3><div class="org">Massachusetts Association of Student Councils</div><p>Helped plan programming and logistics for leadership conferences serving 200+ schools, and ran regional events for 40+ schools.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Entrepreneurship</small><h3>Spark SC innovation projects</h3><div class="org">Board member, USC</div><p>Coordinating semester-long, student-led innovation projects and connecting teams with builders, startups and founders across Los Angeles. Ongoing.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Creative</small><h3>This website</h3><div class="org">Design and code</div><p>An interactive fairy-forest portfolio with a living canvas world, a cursor fairy, catchable fireflies and a game-style top bar.</p><i class="glare"></i></article>
       </div>
     </div>
   </section>
@@ -568,7 +590,7 @@ function toast(title, text){
   toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
 }
 function award(key, title, text){ if (shown.has(key)) return; shown.add(key); toast(title, text); }
-const VIEWS = ["home", "resume", "contact"];
+const VIEWS = ["home", "projects", "resume", "contact"];
 function showView(v, target){
   if (!VIEWS.includes(v)) v = "home";
   $$(".view").forEach(el => el.hidden = el.dataset.view !== v);
