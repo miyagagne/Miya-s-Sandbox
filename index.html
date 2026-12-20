@@ -333,7 +333,7 @@ button.soc{font:inherit;text-align:left;cursor:pointer;width:100%}
 @keyframes phfloat{to{transform:translateY(-10px) rotateY(6deg)}}
 .ph-notch{position:absolute;left:50%;top:18px;translate:-50% 0;width:84px;height:22px;border-radius:14px;background:#05060f;z-index:3}
 .ph-glass{position:absolute;inset:11px;border-radius:34px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 32%);z-index:3}
-.ph-screen{position:relative;height:100%;border-radius:34px;overflow:hidden auto;scrollbar-width:none;background:#0b0c18;color:#fff;font-family:var(--head);font-size:12px;padding:40px 14px 18px}
+.ph-screen{position:relative;height:100%;border-radius:34px;overflow:hidden auto;scrollbar-width:none;background:#0b0c18;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:12px;padding:40px 14px 18px}
 .ph-screen::-webkit-scrollbar{display:none}
 .ph-screen>*{animation:phin .6s cubic-bezier(.2,.9,.2,1) backwards}
 .ph-screen>*:nth-child(1){animation-delay:.55s}.ph-screen>*:nth-child(2){animation-delay:.65s}.ph-screen>*:nth-child(3){animation-delay:.75s}.ph-screen>*:nth-child(4){animation-delay:.85s}.ph-screen>*:nth-child(5){animation-delay:.95s}.ph-screen>*:nth-child(6){animation-delay:1.05s}.ph-screen>*:nth-child(7){animation-delay:1.15s}
@@ -368,6 +368,9 @@ button.soc{font:inherit;text-align:left;cursor:pointer;width:100%}
 .t0{background-image:linear-gradient(135deg,#0f6b66,#7ef2c9,#1b3a8a)}.t1{background-image:linear-gradient(135deg,#a22d98,#ff9be6,#4a36b0)}.t2{background-image:linear-gradient(135deg,#1b3a8a,#9a86ff,#0f6b66)}
 .t3{background-image:linear-gradient(135deg,#b8731f,#ffd98a,#a22d98)}.t4{background-image:linear-gradient(135deg,#0a4a4e,#6fe3d8,#0b3556)}.t5{background-image:linear-gradient(135deg,#4a36b0,#ff9be6,#ffd98a)}
 @keyframes tile{to{background-position:100% 100%}}
+a.tile{color:#fff;text-decoration:none;overflow:hidden}
+.tile em{position:absolute;left:0;right:0;bottom:0;padding:14px 5px 4px;font-style:normal;font-size:9px;line-height:1.2;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.vt{font-family:var(--body);font-size:13px;line-height:1.25}
 .tile b{position:absolute;right:6px;bottom:6px;width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;filter:drop-shadow(0 0 3px #000)}
 .ph-ban{height:78px;margin:-40px -14px 0;background:linear-gradient(135deg,#0f6b66,#9a86ff 55%,#ff9be6);background-size:200% 200%;animation:tile 6s ease-in-out infinite alternate}
 .ph-ban.li{background:linear-gradient(135deg,#0a3d62,#378fe9 60%,#7ef2c9)}
@@ -974,7 +977,9 @@ function toast(title, text){
 }
 function award(key, title, text){ if (shown.has(key)) return; shown.add(key); toast(title, text); }
 // Add a handle (no @) for each account and its profile opens in the phone with a working link.
-const HANDLES = {tiktok: "", instagram: "", youtube: ""};
+const HANDLES = {tiktok: "miyagagne_", instagram: "miyagagne", youtube: "miyagagne"};
+// Latest posts shown in each phone. Add {cap: "caption", url: "link to the post"} (newest first) and the tiles become links.
+const POSTS = {tiktok: [], instagram: [], youtube: [], linkedin: []};
 const SOCIALS = [
   {k: "tiktok",    name: "TikTok",    short: "TT", c: "#25f4ee", url: h => `https://www.tiktok.com/@${h}`},
   {k: "instagram", name: "Instagram", short: "IG", c: "#ff7ac6", url: h => `https://www.instagram.com/${h}/`},
@@ -988,23 +993,27 @@ $("#socials").innerHTML = SOCIALS.map((x, i) => `
   </button>`).join("");
 
 const BIO = "AI for Business at USC. Research, creativity and AI for video games.";
-const tiles = (n, play) => Array.from({length: n}, (_, i) => `<i class="tile t${i % 6}">${play ? '<b></b>' : ""}</i>`).join("");
+const tiles = (n, play, x) => Array.from({length: n}, (_, i) => {
+  const po = x && POSTS[x.k][i];
+  return po ? `<a class="tile t${i % 6}" href="${po.url}" target="_blank" rel="noopener">${play ? "<b></b>" : ""}<em>${po.cap || ""}</em></a>`
+            : `<i class="tile t${i % 6}">${play ? "<b></b>" : ""}</i>`;
+}).join("");
 const SCREENS = {
   instagram: x => `<div class="ph-bar"><span>${x.handle ? x.handle : "instagram"}</span><em>+</em></div>
     <div class="ph-head"><div class="ph-av ring"><span>MG</span></div><div class="ph-stats"><b>Posts</b><b>Followers</b><b>Following</b></div></div>
     <div class="ph-name">Miya Gagne</div><div class="ph-bio">${BIO}</div>
     <div class="ph-btns"><u class="ph-b main">Follow</u><u class="ph-b">Message</u></div>
-    <div class="ph-tabs"><i class="on"></i><i></i><i></i></div><div class="ph-grid">${tiles(9)}</div>`,
+    <div class="ph-tabs"><i class="on"></i><i></i><i></i></div><div class="ph-grid">${tiles(9, false, x)}</div>`,
   tiktok: x => `<div class="ph-bar"><span>${x.handle ? "@" + x.handle : "TikTok"}</span><em>⋯</em></div>
     <div class="ph-center"><div class="ph-av"><span>MG</span></div><div class="ph-name">${x.handle ? "@" + x.handle : "Miya Gagne"}</div>
     <div class="ph-stats row"><b>Following</b><b>Followers</b><b>Likes</b></div>
     <div class="ph-btns"><u class="ph-b main">Follow</u><u class="ph-b">Message</u></div><div class="ph-bio">${BIO}</div></div>
-    <div class="ph-tabs"><i class="on"></i><i></i><i></i></div><div class="ph-grid tall">${tiles(9, true)}</div>`,
+    <div class="ph-tabs"><i class="on"></i><i></i><i></i></div><div class="ph-grid tall">${tiles(9, true, x)}</div>`,
   youtube: x => `<div class="ph-ban"></div><div class="ph-head yt"><div class="ph-av"><span>MG</span></div></div>
     <div class="ph-name big">Miya Gagne</div><div class="ph-bio">${x.handle ? "@" + x.handle + " · " : ""}${BIO}</div>
     <div class="ph-btns"><u class="ph-b main">Subscribe</u></div>
     <div class="ph-tabs yt"><i class="on">Videos</i><i>Shorts</i><i>About</i></div>
-    <div class="ph-vids">${[0, 1, 2].map(i => `<div class="vid"><i class="tile t${i}"><b></b></i><div><u></u><u class="s"></u></div></div>`).join("")}</div>`,
+    <div class="ph-vids">${[0, 1, 2].map(i => `<div class="vid">${(() => { const po = POSTS.youtube[i]; return po ? `<a class="tile t${i}" href="${po.url}" target="_blank" rel="noopener"><b></b></a><div class="vt">${po.cap || ""}</div>` : `<i class="tile t${i}"><b></b></i><div><u></u><u class="s"></u></div>`; })()}</div>`).join("")}</div>`,
   linkedin: x => `<div class="ph-ban li"></div><div class="ph-head yt"><div class="ph-av"><span>MG</span></div></div>
     <div class="ph-name big">Miya Gagne</div><div class="ph-bio">AI for Business at USC · Valedictorian, Class of 2026 · Spark SC Board Member</div>
     <div class="ph-bio dim">Los Angeles, California</div>
