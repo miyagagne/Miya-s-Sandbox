@@ -26,6 +26,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-size:1.28rem;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 #world{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
@@ -317,6 +318,68 @@ body.is-home .hud{background:linear-gradient(180deg,rgba(5,8,22,.7),rgba(5,8,22,
 .p-mail{bottom:20%;width:34px;height:23px;border-radius:4px;background:linear-gradient(135deg,#fff3d0,#ffd98a);box-shadow:0 0 16px rgba(255,217,138,.7);animation-name:mail}
 .p-mail::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 48%,rgba(150,90,20,.45) 50%,transparent 52%),linear-gradient(to bottom left,transparent 48%,rgba(150,90,20,.45) 50%,transparent 52%);clip-path:polygon(0 0,100% 0,50% 62%)}
 @keyframes mail{0%{transform:translate(0,40px) rotate(-12deg) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate(-60px,-200px) rotate(14deg) scale(1.1);opacity:0}}
+
+/* ===== Phone profile viewer ===== */
+button.soc{font:inherit;text-align:left;cursor:pointer;width:100%}
+#phone-modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;--c:#7ef2c9}
+#phone-modal[hidden]{display:none}
+.pm-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--c) 24%,transparent),rgba(3,5,16,.88) 60%);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s}
+.pm-stage{position:relative;display:flex;align-items:center;gap:40px;padding:16px;max-height:100%}
+.phone{position:relative;width:min(300px,74vw);aspect-ratio:9/18.5;border-radius:44px;padding:11px;background:linear-gradient(145deg,#3a3f66,#101226 45%,#2a2d52);box-shadow:0 0 0 2px #0a0b1c,0 40px 90px rgba(0,0,0,.7),0 0 70px color-mix(in srgb,var(--c) 45%,transparent);transform:translateY(120px) rotateY(-38deg) rotateX(14deg) scale(.8);opacity:0;transition:transform .8s cubic-bezier(.2,1.1,.3,1),opacity .5s}
+#phone-modal.open .pm-bg{opacity:1}
+#phone-modal.open .phone{transform:none;opacity:1;animation:phfloat 6s ease-in-out 1s infinite alternate}
+@keyframes phfloat{to{transform:translateY(-10px) rotateY(6deg)}}
+.ph-notch{position:absolute;left:50%;top:18px;translate:-50% 0;width:84px;height:22px;border-radius:14px;background:#05060f;z-index:3}
+.ph-glass{position:absolute;inset:11px;border-radius:34px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 32%);z-index:3}
+.ph-screen{position:relative;height:100%;border-radius:34px;overflow:hidden auto;scrollbar-width:none;background:#0b0c18;color:#fff;font-family:var(--head);font-size:12px;padding:40px 14px 18px}
+.ph-screen::-webkit-scrollbar{display:none}
+.ph-screen>*{animation:phin .6s cubic-bezier(.2,.9,.2,1) backwards}
+.ph-screen>*:nth-child(1){animation-delay:.55s}.ph-screen>*:nth-child(2){animation-delay:.65s}.ph-screen>*:nth-child(3){animation-delay:.75s}.ph-screen>*:nth-child(4){animation-delay:.85s}.ph-screen>*:nth-child(5){animation-delay:.95s}.ph-screen>*:nth-child(6){animation-delay:1.05s}.ph-screen>*:nth-child(7){animation-delay:1.15s}
+@keyframes phin{from{opacity:0;transform:translateY(16px)}}
+.ph-screen.tiktok{background:#050509}.ph-screen.instagram{background:#0d0b14}.ph-screen.youtube{background:#0f0f0f}.ph-screen.linkedin{background:#0b1620}
+.ph-bar{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;margin-bottom:12px}
+.ph-bar em{font-style:normal;font-size:18px}
+.ph-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.ph-av{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7ef2c9,#9a86ff 55%,#ff9be6);font-family:var(--display);font-weight:900;font-size:20px;color:#0b1020;box-shadow:0 0 22px color-mix(in srgb,var(--c) 60%,transparent)}
+.ph-av.ring{padding:3px;background:conic-gradient(#ffd98a,#ff7ac6,#9a86ff,#ffd98a)}
+.ph-av.ring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7ef2c9,#9a86ff 55%,#ff9be6)}
+.ph-stats{display:flex;gap:10px;flex:1;justify-content:space-around;text-align:center}
+.ph-stats b{font-size:10px;color:#a9b0c8;font-weight:600;line-height:1.4}
+.ph-stats b::before{content:"—";display:block;color:#fff;font-size:14px}
+.ph-stats.row{margin:8px 0}
+.ph-name{font-weight:700;font-size:13px;margin-top:2px}.ph-name.big{font-size:16px}
+.ph-bio{font-family:var(--body);font-size:14px;line-height:1.3;color:#d3d8ea;margin:4px 0 8px}.ph-bio.dim{color:#8a93ad;font-size:12.5px}
+.ph-btns{display:flex;gap:6px;margin:8px 0 10px}
+.ph-b{flex:1;text-align:center;text-decoration:none;padding:7px 0;border-radius:8px;background:#262a40;font-weight:600;font-size:11.5px}
+.ph-b.main{background:var(--c);color:#06091a}
+.instagram .ph-b.main{background:#4f7bff;color:#fff}.youtube .ph-b.main{background:#fff;color:#000;border-radius:99px}.tiktok .ph-b.main{background:#fe2c55;color:#fff}.linkedin .ph-b.main{background:#378fe9;color:#fff;border-radius:99px}
+.ph-center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.ph-center .ph-btns{width:70%}
+.ph-tabs{display:flex;justify-content:space-around;border-bottom:1px solid #262a40;margin-bottom:3px}
+.ph-tabs i{flex:1;height:26px;display:grid;place-items:center;font-style:normal;color:#8a93ad;font-weight:600;position:relative}
+.ph-tabs i:not(.yt i)::after{content:"";width:14px;height:14px;border:2px solid currentColor;border-radius:3px}
+.ph-tabs.yt i::after{display:none}
+.ph-tabs i.on{color:#fff}.ph-tabs i.on::before{content:"";position:absolute;left:25%;right:25%;bottom:-1px;height:2px;background:currentColor}
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tile{position:relative;display:block;aspect-ratio:1;background-size:200% 200%;animation:tile 6s ease-in-out infinite alternate}
+.ph-grid.tall .tile{aspect-ratio:3/4}
+.t0{background-image:linear-gradient(135deg,#0f6b66,#7ef2c9,#1b3a8a)}.t1{background-image:linear-gradient(135deg,#a22d98,#ff9be6,#4a36b0)}.t2{background-image:linear-gradient(135deg,#1b3a8a,#9a86ff,#0f6b66)}
+.t3{background-image:linear-gradient(135deg,#b8731f,#ffd98a,#a22d98)}.t4{background-image:linear-gradient(135deg,#0a4a4e,#6fe3d8,#0b3556)}.t5{background-image:linear-gradient(135deg,#4a36b0,#ff9be6,#ffd98a)}
+@keyframes tile{to{background-position:100% 100%}}
+.tile b{position:absolute;right:6px;bottom:6px;width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;filter:drop-shadow(0 0 3px #000)}
+.ph-ban{height:78px;margin:-40px -14px 0;background:linear-gradient(135deg,#0f6b66,#9a86ff 55%,#ff9be6);background-size:200% 200%;animation:tile 6s ease-in-out infinite alternate}
+.ph-ban.li{background:linear-gradient(135deg,#0a3d62,#378fe9 60%,#7ef2c9)}
+.ph-head.yt{margin-top:-30px;margin-bottom:6px}
+.ph-vids{display:grid;gap:10px;margin-top:8px}
+.vid{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:start}
+.vid .tile{aspect-ratio:16/9;border-radius:6px}
+.vid u{display:block;height:7px;border-radius:4px;background:#2a2a2a;margin:3px 0}.vid u.s{width:60%}
+.ph-card{background:#122433;border-radius:10px;padding:9px 10px;margin-top:8px}.ph-card b{display:block;margin-bottom:3px}.ph-card p{margin:0;font-family:var(--body);font-size:13.5px;line-height:1.3;color:#cfd8e8}
+.pm-side{display:flex;flex-direction:column;gap:14px;align-items:flex-start;opacity:0;transform:translateX(-30px);transition:.7s .4s cubic-bezier(.2,.9,.2,1)}
+#phone-modal.open .pm-side{opacity:1;transform:none}
+.pm-note{font-size:1.1rem;color:var(--ink-dim);max-width:16ch}
+@media (max-width:760px){.pm-stage{flex-direction:column;gap:14px}.pm-side{flex-direction:row;align-items:center;transform:none}.phone{width:min(250px,60vw)}}
+@media (prefers-reduced-motion:reduce){.phone,#phone-modal.open .phone{animation:none!important;transition:none}.ph-screen>*,.tile,.ph-ban{animation:none!important}}
 @media (max-width:860px){
   :root{--riv:max(150px,20vh)}
   .fg{width:34vw}
@@ -375,6 +438,21 @@ body.is-home .hud{background:linear-gradient(180deg,rgba(5,8,22,.7),rgba(5,8,22,
   <a href="#media" data-view="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Media</span></a>
   <a href="#contact" data-view="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
 </nav>
+<div id="phone-modal" hidden>
+  <div class="pm-bg" data-close></div>
+  <div class="pm-stage">
+    <div class="phone">
+      <div class="ph-notch"></div>
+      <div class="ph-screen" id="phone-screen"></div>
+      <div class="ph-glass"></div>
+    </div>
+    <div class="pm-side">
+      <a class="btn gold" id="phone-go" href="#" target="_blank" rel="noopener">Open</a>
+      <span class="pm-note" id="phone-note" hidden></span>
+      <button class="btn" id="phone-close" type="button" data-close>Close</button>
+    </div>
+  </div>
+</div>
 <div id="bloom" aria-hidden="true"></div>
 <div class="hint" id="hint" hidden>Click the fish, trees, mushrooms or fairy house to explore.</div>
 <div class="toast" id="toast" role="status" aria-live="polite">
@@ -885,16 +963,61 @@ function toast(title, text){
   toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
 }
 function award(key, title, text){ if (shown.has(key)) return; shown.add(key); toast(title, text); }
+// Add a handle (no @) for each account and its profile opens in the phone with a working link.
+const HANDLES = {tiktok: "", instagram: "", youtube: ""};
 const SOCIALS = [
-  {name: "LinkedIn", short: "in", handle: "miya-gagne", url: "https://www.linkedin.com/in/miya-gagne/", c: "#7ef2c9"},
-  {name: "Instagram", short: "IG", handle: "", url: "", c: "#ff9be6"},   // add handle and url to show
-  {name: "TikTok", short: "TT", handle: "", url: "", c: "#9a86ff"},
-  {name: "YouTube", short: "YT", handle: "", url: "", c: "#ffd98a"}
+  {k: "tiktok",    name: "TikTok",    short: "TT", c: "#25f4ee", url: h => `https://www.tiktok.com/@${h}`},
+  {k: "instagram", name: "Instagram", short: "IG", c: "#ff7ac6", url: h => `https://www.instagram.com/${h}/`},
+  {k: "youtube",   name: "YouTube",   short: "YT", c: "#ff5a5a", url: h => `https://www.youtube.com/@${h}`},
+  {k: "linkedin",  name: "LinkedIn",  short: "in", c: "#7ef2c9", url: () => "https://www.linkedin.com/in/miya-gagne/", fixed: "miya-gagne"}
 ];
-$("#socials").innerHTML = SOCIALS.filter(x => x.url).map(x => `
-  <a class="panel tilt soc" href="${x.url}" target="_blank" rel="noopener" style="--c:${x.c}">
-    <span class="badge">${x.short}</span><div><b>${x.name}</b><small>${x.handle}</small></div><i class="glare"></i>
-  </a>`).join("");
+SOCIALS.forEach(x => { x.handle = x.fixed || HANDLES[x.k] || ""; x.link = x.handle ? x.url(x.handle) : ""; });
+$("#socials").innerHTML = SOCIALS.map((x, i) => `
+  <button class="panel tilt soc" type="button" data-i="${i}" style="--c:${x.c}">
+    <span class="badge">${x.short}</span><div><b>${x.name}</b><small>${x.handle ? (x.k === "linkedin" ? x.handle : "@" + x.handle) : "Tap to preview profile"}</small></div><i class="glare"></i>
+  </button>`).join("");
+
+const BIO = "AI for Business at USC. Research, creativity and AI for video games.";
+const tiles = (n, play) => Array.from({length: n}, (_, i) => `<i class="tile t${i % 6}">${play ? '<b></b>' : ""}</i>`).join("");
+const SCREENS = {
+  instagram: x => `<div class="ph-bar"><span>${x.handle ? x.handle : "instagram"}</span><em>+</em></div>
+    <div class="ph-head"><div class="ph-av ring"><span>MG</span></div><div class="ph-stats"><b>Posts</b><b>Followers</b><b>Following</b></div></div>
+    <div class="ph-name">Miya Gagne</div><div class="ph-bio">${BIO}</div>
+    <div class="ph-btns"><u class="ph-b main">Follow</u><u class="ph-b">Message</u></div>
+    <div class="ph-tabs"><i class="on"></i><i></i><i></i></div><div class="ph-grid">${tiles(9)}</div>`,
+  tiktok: x => `<div class="ph-bar"><span>${x.handle ? "@" + x.handle : "TikTok"}</span><em>⋯</em></div>
+    <div class="ph-center"><div class="ph-av"><span>MG</span></div><div class="ph-name">${x.handle ? "@" + x.handle : "Miya Gagne"}</div>
+    <div class="ph-stats row"><b>Following</b><b>Followers</b><b>Likes</b></div>
+    <div class="ph-btns"><u class="ph-b main">Follow</u><u class="ph-b">Message</u></div><div class="ph-bio">${BIO}</div></div>
+    <div class="ph-tabs"><i class="on"></i><i></i><i></i></div><div class="ph-grid tall">${tiles(9, true)}</div>`,
+  youtube: x => `<div class="ph-ban"></div><div class="ph-head yt"><div class="ph-av"><span>MG</span></div></div>
+    <div class="ph-name big">Miya Gagne</div><div class="ph-bio">${x.handle ? "@" + x.handle + " · " : ""}${BIO}</div>
+    <div class="ph-btns"><u class="ph-b main">Subscribe</u></div>
+    <div class="ph-tabs yt"><i class="on">Videos</i><i>Shorts</i><i>About</i></div>
+    <div class="ph-vids">${[0, 1, 2].map(i => `<div class="vid"><i class="tile t${i}"><b></b></i><div><u></u><u class="s"></u></div></div>`).join("")}</div>`,
+  linkedin: x => `<div class="ph-ban li"></div><div class="ph-head yt"><div class="ph-av"><span>MG</span></div></div>
+    <div class="ph-name big">Miya Gagne</div><div class="ph-bio">AI for Business at USC · Valedictorian, Class of 2026 · Spark SC Board Member</div>
+    <div class="ph-bio dim">Los Angeles, California</div>
+    <div class="ph-btns"><u class="ph-b main">Connect</u><u class="ph-b">Message</u></div>
+    <div class="ph-card"><b>About</b><p>NASA-funded researcher, student leader and builder interested in AI for video games and creativity.</p></div>
+    <div class="ph-card"><b>Experience</b><p>Spark SC · USC REACH · USC Career Center · Bridgewater State University</p></div>`
+};
+function openPhone(i){
+  const x = SOCIALS[i], m = $("#phone-modal");
+  $("#phone-screen").className = "ph-screen " + x.k;
+  $("#phone-screen").innerHTML = SCREENS[x.k](x);
+  const go = $("#phone-go"), note = $("#phone-note");
+  go.textContent = "Open " + x.name;
+  if (x.link) { go.href = x.link; go.hidden = false; note.hidden = true; }
+  else { go.hidden = true; note.hidden = false; note.textContent = x.name + " link coming soon."; }
+  m.style.setProperty("--c", x.c);
+  m.hidden = false; void m.offsetWidth; m.classList.add("open");
+  $("#phone-close").focus();
+}
+function closePhone(){ const m = $("#phone-modal"); m.classList.remove("open"); setTimeout(() => m.hidden = true, 450); }
+$("#socials").addEventListener("click", e => { const b = e.target.closest(".soc"); if (b) openPhone(+b.dataset.i); });
+$("#phone-modal").addEventListener("click", e => { if (e.target.dataset.close !== undefined) closePhone(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#phone-modal").hidden) closePhone(); });
 const VIEWS = ["home", "about", "projects", "resume", "media", "contact"];
 const ALIAS = {story: "about", building: "about", education: "resume", quests: "resume", skills: "resume", trophies: "resume", campfire: "contact", clearing: "home"};
 const BN = {
