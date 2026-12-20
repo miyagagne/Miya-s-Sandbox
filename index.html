@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miya Gagne</title>
-<meta name="claude:search" content="A personal portfolio website set in an enchanted fairy forest at night. Scroll down through glowing trees, fireflies and mushrooms, steer a fairy with the cursor, catch fireflies for stardust, and browse experience, skills and honors laid out like a game menu. Resembles a fantasy video game menu crossed with a student portfolio.">
+<meta name="claude:search" content="A personal portfolio website set in an enchanted fairy forest at night, built like a video game. Click objects in the landscape to travel between sections about AI, games, creator communities, projects, resume, media and contact. Includes a section on game and creator-platform teams and phone previews of social profiles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@ p{margin:0 0 1em}
 .dock a:hover{background:rgba(255,255,255,.08)}
 .dock a.on{background:rgba(154,134,255,.28);box-shadow:inset 0 0 0 1px rgba(190,180,255,.5)}
 body{padding-bottom:96px}
-@media (max-width:620px){.dock a span{display:none}.dock a{padding:12px 15px}}
+@media (max-width:620px){.dock a span{display:none}.dock a{padding:12px 11px}.dock{gap:0;max-width:calc(100% - 12px)}}
 /* Layout */
 .wrap{width:min(1120px,100% - 36px);margin-inline:auto}
 section{padding:84px 0}
@@ -251,7 +251,7 @@ body.is-home .hud{background:linear-gradient(180deg,rgba(5,8,22,.7),rgba(5,8,22,
 .shrooms{--in:.3s;left:30%;bottom:calc(var(--riv) + 2px);width:min(15vw,210px)}
 .mailbox{--in:.45s;left:49%;bottom:calc(var(--riv) + 4px);width:min(6.6vw,92px)}
 .house{--in:.6s;right:4%;bottom:calc(var(--riv) + 4px);width:min(15vw,220px)}
-.fish{--in:.75s;left:60%;bottom:calc(var(--riv)*.5);width:min(11.5vw,170px)}
+.fish{--in:.75s;left:56%;bottom:calc(var(--riv)*.5);width:min(11.5vw,170px)}
 .fish2{position:absolute;left:24%;bottom:calc(var(--riv)*.42);width:min(8vw,120px);opacity:.8;pointer-events:none;animation:swim2 14s linear infinite}
 .fish{animation:popin .9s cubic-bezier(.2,1.2,.3,1) .75s backwards,swim 16s ease-in-out 1s infinite}
 .fish:hover{animation-play-state:paused,paused}
@@ -385,6 +385,22 @@ a.tile{color:#fff;text-decoration:none;overflow:hidden}
 .pm-note{font-size:1.1rem;color:var(--ink-dim);max-width:16ch}
 @media (max-width:760px){.pm-stage{flex-direction:column;gap:14px}.pm-side{flex-direction:row;align-items:center;transform:none}.phone{width:min(250px,60vw)}}
 @media (prefers-reduced-motion:reduce){.phone,#phone-modal.open .phone{animation:none!important;transition:none}.ph-screen>*,.tile,.ph-ban{animation:none!important}}
+
+.cube{--in:.52s;left:71%;bottom:calc(var(--riv) + 4px);width:min(7.4vw,104px)}
+.cubefloat{animation:cfloat 4s ease-in-out infinite alternate}
+@keyframes cfloat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.cglow{animation:halo 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.cubespin{transform-box:fill-box;transform-origin:50% 60%;animation:cspin 7s ease-in-out infinite alternate}
+@keyframes cspin{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.cube svg{filter:drop-shadow(0 0 12px rgba(255,217,138,.45))}
+.gpitch{margin-bottom:20px}.gpitch p{margin:0;font-size:1.3rem}
+.fitgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:20px}
+.fitc small{font-family:var(--display);font-size:1.7rem;color:var(--gold);text-shadow:0 0 18px rgba(255,217,138,.5)}
+.fitc h3{font-family:var(--head);font-size:1.15rem;margin:4px 0 8px;color:var(--moss)}
+.fitc p{margin:0;font-size:1.1rem;line-height:1.45;color:var(--ink-dim)}
+.gcta{text-align:center}.gcta h3{font-family:var(--display);font-size:1.7rem;margin-bottom:8px}
+.gcta p{max-width:52ch;margin:0 auto 18px;color:var(--ink-dim)}.gcta .btns{justify-content:center;margin:0}
+@media (max-width:860px){.cube{left:36%;bottom:calc(var(--riv) + 6px);width:15vw}.hero .role em{display:none}}
 @media (max-width:860px){
   :root{--riv:max(150px,20vh)}
   .fg{width:34vw}
@@ -438,6 +454,7 @@ a.tile{color:#fff;text-decoration:none;overflow:hidden}
 <nav class="dock" id="nav" aria-label="Sections">
   <a href="#home" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
   <a href="#about" data-view="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>About</span></a>
+  <a href="#games" data-view="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Games</span></a>
   <a href="#projects" data-view="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></svg><span>Projects</span></a>
   <a href="#resume" data-view="resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg><span>Resume</span></a>
   <a href="#media" data-view="media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Media</span></a>
@@ -567,6 +584,30 @@ a.tile{color:#fff;text-decoration:none;overflow:hidden}
       </svg>
       <span>Contact</span>
     </a>
+    <a class="obj cube" href="#games" aria-label="Games" style="--d:10;--c:#ffd98a">
+      <svg viewBox="0 0 100 130" aria-hidden="true">
+        <defs>
+          <linearGradient id="cu1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffc765"/></linearGradient>
+          <linearGradient id="cu2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9be6"/><stop offset="1" stop-color="#9a3fb5"/></linearGradient>
+          <linearGradient id="cu3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a86ff"/><stop offset="1" stop-color="#3a2a9a"/></linearGradient>
+          <radialGradient id="cug" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="50" cy="124" rx="34" ry="6" fill="#000" opacity=".4"/>
+        <path d="M22 124 Q24 108 36 106 H64 Q76 108 78 124Z" fill="#1c4048"/><ellipse cx="50" cy="106" rx="16" ry="4" fill="#2b6a70"/>
+        <g class="cubefloat">
+          <ellipse class="cglow" cx="50" cy="58" rx="46" ry="46" fill="url(#cug)"/>
+          <g class="cubespin">
+            <path d="M50 14 L86 34 L50 54 L14 34Z" fill="url(#cu1)"/>
+            <path d="M14 34 L50 54 L50 98 L14 78Z" fill="url(#cu2)"/>
+            <path d="M50 54 L86 34 L86 78 L50 98Z" fill="url(#cu3)"/>
+            <path d="M14 34 L50 54 L86 34 M50 54 V98" stroke="#fff" stroke-opacity=".65" stroke-width="1.4" fill="none"/>
+            <path d="M30 28 L48 38" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g fill="#fff"><circle class="sp" cx="20" cy="20" r="2"/><circle class="sp s2" cx="84" cy="22" r="1.8"/><circle class="sp s3" cx="50" cy="6" r="1.6"/></g>
+        </g>
+      </svg>
+      <span>Games</span>
+    </a>
     <a class="obj house" href="#story" aria-label="About me" style="--d:13;--c:#ffd98a">
       <svg viewBox="0 0 180 190" aria-hidden="true">
         <defs>
@@ -653,11 +694,11 @@ a.tile{color:#fff;text-decoration:none;overflow:hidden}
       <div class="story">
         <div class="panel tilt">
           <p>Hi, I'm Miya. I grew up in Blackstone, Massachusetts, and now I'm a first-year at USC in Los Angeles. In high school I was student council president, started our mock trial team, and interned for a state representative.</p>
-          <p>I also did research on a NASA-funded team at Bridgewater State University, mostly on exoplanets. I liked how creative it was, coming up with questions and finding patterns in data. I also started Space Crew EDU to teach science to elementary school kids.</p>
+          <p>I'm especially interested in AI for video games and creativity. I want to help build things that let more people make their own worlds and stories.</p>
           <p>At USC I'm studying Artificial Intelligence for Business. I work at the Career Center, I'm on the board of Spark SC, and I'm a member of USC REACH.</p>
           <p>I started using AI in high school to help my teams work better, and that's a big reason I picked this major. AI can help people make creative things, and it can help communities too.</p>
-          <p>I'm especially interested in AI for video games and creativity. I want to help build things that let more people make their own worlds and stories.</p>
-          <p>If you want to talk about research, student government, startups or AI, feel free to reach out.</p>
+          <p>I also did research on a NASA-funded team at Bridgewater State University, mostly on exoplanets. I liked how creative it was, coming up with questions and finding patterns in data. I also started Space Crew EDU to teach science to elementary school kids.</p>
+          <p>If you want to talk about games, creator tools, AI, research or student leadership, feel free to reach out.</p>
           <div class="sig">Miya</div>
           <i class="glare"></i>
         </div>
@@ -732,12 +773,12 @@ a.tile{color:#fff;text-decoration:none;overflow:hidden}
     <div class="wrap">
       <div class="sec-head"><div class="realm">Work</div><h2>Projects</h2><p class="sub">Things I've started, built or led.</p></div>
       <div class="projects">
+        <article class="panel tilt proj"><small>Creative</small><h3>This website</h3><div class="org">Design and code</div><p>Built like a game: a living forest scene, objects to click, fireflies to catch for stardust, achievements and a phone preview of my socials.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Education</small><h3>Space Crew EDU</h3><div class="org">Founder and lead educator</div><p>A hands-on science program I started for elementary school kids, designed to be fun, clear and easy to jump into.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Entrepreneurship</small><h3>Spark SC innovation projects</h3><div class="org">Board member, USC</div><p>Helping coordinate student-led innovation projects at USC and connecting teams with startups and founders in Los Angeles. Ongoing.</p><i class="glare"></i></article>
         <article class="panel tilt proj"><small>Research</small><h3>Exoplanet research</h3><div class="org">Bridgewater State University, NASA Space Grant</div><p>Collected and analyzed data to study exoplanets, wrote Python and C++ code for the research, and presented the results. Won Best Presentation at the BSU STARS Research Symposium.</p><i class="glare"></i></article>
-        <article class="panel tilt proj"><small>Education</small><h3>Space Crew EDU</h3><div class="org">Founder and lead educator</div><p>A science program I started for elementary school kids, with hands-on activities.</p><i class="glare"></i></article>
         <article class="panel tilt proj"><small>Leadership</small><h3>Blackstone-Millville Mock Trial Team</h3><div class="org">Founder and president</div><p>Started the team and led case strategy and logistics for 30+ members.</p><i class="glare"></i></article>
         <article class="panel tilt proj"><small>Leadership</small><h3>Statewide student leadership conferences</h3><div class="org">Massachusetts Association of Student Councils</div><p>Helped plan leadership conferences for 200+ schools and regional events for 40+ schools.</p><i class="glare"></i></article>
-        <article class="panel tilt proj"><small>Entrepreneurship</small><h3>Spark SC innovation projects</h3><div class="org">Board member, USC</div><p>Helping coordinate student-led innovation projects at USC and connecting teams with startups and founders in Los Angeles. Ongoing.</p><i class="glare"></i></article>
-        <article class="panel tilt proj"><small>Creative</small><h3>This website</h3><div class="org">Design and code</div><p>My portfolio, built as an interactive forest with things to click and fireflies to catch.</p><i class="glare"></i></article>
       </div>
     </div>
   </section>
@@ -823,6 +864,22 @@ a.tile{color:#fff;text-decoration:none;overflow:hidden}
   </section>
 </div>
 
+<div class="view" id="v-games" data-view="games" hidden>
+  <section id="games">
+    <div class="wrap">
+      <div class="sec-head"><div class="realm">For game teams</div><h2>Why games, and why Roblox</h2><p class="sub">Roblox is a place where millions of people create and play together. That's the kind of platform I want to help build.</p></div>
+      <div class="panel tilt gpitch"><p>I'm a first-year at USC studying AI for Business, and I care about two things: giving more people the tools to create, and using AI to make those worlds feel alive. Roblox sits right in the middle of both. Here's how my experience lines up.</p><i class="glare"></i></div>
+      <div class="fitgrid"><div class="panel tilt fitc"><small>01</small><h3>Creators come first</h3><p>At USC REACH I work with student content creators on ideas and curation. At Spark SC I help student builders get their projects off the ground.</p><i class="glare"></i></div><div class="panel tilt fitc"><small>02</small><h3>Young learners</h3><p>I started Space Crew EDU and designed hands-on science sessions for elementary school kids, so I know how to make something fun and clear for a young audience.</p><i class="glare"></i></div><div class="panel tilt fitc"><small>03</small><h3>AI that helps people create</h3><p>I've used AI since high school to improve how my teams work. I'm studying AI for Business, and I've completed Google's AI Professional Certificate and Python courses from the University of Michigan.</p><i class="glare"></i></div><div class="panel tilt fitc"><small>04</small><h3>Community leadership</h3><p>I led a student council of 50+ people, helped run conferences for 200+ schools, and founded a mock trial team of 30+ members.</p><i class="glare"></i></div><div class="panel tilt fitc"><small>05</small><h3>Evidence and data</h3><p>On a NASA-funded research team I collected and analyzed data and presented the results, which won Best Presentation at the BSU STARS Research Symposium.</p><i class="glare"></i></div><div class="panel tilt fitc"><small>06</small><h3>I start things</h3><p>Space Crew EDU, the mock trial team and my Spark SC projects all started with an idea and a team that wanted to make it real.</p><i class="glare"></i></div></div>
+      <div class="panel tilt gcta">
+        <h3>Let's talk</h3>
+        <p>I'm looking for internships and early-career roles in games, creator tools and AI. If that sounds like your team, I'd love to hear from you.</p>
+        <div class="btns"><a class="btn gold" href="mailto:mgagne@usc.edu">Email me</a><a class="btn" href="https://www.linkedin.com/in/miya-gagne/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="#resume">See my resume</a></div>
+        <i class="glare"></i>
+      </div>
+    </div>
+  </section>
+</div>
+
 <div class="view" id="v-media" data-view="media" hidden>
   <section id="media">
     <div class="wrap">
@@ -846,7 +903,7 @@ a.tile{color:#fff;text-decoration:none;overflow:hidden}
       <div class="panel camp tilt">
         <div class="realm" style="justify-content:center">Contact</div>
         <h2>Get in touch</h2>
-        <p>Feel free to reach out about research, startups, student leadership or AI. I'd love to hear from you.</p>
+        <p>Feel free to reach out about internships, games, creator tools, AI or student leadership. I'd love to hear from you.</p>
         <div class="btns">
           <a class="btn gold" href="mailto:mgagne@usc.edu">Send an email</a>
           <a class="btn" href="https://www.linkedin.com/in/miya-gagne/" target="_blank" rel="noopener">LinkedIn</a>
@@ -940,7 +997,7 @@ $("#copy").addEventListener("click", async e => {
 
 /* Typing roles */
 (function typer(){
-  const roles = ["NASA-funded researcher","student council president","mock trial founder","curriculum designer","AI for Business student","AI and video games explorer"];
+  const roles = ["AI and games explorer","creator community builder","teacher of young learners","student leader","NASA-funded researcher"];
   const el = $("#role"); if (reduce) return;
   let i = 0, n = roles[0].length, dir = -1, wait = 90;
   (function tick(){
@@ -1037,13 +1094,14 @@ function closePhone(){ const m = $("#phone-modal"); m.classList.remove("open"); 
 $("#socials").addEventListener("click", e => { const b = e.target.closest(".soc"); if (b) openPhone(+b.dataset.i); });
 $("#phone-modal").addEventListener("click", e => { if (e.target.dataset.close !== undefined) closePhone(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#phone-modal").hidden) closePhone(); });
-const VIEWS = ["home", "about", "projects", "resume", "media", "contact"];
+const VIEWS = ["home", "about", "projects", "resume", "games", "media", "contact"];
 const ALIAS = {story: "about", building: "about", education: "resume", quests: "resume", skills: "resume", trophies: "resume", campfire: "contact", clearing: "home"};
 const BN = {
   about:    {src: ".house",   fx: "spark",  c: "#ffd98a"},
   projects: {src: ".fish",    fx: "bubble", c: "#ff9be6"},
   resume:   {src: ".trees",   fx: "leaf",   c: "#7ef2c9"},
   media:    {src: ".shrooms", fx: "spore",  c: "#ff9be6"},
+  games:    {src: ".cube",    fx: "spark",  c: "#ffd98a"},
   contact:  {src: ".mailbox", fx: "mail",   c: "#9a86ff"}
 };
 function fx(kind, host){
