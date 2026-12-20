@@ -65,13 +65,32 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.4vw,3.1re
 /* Hero */
 .hero{padding:150px 0 56px}
 .hero{position:relative}
-.lanterns{position:absolute;right:4%;top:360px;width:min(340px,32%);height:250px}
-.lantern{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--head);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;animation:bob 5s ease-in-out infinite;transition:transform .25s}
-.lantern i{display:block;width:44px;height:58px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 42%,#fff 0,var(--c) 42%,rgba(0,0,0,0) 72%);box-shadow:0 0 28px var(--c),0 0 70px var(--c);position:relative}
-.lantern i::before{content:"";position:absolute;left:50%;bottom:100%;height:60px;border-left:1px solid rgba(255,255,255,.3)}
-.lantern:hover{transform:scale(1.18)}
-.lantern:hover i{box-shadow:0 0 40px var(--c),0 0 110px var(--c)}
-@keyframes bob{50%{translate:0 -10px}}
+.objects{position:absolute;right:4%;top:312px;width:min(400px,33%);height:262px}
+.river{position:absolute;left:0;right:0;bottom:30px;width:100%;height:92px;filter:drop-shadow(0 0 18px rgba(120,220,255,.35))}
+.shimmer{animation:shim 4s ease-in-out infinite alternate}
+@keyframes shim{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.obj{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);font-family:var(--head);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transition:transform .25s,filter .25s}
+.obj svg{display:block;width:100%;height:auto;overflow:visible}
+.obj span{text-shadow:0 0 8px #000,0 0 14px #000}
+.obj:hover{transform:scale(1.14)}
+.obj:hover svg{filter:drop-shadow(0 0 14px var(--glow))}
+.trees{--glow:#7ef2c9;left:0;top:0;width:44%}
+.trees svg{filter:drop-shadow(0 0 10px rgba(126,242,201,.5))}
+.crowns{transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.house{--glow:#ffd98a;right:0;top:4px;width:23%}
+.house svg{filter:drop-shadow(0 0 12px rgba(255,200,110,.6))}
+.shrooms{--glow:#ff9be6;left:47%;top:56px;width:28%}
+.shrooms svg{filter:drop-shadow(0 0 10px rgba(255,155,230,.5))}
+.fish{--glow:#ff9be6;left:8%;bottom:34px;width:28%;animation:swim 9s linear infinite}
+.fish svg{filter:drop-shadow(0 0 10px rgba(255,150,190,.6))}
+.fish span{position:absolute;top:100%;left:50%;translate:-50% 0;white-space:nowrap}
+.fish .tail{transform-origin:28px 30px;animation:wag .7s ease-in-out infinite alternate}
+.fish:hover{animation-play-state:paused}
+.fish2{position:absolute;left:58%;bottom:60px;width:15%;opacity:.85;animation:swim2 11s linear infinite;pointer-events:none}
+@keyframes wag{from{transform:scaleY(.8) rotate(-6deg)}to{transform:scaleY(1.1) rotate(6deg)}}
+@keyframes swim{0%{translate:0 0;scale:1 1}48%{translate:90px -6px;scale:1 1}50%{translate:90px -6px;scale:-1 1}98%{translate:0 0;scale:-1 1}100%{translate:0 0;scale:1 1}}
+@keyframes swim2{0%{translate:0 0;scale:-1 1}48%{translate:-80px 6px;scale:-1 1}50%{translate:-80px 6px;scale:1 1}98%{translate:0 0;scale:1 1}100%{translate:0 0;scale:-1 1}}
 .where{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:rgba(9,17,36,.5)}
 .where b{color:var(--gold);font-weight:600}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,10.5vw,7.6rem);line-height:.98;margin:22px 0 14px;background:linear-gradient(180deg,#fff 10%,#bff8e6 45%,#f5b7ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(126,242,201,.55)) drop-shadow(0 0 60px rgba(154,134,255,.4))}
@@ -124,6 +143,13 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,10.5vw,7.6rem
 .proj h3{font-family:var(--display);font-size:1.25rem;margin:6px 0 4px}
 .proj .org{color:var(--gold);font-style:italic;font-size:1.08rem;margin-bottom:10px}
 .proj p{margin:0;font-size:1.1rem;line-height:1.45;color:var(--ink-dim)}
+.mh{font-family:var(--head);font-size:.85rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:26px 0 14px}
+.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.soc{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--ink);padding:18px 20px;--c:#ffd98a}
+.soc:hover{box-shadow:0 0 34px color-mix(in srgb,var(--c) 45%,transparent)}
+.soc .badge{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--c);border:1px solid var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 12px color-mix(in srgb,var(--c) 25%,transparent)}
+.soc b{display:block;font-family:var(--head);font-size:1.05rem}
+.soc small{color:var(--ink-dim);font-size:1.02rem;line-height:1.3;display:block}
 .vale{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:24px;align-items:center}
 .vale h3{font-family:var(--display);font-size:1.6rem;margin-bottom:8px}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
@@ -212,8 +238,7 @@ footer span{color:var(--fairy)}
 
 @media (max-width:860px){
   .journey{grid-template-columns:1fr}
-  .lanterns{position:static;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:26px;margin:0 18px 10px;justify-content:center}
-  .lantern{position:relative;left:auto!important;top:auto!important}
+  .objects{position:relative;right:auto;top:auto;width:min(380px,calc(100% - 36px));height:280px;margin:0 auto 14px}
   .story,.vale,.build{grid-template-columns:1fr}
   .dust span.lbl{display:none}
   .hint{display:none}
@@ -231,7 +256,7 @@ footer span{color:var(--fairy)}
   .tilt{transition:none}
   .bar i::after{animation:none}
   .caret{animation:none}
-  .lantern{animation:none}
+  .fish,.fish2,.crowns,.shimmer,.fish .tail{animation:none}
 }
 </style>
 </head>
@@ -244,6 +269,7 @@ footer span{color:var(--fairy)}
     <a href="#home" data-view="home">Home</a>
     <a href="#projects" data-view="projects">Projects</a>
     <a href="#resume" data-view="resume">Resume</a>
+    <a href="#media" data-view="media">Media</a>
     <a href="#contact" data-view="contact">Contact</a>
   </nav>
   <div class="dust" title="Catch fireflies to collect stardust">
@@ -253,7 +279,7 @@ footer span{color:var(--fairy)}
   <div class="xp" aria-hidden="true"><i id="xp"></i></div>
 </header>
 
-<div class="hint" id="hint">Click a lantern to explore, or catch a firefly.</div>
+<div class="hint" id="hint">Click the fish, trees, mushrooms or fairy house to explore.</div>
 <div class="toast" id="toast" role="status" aria-live="polite">
   <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#ff9be6"/></linearGradient></defs><path fill="url(#tg)" d="M20 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13L2 15l13-1z"/></svg>
   <div><b id="t-title">Achievement</b><span id="t-text"></span></div>
@@ -263,11 +289,60 @@ footer span{color:var(--fairy)}
 <div class="view" id="v-home" data-view="home">
   <!-- HERO -->
   <section class="hero" id="clearing">
-  <nav class="lanterns" aria-label="Explore the forest">
-    <a class="lantern" href="#projects" style="--c:#ff9be6;left:4%;top:6%;animation-delay:-1s"><i></i>Projects</a>
-    <a class="lantern" href="#resume" style="--c:#ffd98a;left:52%;top:0;animation-delay:-3s"><i></i>Resume</a>
-    <a class="lantern" href="#building" style="--c:#7ef2c9;left:22%;top:50%;animation-delay:-2s"><i></i>Why AI</a>
-    <a class="lantern" href="#contact" style="--c:#9a86ff;left:66%;top:54%;animation-delay:-4s"><i></i>Contact</a>
+  <nav class="objects" aria-label="Explore the forest">
+    <svg class="river" viewBox="0 0 420 96" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7fa8" stop-opacity=".75"/><stop offset="1" stop-color="#13405f" stop-opacity=".9"/></linearGradient></defs>
+      <path d="M0 22 C70 4 140 40 210 22 S350 6 420 24 V96 H0Z" fill="url(#rv)"/>
+      <path class="shimmer" d="M20 50 q20 -8 40 0 M120 66 q20 -8 40 0 M250 48 q20 -8 40 0 M330 70 q20 -8 40 0" stroke="#bff6ff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <a class="obj fish" href="#projects" aria-label="Projects">
+      <svg viewBox="0 0 120 60" aria-hidden="true">
+        <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff7fb6"/></linearGradient></defs>
+        <path class="tail" d="M28 30 L4 10 Q12 30 4 50Z" fill="#ff8fc2"/>
+        <ellipse cx="62" cy="30" rx="38" ry="20" fill="url(#fg)"/>
+        <path d="M58 12 Q70 -2 84 12Z" fill="#ffd0a0" opacity=".9"/>
+        <path d="M54 46 Q66 58 78 44Z" fill="#ffd0a0" opacity=".9"/>
+        <ellipse cx="62" cy="26" rx="14" ry="7" fill="#fff" opacity=".35"/>
+        <circle cx="88" cy="25" r="4" fill="#12203a"/><circle cx="89.3" cy="23.8" r="1.4" fill="#fff"/>
+      </svg>
+      <span>Projects</span>
+    </a>
+    <svg class="obj-deco fish2" viewBox="0 0 120 60" aria-hidden="true"><path d="M28 30 L6 14 Q12 30 6 46Z" fill="#8fe9ff"/><ellipse cx="62" cy="30" rx="36" ry="17" fill="#6fd3f0"/><circle cx="86" cy="26" r="3.4" fill="#12203a"/></svg>
+
+    <a class="obj trees" href="#resume" aria-label="Resume">
+      <svg viewBox="0 0 170 130" aria-hidden="true">
+        <defs><radialGradient id="lf" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#5fe0b0"/><stop offset="1" stop-color="#136a62"/></radialGradient></defs>
+        <rect x="30" y="64" width="9" height="60" rx="4" fill="#0d2a33"/><rect x="82" y="50" width="12" height="76" rx="5" fill="#0b2230"/><rect x="132" y="70" width="8" height="54" rx="4" fill="#0d2a33"/>
+        <g class="crowns">
+          <circle cx="34" cy="50" r="26" fill="url(#lf)"/><circle cx="20" cy="62" r="17" fill="url(#lf)"/><circle cx="48" cy="62" r="17" fill="url(#lf)"/>
+          <circle cx="88" cy="32" r="34" fill="url(#lf)"/><circle cx="64" cy="52" r="20" fill="url(#lf)"/><circle cx="112" cy="52" r="20" fill="url(#lf)"/>
+          <circle cx="136" cy="56" r="22" fill="url(#lf)"/><circle cx="124" cy="68" r="15" fill="url(#lf)"/><circle cx="150" cy="68" r="15" fill="url(#lf)"/>
+        </g>
+        <g fill="#ffe9a8"><circle cx="70" cy="30" r="2.4"/><circle cx="100" cy="24" r="2"/><circle cx="30" cy="44" r="2"/><circle cx="140" cy="52" r="2.2"/><circle cx="90" cy="48" r="2"/></g>
+      </svg>
+      <span>Resume</span>
+    </a>
+
+    <a class="obj shrooms" href="#building" aria-label="Why AI">
+      <svg viewBox="0 0 120 90" aria-hidden="true">
+        <g><rect x="22" y="42" width="9" height="40" rx="4" fill="#dff3ea"/><ellipse cx="26" cy="42" rx="22" ry="15" fill="#7ef2c9"/><circle cx="18" cy="38" r="3" fill="#fff" opacity=".8"/><circle cx="32" cy="34" r="2.4" fill="#fff" opacity=".8"/></g>
+        <g><rect x="62" y="32" width="11" height="50" rx="5" fill="#dff3ea"/><ellipse cx="67" cy="32" rx="28" ry="20" fill="#ff9be6"/><circle cx="56" cy="26" r="3.4" fill="#fff" opacity=".85"/><circle cx="74" cy="22" r="3" fill="#fff" opacity=".85"/><circle cx="80" cy="34" r="2.4" fill="#fff" opacity=".85"/></g>
+        <g><rect x="98" y="58" width="7" height="24" rx="3" fill="#dff3ea"/><ellipse cx="101" cy="58" rx="14" ry="10" fill="#9a86ff"/><circle cx="96" cy="55" r="2" fill="#fff" opacity=".8"/></g>
+      </svg>
+      <span>Why AI</span>
+    </a>
+
+    <a class="obj house" href="#contact" aria-label="Contact">
+      <svg viewBox="0 0 110 120" aria-hidden="true">
+        <defs><radialGradient id="dg" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffb347"/></radialGradient></defs>
+        <path d="M18 112 Q14 50 30 36 H80 Q96 50 92 112Z" fill="#0f2a38"/>
+        <path d="M8 40 Q55 -6 102 40Z" fill="#ff7fb6"/><circle cx="36" cy="26" r="4" fill="#fff" opacity=".8"/><circle cx="66" cy="20" r="3.4" fill="#fff" opacity=".8"/><circle cx="82" cy="32" r="3" fill="#fff" opacity=".8"/>
+        <path d="M40 112 V80 a15 15 0 0 1 30 0 V112Z" fill="url(#dg)"/><circle cx="62" cy="96" r="2" fill="#7a4a12"/>
+        <circle cx="30" cy="70" r="7" fill="url(#dg)"/>
+      </svg>
+      <span>Contact</span>
+    </a>
   </nav>
     <div class="wrap">
       <div class="where">Blackstone, MA <b>→</b> Los Angeles, CA</div>
@@ -381,7 +456,7 @@ footer span{color:var(--fairy)}
         <article class="panel tilt proj"><small>Leadership</small><h3>Blackstone-Millville Mock Trial Team</h3><div class="org">Founder and president</div><p>Started the team and led case strategy and logistics for 30+ members.</p><i class="glare"></i></article>
         <article class="panel tilt proj"><small>Leadership</small><h3>Statewide student leadership conferences</h3><div class="org">Massachusetts Association of Student Councils</div><p>Helped plan leadership conferences for 200+ schools and regional events for 40+ schools.</p><i class="glare"></i></article>
         <article class="panel tilt proj"><small>Entrepreneurship</small><h3>Spark SC innovation projects</h3><div class="org">Board member, USC</div><p>Helping coordinate student-led innovation projects at USC and connecting teams with startups and founders in Los Angeles. Ongoing.</p><i class="glare"></i></article>
-        <article class="panel tilt proj"><small>Creative</small><h3>This website</h3><div class="org">Design and code</div><p>My portfolio, built as an interactive forest with lanterns to click and fireflies to catch.</p><i class="glare"></i></article>
+        <article class="panel tilt proj"><small>Creative</small><h3>This website</h3><div class="org">Design and code</div><p>My portfolio, built as an interactive forest with things to click and fireflies to catch.</p><i class="glare"></i></article>
       </div>
     </div>
   </section>
@@ -462,6 +537,22 @@ footer span{color:var(--fairy)}
           <li>AI Essentials Specialization <span>Google</span></li>
           <li>AI Professional Certificate <span>Google</span></li>
         </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-media" data-view="media" hidden>
+  <section id="media">
+    <div class="wrap">
+      <div class="sec-head"><div class="realm">Find me online</div><h2>Media</h2><p class="sub">Where to follow my work and see me in the news.</p></div>
+      <h3 class="mh">Social media</h3>
+      <div class="socials" id="socials"></div>
+      <h3 class="mh">In the news</h3>
+      <div class="socials">
+        <a class="panel tilt soc" href="https://www.valleybreeze.com/news/pedorella-and-gagne-both-graduate-as-valedictorians-at-bmr/article_483d205c-c9b6-4dbb-9585-2f2876f8ffe2.html" target="_blank" rel="noopener">
+          <span class="badge">VB</span><div><b>The Valley Breeze</b><small>Pedorella and Gagne both graduate as valedictorians at BMR</small></div><i class="glare"></i>
+        </a>
       </div>
     </div>
   </section>
@@ -604,7 +695,17 @@ function toast(title, text){
   toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
 }
 function award(key, title, text){ if (shown.has(key)) return; shown.add(key); toast(title, text); }
-const VIEWS = ["home", "projects", "resume", "contact"];
+const SOCIALS = [
+  {name: "LinkedIn", short: "in", handle: "miya-gagne", url: "https://www.linkedin.com/in/miya-gagne/", c: "#7ef2c9"},
+  {name: "Instagram", short: "IG", handle: "", url: "", c: "#ff9be6"},   // add handle and url to show
+  {name: "TikTok", short: "TT", handle: "", url: "", c: "#9a86ff"},
+  {name: "YouTube", short: "YT", handle: "", url: "", c: "#ffd98a"}
+];
+$("#socials").innerHTML = SOCIALS.filter(x => x.url).map(x => `
+  <a class="panel tilt soc" href="${x.url}" target="_blank" rel="noopener" style="--c:${x.c}">
+    <span class="badge">${x.short}</span><div><b>${x.name}</b><small>${x.handle}</small></div><i class="glare"></i>
+  </a>`).join("");
+const VIEWS = ["home", "projects", "resume", "media", "contact"];
 function showView(v, target){
   if (!VIEWS.includes(v)) v = "home";
   $$(".view").forEach(el => el.hidden = el.dataset.view !== v);
