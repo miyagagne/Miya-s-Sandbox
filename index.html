@@ -102,6 +102,11 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,10.5vw,7.6rem
 @keyframes fill{from{width:0}}
 .note{font-size:.95rem;color:var(--ink-dim);font-style:italic;margin-top:10px}
 
+.build{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.build h3{font-family:var(--display);font-size:1.45rem;margin-bottom:10px}
+.build small{font-family:var(--head);letter-spacing:.16em;font-size:.7rem;text-transform:uppercase;color:var(--fairy)}
+.build p:last-of-type{margin-bottom:0}
+.spark{border-color:rgba(255,155,230,.35)}
 .vale{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:24px;align-items:center}
 .vale h3{font-family:var(--display);font-size:1.6rem;margin-bottom:8px}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
@@ -189,7 +194,7 @@ footer span{color:var(--fairy)}
 .hint{position:fixed;left:18px;bottom:16px;z-index:15;font-family:var(--head);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);padding:8px 14px;border-radius:999px;background:rgba(9,17,36,.7);border:1px solid var(--edge);pointer-events:none}
 
 @media (max-width:860px){
-  .story,.vale{grid-template-columns:1fr}
+  .story,.vale,.build{grid-template-columns:1fr}
   .dust span.lbl{display:none}
   .hint{display:none}
 }
@@ -216,11 +221,12 @@ footer span{color:var(--fairy)}
   <a class="mark" href="#clearing" aria-label="Miya Gagne, back to the top">MG</a>
   <nav class="nav" id="nav" aria-label="Realms">
     <a href="#story" data-i="0">Story</a>
-    <a href="#paths" data-i="1">Paths</a>
-    <a href="#quests" data-i="2">Quest log</a>
-    <a href="#skills" data-i="3">Skills</a>
-    <a href="#trophies" data-i="4">Trophies</a>
-    <a href="#campfire" data-i="5">Say hello</a>
+    <a href="#building" data-i="1">Building</a>
+    <a href="#paths" data-i="2">Paths</a>
+    <a href="#quests" data-i="3">Quest log</a>
+    <a href="#skills" data-i="4">Skills</a>
+    <a href="#trophies" data-i="5">Trophies</a>
+    <a href="#campfire" data-i="6">Say hello</a>
   </nav>
   <div class="dust" title="Catch fireflies to collect stardust">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg>
@@ -242,7 +248,7 @@ footer span{color:var(--fairy)}
       <div class="where">Blackstone, MA <b>→</b> Los Angeles, CA</div>
       <h1>Miya Gagne</h1>
       <div class="role" aria-live="off">Part-time stargazer, full-time <em id="role">exoplanet researcher</em><span class="caret"></span></div>
-      <p class="lede">I left a small Massachusetts town for USC with a telescope-sized curiosity and a habit of starting things. Welcome to the forest where I keep my story. Wander around, the fireflies like company.</p>
+      <p class="lede">I left a small Massachusetts town for USC with a telescope-sized curiosity and a habit of starting things. Right now I'm most excited about AI for video games and creativity: worlds that respond to you, characters that surprise you, tools that make more people makers. This forest is my small attempt at one.</p>
       <div class="btns">
         <a class="btn gold" href="#story">Begin the quest</a>
         <a class="btn" href="#campfire">Say hello</a>
@@ -268,6 +274,7 @@ footer span{color:var(--fairy)}
           <p>Hi, I'm Miya. I grew up in Blackstone, Massachusetts, a town small enough that you can actually meet the people making the decisions, and I took that as an invitation. I ran for student council and ended up as its president. I founded my school's mock trial team. I spent my summers in a state representative's office and eventually became its director of research.</p>
           <p>At night, my attention goes a lot farther away. Through a NASA-funded research team at Bridgewater State University, I pointed a Schmidt Cassegrain telescope at distant stars, measured tiny dips in their light, and hunted for signs of exoplanets. I liked it so much that I started Space Crew EDU, a program that teaches elementary-aged kids astrophysics with hands-on activities, because I think curiosity is easiest to catch when you're small.</p>
           <p>Then I packed up and moved across the country to Los Angeles to study Artificial Intelligence for Business at USC. Now I help students find their next step at the Career Center, shape projects as a board member at Spark SC, and make content with the creators of USC REACH. Same energy, new forest.</p>
+          <p>What pulls me most is the place where AI meets play. Video games are where people practice imagination at scale, and AI is starting to change how those worlds get built and how they feel to explore. I want to work on that: AI for games, and AI that helps people be more creative rather than less.</p>
           <p>If you want to talk exoplanets, student government, startups, AI, or how to explain a black hole to a second grader, I'm in. The path is lit.</p>
           <div class="sig">Miya</div>
           <i class="glare"></i>
@@ -329,11 +336,36 @@ footer span{color:var(--fairy)}
     </div>
   </section>
 
+  <!-- BUILDING TOWARD -->
+  <section id="building">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="realm">Realm II · What I'm Building Toward</div>
+        <h2>AI, play and the people who make things</h2>
+      </div>
+      <div class="build">
+        <div class="panel tilt">
+          <h3>AI for video games and creativity</h3>
+          <p>I'm studying AI for Business because I believe the most interesting products sit where technology and imagination meet. Games are the clearest example: living worlds, characters that adapt, and tools that let anyone design something they once needed a whole studio to make.</p>
+          <p>My background feeds it. Research taught me to find patterns in messy data. Teaching kids astrophysics taught me how to make a hard idea feel like an adventure. Leading student groups taught me how to get a team excited about the same thing. I want to bring all three to the games and creative-tech world.</p>
+          <i class="glare"></i>
+        </div>
+        <div class="panel tilt spark">
+          <small>Board Member · Sep 2026 to now</small>
+          <h3>Spark SC</h3>
+          <p>Spark SC is USC's oldest entrepreneurial organization, and it's where I get to practice building things with other people. As a board member I work with fellow students to coordinate semester-long, student-led innovation projects, from the first idea to a team that's actually shipping something.</p>
+          <p>I help shape the organization's strategy through programming coordination and brand outreach, which means connecting with builders, startups and founders across Los Angeles. It's a front-row seat to how new products get started, and exactly the kind of room I want to be in as I build toward creative AI.</p>
+          <i class="glare"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PATHS -->
   <section id="paths">
     <div class="wrap">
       <div class="sec-head">
-        <div class="realm">Realm II · The Four Paths</div>
+        <div class="realm">Realm III · The Four Paths</div>
         <h2>Choose a trail through the forest</h2>
         <p class="sub">Everything I do falls along four trails. Pick one and the quest log will light up only that path.</p>
       </div>
@@ -345,7 +377,7 @@ footer span{color:var(--fairy)}
   <section id="quests">
     <div class="wrap">
       <div class="sec-head">
-        <div class="realm">Realm III · The Quest Log</div>
+        <div class="realm">Realm IV · The Quest Log</div>
         <h2>Quests completed, quests underway</h2>
         <p class="sub">Research, public service, student leadership and a few honest jobs, newest first.</p>
       </div>
@@ -358,14 +390,14 @@ footer span{color:var(--fairy)}
   <section id="skills">
     <div class="wrap">
       <div class="sec-head">
-        <div class="realm">Realm IV · The Skill Constellations</div>
+        <div class="realm">Realm V · The Skill Constellations</div>
         <h2>Four constellations I navigate by</h2>
       </div>
       <div class="consts">
         <div class="panel const tilt"><small>The Observatory</small><h3>Astrophysics</h3>
           <ul class="stars"><li>Exoplanet transit research</li><li>Differential photometry</li><li>Dark and flat field calibration</li><li>MaximDL and Aladin Lite</li><li>Schmidt Cassegrain telescope operation</li></ul><i class="glare"></i></div>
         <div class="panel const tilt"><small>The Spellbook</small><h3>Code and AI</h3>
-          <ul class="stars"><li>Python</li><li>C++ for telescope calibration</li><li>Data analysis and interpretation</li><li>Google AI Professional Certificate</li><li>Google AI Essentials</li></ul><i class="glare"></i></div>
+          <ul class="stars"><li>Python</li><li>C++ for telescope calibration</li><li>Data analysis and interpretation</li><li>AI for games and creative tools (exploring)</li><li>Google AI Professional Certificate</li><li>Google AI Essentials</li></ul><i class="glare"></i></div>
         <div class="panel const tilt"><small>The Council Hall</small><h3>Leadership and Law</h3>
           <ul class="stars"><li>Legislative research and testimony</li><li>Event programming and logistics</li><li>Mock trial case strategy</li><li>Budgeting and treasury</li><li>Community advocacy</li></ul><i class="glare"></i></div>
         <div class="panel const tilt"><small>The Storyteller's Stump</small><h3>People and Words</h3>
@@ -378,7 +410,7 @@ footer span{color:var(--fairy)}
   <section id="trophies">
     <div class="wrap">
       <div class="sec-head">
-        <div class="realm">Realm V · The Trophy Hall</div>
+        <div class="realm">Realm VI · The Trophy Hall</div>
         <h2>Achievements unlocked</h2>
       </div>
       <div class="trophies" id="trophy-grid"></div>
@@ -398,7 +430,7 @@ footer span{color:var(--fairy)}
   <section id="campfire">
     <div class="wrap">
       <div class="panel camp tilt">
-        <div class="realm" style="justify-content:center">Realm VI · The Campfire</div>
+        <div class="realm" style="justify-content:center">Realm VII · The Campfire</div>
         <h2>Pull up a log and say hello</h2>
         <p>I'd love to hear about research, startups, student leadership or anything under the stars. Send me a note and I'll find you by firelight.</p>
         <div class="btns">
@@ -508,7 +540,7 @@ $("#copy").addEventListener("click", async e => {
 
 /* Typing roles */
 (function typer(){
-  const roles = ["exoplanet researcher","student council president","mock trial founder","teacher of tiny astronomers","AI for Business student"];
+  const roles = ["exoplanet researcher","student council president","mock trial founder","teacher of tiny astronomers","AI for Business student","AI and video games explorer"];
   const el = $("#role"); if (reduce) return;
   let i = 0, n = roles[0].length, dir = -1, wait = 90;
   (function tick(){
@@ -536,7 +568,7 @@ if (!reduce && matchMedia("(hover:hover)").matches) {
 }
 
 /* ---------- HUD: progress, active realm, achievements ---------- */
-const sections = ["story","paths","quests","skills","trophies","campfire"].map(id => $("#" + id));
+const sections = ["story","building","paths","quests","skills","trophies","campfire"].map(id => $("#" + id));
 const visited = new Set();
 let dust = 0, shown = new Set(), toastTimer;
 function toast(title, text){
