@@ -1142,7 +1142,8 @@ function showView(v, target){
   }
   if (v === "home" && !firstShow && !reduce) { hero.classList.remove("arriving"); void hero.offsetWidth; hero.classList.add("arriving"); }
   firstShow = false;
-  $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.view === v));
+  $$("#nav a").forEach(a => { const on = a.dataset.view === v; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.title = v === "home" ? "Miya Gagne" : v[0].toUpperCase() + v.slice(1) + " · Miya Gagne";
   visited.add(v);
   if (visited.size === VIEWS.length) award("map", "Cartographer", "You have explored every part of the grove.");
   const el = target && document.getElementById(target);
