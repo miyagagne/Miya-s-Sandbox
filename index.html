@@ -102,6 +102,10 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(3rem,10.5vw,7.6rem
 @keyframes fill{from{width:0}}
 .note{font-size:.95rem;color:var(--ink-dim);font-style:italic;margin-top:10px}
 
+.journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.journey small{font-family:var(--head);letter-spacing:.16em;font-size:.7rem;text-transform:uppercase;color:var(--gold)}
+.journey h3{font-family:var(--display);font-size:1.2rem;margin:6px 0 8px;color:var(--moss)}
+.journey p{font-size:1.1rem;line-height:1.4;color:var(--ink-dim);margin:0}
 .build{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .build h3{font-family:var(--display);font-size:1.45rem;margin-bottom:10px}
 .build small{font-family:var(--head);letter-spacing:.16em;font-size:.7rem;text-transform:uppercase;color:var(--fairy)}
@@ -194,6 +198,7 @@ footer span{color:var(--fairy)}
 .hint{position:fixed;left:18px;bottom:16px;z-index:15;font-family:var(--head);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);padding:8px 14px;border-radius:999px;background:rgba(9,17,36,.7);border:1px solid var(--edge);pointer-events:none}
 
 @media (max-width:860px){
+  .journey{grid-template-columns:1fr}
   .story,.vale,.build{grid-template-columns:1fr}
   .dust span.lbl{display:none}
   .hint{display:none}
@@ -221,7 +226,7 @@ footer span{color:var(--fairy)}
   <a class="mark" href="#clearing" aria-label="Miya Gagne, back to the top">MG</a>
   <nav class="nav" id="nav" aria-label="Realms">
     <a href="#story" data-i="0">Story</a>
-    <a href="#building" data-i="1">Building</a>
+    <a href="#building" data-i="1">Why AI</a>
     <a href="#paths" data-i="2">Paths</a>
     <a href="#quests" data-i="3">Quest log</a>
     <a href="#skills" data-i="4">Skills</a>
@@ -274,7 +279,8 @@ footer span{color:var(--fairy)}
           <p>Hi, I'm Miya. I grew up in Blackstone, Massachusetts, a town small enough that you can actually meet the people making the decisions, and I took that as an invitation. I ran for student council and ended up as its president. I founded my school's mock trial team. I spent my summers in a state representative's office and eventually became its director of research.</p>
           <p>At night, my attention goes a lot farther away. Through a NASA-funded research team at Bridgewater State University, I pointed a Schmidt Cassegrain telescope at distant stars, measured tiny dips in their light, and hunted for signs of exoplanets. I liked it so much that I started Space Crew EDU, a program that teaches elementary-aged kids astrophysics with hands-on activities, because I think curiosity is easiest to catch when you're small.</p>
           <p>Then I packed up and moved across the country to Los Angeles to study Artificial Intelligence for Business at USC. Now I help students find their next step at the Career Center, shape projects as a board member at Spark SC, and make content with the creators of USC REACH. Same energy, new forest.</p>
-          <p>What pulls me most is the place where AI meets play. Video games are where people practice imagination at scale, and AI is starting to change how those worlds get built and how they feel to explore. I want to work on that: AI for games, and AI that helps people be more creative rather than less.</p>
+          <p>AI has been part of my toolkit since high school. I used it to make my teams faster and better across student council, mock trial, statewide student leadership and research, and the more I saw what it could do, the more I wanted to understand it properly. That's why I chose Artificial Intelligence for Business at USC. AI can do amazing creative things, and it can do real good for people. I want to build with it for both.</p>
+          <p>What pulls me most is where AI meets play. Video games are where people practice imagination at scale, and AI is changing how those worlds get built and explored. I want to work on AI for games, and on AI that helps people be more creative rather than less.</p>
           <p>If you want to talk exoplanets, student government, startups, AI, or how to explain a black hole to a second grader, I'm in. The path is lit.</p>
           <div class="sig">Miya</div>
           <i class="glare"></i>
@@ -329,7 +335,7 @@ footer span{color:var(--fairy)}
       </div>
 
       <div class="edu">
-        <div class="panel"><small>2026 to 2030</small><h3>University of Southern California</h3><p>B.S. in Artificial Intelligence for Business, a program with roughly a 3% acceptance rate. Los Angeles, CA.</p></div>
+        <div class="panel"><small>2026 to 2030</small><h3>University of Southern California</h3><p>B.S. in Artificial Intelligence for Business, a program with roughly a 3% acceptance rate. My home base now: Career Center intern, Spark SC board member and USC REACH creator. Los Angeles, CA.</p></div>
         <div class="panel"><small>Class of 2026</small><h3>Blackstone-Millville Regional High School</h3><p>Valedictorian. 4.00 unweighted. Blackstone, MA.</p></div>
         <div class="panel"><small>Dual enrollment</small><h3>Bridgewater State University</h3><p>14 courses, 30 credit hours, 4.00 unweighted. Also my research home. Bridgewater, MA.</p></div>
       </div>
@@ -340,13 +346,19 @@ footer span{color:var(--fairy)}
   <section id="building">
     <div class="wrap">
       <div class="sec-head">
-        <div class="realm">Realm II · What I'm Building Toward</div>
+        <div class="realm">Realm II · Why AI</div>
         <h2>AI, play and the people who make things</h2>
+        <p class="sub">I picked my major on purpose. Here is the path that led me to it.</p>
+      </div>
+      <div class="journey">
+        <div class="panel tilt"><small>High school</small><h3>I used AI to lift my teams</h3><p>Across student council, mock trial, statewide student leadership and research, I looked for ways to use AI to streamline how my teams planned, researched and got work done, so we could spend more time on the ideas that mattered.</p><i class="glare"></i></div>
+        <div class="panel tilt"><small>College</small><h3>I made it my major</h3><p>At USC I'm studying Artificial Intelligence for Business, a program with roughly a 3% acceptance rate, and putting it to work through the Career Center, Spark SC and USC REACH, alongside Google and University of Michigan AI and Python coursework.</p><i class="glare"></i></div>
+        <div class="panel tilt"><small>What's next</small><h3>Creativity and social good</h3><p>AI can help make games, art and stories that were not possible before, and it can help solve problems for communities. I'm aiming for work that does both.</p><i class="glare"></i></div>
       </div>
       <div class="build">
         <div class="panel tilt">
-          <h3>AI for video games and creativity</h3>
-          <p>I'm studying AI for Business because I believe the most interesting products sit where technology and imagination meet. Games are the clearest example: living worlds, characters that adapt, and tools that let anyone design something they once needed a whole studio to make.</p>
+          <h3>Why creativity and games</h3>
+          <p>I believe the most interesting products sit where technology and imagination meet. Games are the clearest example: living worlds, characters that adapt, and tools that let anyone design something they once needed a whole studio to make.</p>
           <p>My background feeds it. Research taught me to find patterns in messy data. Teaching kids astrophysics taught me how to make a hard idea feel like an adventure. Leading student groups taught me how to get a team excited about the same thing. I want to bring all three to the games and creative-tech world.</p>
           <i class="glare"></i>
         </div>
